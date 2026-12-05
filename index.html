@@ -616,10 +616,13 @@ kbd{background:#0c1322;border:1px solid #2c3c66;border-radius:5px;padding:1px 7p
         <input type="range" id="xfx" min="0" max="2" step="0.01" value="1" oninput="labTfc()">
         <div class="f" style="margin-top:10px">
           Inventario A(x) = <b id="aval" class="k">1.00</b><br>
-          Razón de cambio A′(x) = <b id="aprime" class="k">3.00</b><br>
+          Δx (ventana de medición) = <b id="dxlab" class="k">0.50</b><br>
+          Ritmo medido ΔA/Δx = <b id="aprime" class="k">3.00</b><br>
           Altura de la curva f(x) = 3x² = <b id="fval" class="k">3.00</b>
         </div>
-        <p class="small" id="tfcmsg" style="margin-top:6px">Mueve el slider despacio y compara los dos últimos números…</p>
+        <p class="small" style="margin-top:8px">Ventana de medición (Δx):</p>
+        <input type="range" id="xdx" min="0" max="2" step="0.01" value="0.5" oninput="labTfc()">
+        <p class="small" id="tfcmsg" style="margin-top:6px">Mueve Δx hacia 0 y mira el ritmo medido acercarse a la altura de la curva…</p>
         <details style="margin-top:8px"><summary>🧠 La revelación</summary><div class="inner">
           <p>A′(x) = f(x) SIEMPRE, en cualquier punto que elijas. El contador no hace nada raro: sube rápido donde la curva es alta (llega mucho flujo) y lento donde es baja. <b>Esa frase ES el Teorema Fundamental del Cálculo.</b> Aquí f(t)=3t², así que A(x)=x³ — puedes verificar: con x=1.5, A=3.375 y A′=6.75=3·(1.5)². ✓</p>
         </div></details>
@@ -676,8 +679,8 @@ kbd{background:#0c1322;border:1px solid #2c3c66;border-radius:5px;padding:1px 7p
     <div class="small mut">SIMULACRO CRONOMETRADO</div>
     <div class="timer" id="jefetimer">—</div>
     <div class="gamelvl" style="justify-content:center">
-      <button id="jm1" onclick="jefeStart(5,2)">🕐 Modo 5 min (2 ítems)</button>
-      <button id="jm2" class="on" onclick="jefeStart(12,10)">⚔️ Simulacro completo (12 min, 10 ítems)</button>
+      <button id="jm1" data-n="2" onclick="jefeStart(5,2)">🕐 Modo 5 min (2 ítems)</button>
+      <button id="jm2" class="on" data-n="10" onclick="jefeStart(12,10)">⚔️ Simulacro completo (12 min, 10 ítems)</button>
     </div>
     <p class="mut small">Tip del auditor: haz primero lo que sabes, deja el difícil para el final — igual que en la PEP.</p>
   </div>
@@ -704,14 +707,14 @@ kbd{background:#0c1322;border:1px solid #2c3c66;border-radius:5px;padding:1px 7p
 
   <div class="card">
     <h2>🔁 Recuperación activa — testear > releer</h2>
-    <p>Intentar recordar/resolver SIN mirar es la técnica con el mejor retorno por minuto. <b>Dunlosky et al. (2013, Psychological Science in the Public Interest)</b> clasificaron las técnicas de estudio: la práctica de prueba es de <b>alta utilidad</b>; releer y subrayar, de <b>baja utilidad</b>. <b>Roediger & Karpicke (2006, Psychological Science)</b> lo demostraron: a los 2–7 días, los que se autoevaluaron recordaron mucho más que los que releían.</p>
-    <p class="small mut">👉 Por eso los quizzes tienen "intenta ANTES de destapar" y los flashcards te obligan a responder antes de girar.</p>
+    <p>Intentar recordar/resolver SIN mirar es la técnica con el mejor retorno por minuto. <b>Dunlosky et al. (2013, Psychological Science in the Public Interest)</b> clasificaron las técnicas de estudio: la práctica de prueba es de <b>alta utilidad</b>; releer y subrayar, de <b>baja utilidad</b>. <b>Roediger & Karpicke (2006, Psychological Science)</b> lo demostraron: a los 2 días y a la semana, los que se autoevaluaron recordaron más que los que releían (el efecto crece con la demora de la prueba).</p>
+    <p class="small mut">👉 Por eso los quizzes te piden responder ANTES de destapar la solución, y las flashcards te obligan a recordar antes de girar.</p>
   </div>
 
   <div class="card">
     <h2>🗓️ Práctica distribuida — espaciar > amontonar</h2>
     <p><b>Cepeda et al. (2006, Psychological Bulletin; meta-análisis de 317 experimentos)</b>: repartir el estudio en sesiones separadas mejora la retención, y el intervalo óptimo depende del tiempo al examen. Para 4 días: sesiones diarias cortas con repaso de lo anterior — exactamente el plan de la pestaña 🗺️ Misión.</p>
-    <p class="small mut">👉 Cada día empieza con repaso de las tarjetas de días previos (sistema Leitner de cajas), porque el olvido empieza el día 1.</p>
+    <p class="small mut">👉 En tu caso (4 días hasta la PEP): sesiones diarias cortas con repaso de lo anterior. El repaso usa espaciado comprimido: los ítems fallados vuelven en la misma sesión (≥8 ítems después), en la siguiente y en la víspera.</p>
   </div>
 
   <div class="card">
@@ -752,7 +755,7 @@ kbd{background:#0c1322;border:1px solid #2c3c66;border-radius:5px;padding:1px 7p
     <p class="small mut">Temario y ejercicios: guías reales del prof. Alejandro Añazco (Integrales Definidas Sem 13–15; Guía 9 Integrales Indefinidas), programa oficial USACH, calendario de evaluaciones. Todos los resultados numéricos verificados con sympy.</p>
   </div>
 </section></div>
-<footer>⚓ Guía de preparación PEP 2 · Cálculo USACH · prof. Alejandro Añazco · generada 05-12-2026 · temario y ejercicios reales verificados con sympy · métodos con respaldo científico (ver "¿Por qué funciona?")</footer>
+<footer>⚓ Guía de preparación PEP 2 · Cálculo USACH · prof. Alejandro Añazco · generada 05-12-2026 v1.1 (auditoría pedagógica) · temario y ejercicios reales verificados con sympy · métodos con respaldo científico (ver "¿Por qué funciona?")</footer>
 <script>
 
 /* ============ ESTADO GLOBAL (localStorage, prefijo pep2_) ============ */
@@ -822,7 +825,7 @@ function opt(btn,theme){
   opts.forEach((o,j)=>o.classList.add(j===right?'right':'wrong'));
   const ok=i===right; const fb=q.querySelector('.fb');
   fb.className='fb '+(ok?'ok':'no');
-  fb.innerHTML=(ok?'✅ ¡Correcto! ':'❌ Casi — ')+rightExp+(ok?' (+10 XP)':' (−5% radar, reintenta cuando quieras)');
+  fb.innerHTML=(ok?'✅ ¡Correcto! ':'❌ Esa no es — ')+rightExp+(ok?' (+10 XP, bloqueado: verás la respuesta en el repaso de la próxima sesión)':' (−5% radar, vuelve a intentar)');
   ok?recHit(theme):recMiss(theme);
 }
 /* contador de progreso global */
@@ -837,14 +840,15 @@ function parseNum(s){
 }
 function chkN(id,exp,tol,expl){
   const inp=document.getElementById(id);
-  const val=parseNum(inp.value);
   const fb=document.getElementById('fb-'+id);
   const tema=+id[2]; /* gp11..gp44 → tema 1..4 */
+  if(inp.dataset.ok){fb.className='fb ok';fb.textContent='✅ Ya lo lograste — esto quedó bloqueado (los puntos se cuentan una vez).';return}
+  const val=parseNum(inp.value);
   if(isNaN(val)){fb.className='fb no';fb.textContent='❌ Escribe un número (10.67, 32/3, e−1…)';return}
   const ok=Math.abs(val-exp)<=tol;
   fb.className='fb '+(ok?'ok':'no');
-  fb.textContent=(ok?'✅ ¡Correcto! ':'❌ Casi — ')+expl+(ok?' (+10 XP)':' (−5% radar, reintenta)');
-  ok?recHit(tema):recMiss(tema);
+  if(ok){inp.dataset.ok='1';inp.disabled=true;recHit(tema);fb.textContent='✅ ¡Correcto! (+10 XP, bloqueado)'}
+  else{recMiss(tema);fb.textContent='❌ Casi — '+expl+' (−5% radar, reintenta)'}
 }
 /* ============ LABORATORIO: canvas Riemann, TFC y áreas ============ */
 const LAB={
@@ -905,12 +909,21 @@ function labRiemann(){
 function labTfc(){
   const cv=document.getElementById('tcanvas');const ctx=cv.getContext('2d');
   const x=+document.getElementById('xfx').value;
+  const dx=+document.getElementById('xdx').value||0.001;
   document.getElementById('xlab').textContent=x.toFixed(2);
-  const A=x*x*x, dA=3*x*x;
+  document.getElementById('dxlab').textContent=dx.toFixed(2);
+  const A=x*x*x;
+  /* MEDICIÓN REAL: ritmo = (A(x+dx) − A(x−dx)) / (2dx), sin usar la fórmula de A′ */
+  const x2=Math.min(2,x+dx), x1=Math.max(0,x-dx);
+  const dA=(x2*x2*x2 - x1*x1*x1)/(x2-x1);
+  const f=3*x*x;
   document.getElementById('aval').textContent=A.toFixed(3);
   document.getElementById('aprime').textContent=dA.toFixed(3);
-  document.getElementById('fval').textContent=dA.toFixed(3);
-  document.getElementById('tfcmsg').textContent='A('+x.toFixed(2)+') = '+A.toFixed(3)+' y la curva vale '+dA.toFixed(3)+' — ¿coinciden? (A′ siempre = f)';
+  document.getElementById('fval').textContent=f.toFixed(3);
+  const msg=document.getElementById('tfcmsg');
+  if(dx<0.15){msg.textContent='🎯 Δx='+dx.toFixed(2)+' → el ritmo medido ('+dA.toFixed(3)+') es casi la altura de la curva ('+f.toFixed(3)+'). Eso ES el Primer TFC: convergen con Δx→0.';}
+  else if(dx<0.6){msg.textContent='Se acerca… con Δx='+dx.toFixed(2)+', ritmo medido '+dA.toFixed(3)+' vs altura '+f.toFixed(3)+'. Achica Δx para ver la convergencia.';}
+  else{msg.textContent='Con Δx grande el ritmo medido ('+dA.toFixed(3)+') es un PROMEDIO, no la altura ('+f.toFixed(3)+'). Achica Δx…';}
   const W=cv.width,H=cv.height,pad=22, X=2, Y=4;
   const sx=(W-2*pad)/X, sy=(H-2*pad)/Y;
   ctx.clearRect(0,0,W,H);
@@ -920,6 +933,8 @@ function labTfc(){
   ctx.moveTo(pad,H-pad);
   for(let px=0;px<=x*sx;px++){const t=px/sx;ctx.lineTo(pad+px,H-pad-3*t*t*sy);}
   ctx.lineTo(pad+x*sx,H-pad);ctx.closePath();ctx.fill();
+  // ventana de medición [x−dx, x+dx] resaltada
+  ctx.fillStyle='rgba(251,191,36,.28)';ctx.fillRect(pad+(x1)*sx,pad,(x2-x1)*sx,H-2*pad);
   // curva f(t)=3t²
   ctx.strokeStyle='#a78bfa';ctx.lineWidth=2.5;ctx.beginPath();
   for(let px=0;px<=W-2*pad;px++){const t=px/sx;const y=3*t*t;
@@ -967,24 +982,24 @@ function labArea(){
 }/* ============ ARCADE: el reetiquetador (elige el método) ============ */
 /* Banco: cada ítem muestra una integral y el jugador decide QUÉ método usar. */
 const ARC=[
- {n:1,q:"∫₀¹ x²(1+2x³)⁵ dx",opts:["Sustitución (u=1+2x³)","Segundo TFC directo (potencia)","Integración por partes"],ok:0,exp:"Hay f(g(x))·g′(x): g=1+2x³, g′=6x² y afuera queda x² (el 1/6). Sustitución, y los límites viajan: u=1→3."},
- {n:1,q:"∫₁ᵉ (1/x) dx",opts:["Sustitución trigonométrica","ln|x| directo","Partir en valor absoluto"],ok:1,exp:"Regla de la tabla: ∫dx/x = ln|x|. Resultado: ln e − ln 1 = 1. Esto también es el ítem 8a del profe (acotación): ½ ≤ ∫ ≤ 1 ✓."},
- {n:1,q:"∫₀⁹ √x dx",opts:["Sustitución u=√x","Potencia directa (x^½)","Partes"],ok:1,exp:"√x = x^{1/2}: potencia directa. ∫ = [x^{3/2}/(3/2)]₀⁹ = 2/3·27 = 18."},
- {n:1,q:"∫₋₁² |x| dx",opts:["Directo, |x| integra como x","Partir en x<0 y x>0","Sustitución u=|x|"],ok:1,exp:"|x| cambia de signo en 0: ∫₋₁⁰(−x)dx + ∫₀²(x)dx = ½ + 2 = 5/2. Nunca integres |x| sin partir."},
- {n:2,q:"∫₋₂² x³ dx",opts:["Simetría: impar → 0","Calcular F(2)−F(−2) = 4","Sustitución"],ok:0,exp:"Impar en intervalo simétrico → integral 0. Esto ES evaluar F(2)−F(−2) = 4 − 4 = 0. Truco de auditor: si te sale ≠ 0, revisa el signo."},
- {n:2,q:"∫₀^(π/2) e^(sin x)·cos x dx",opts:["Sustitución u=sin x","Partes (e^sin x)","TFC directo"],ok:0,exp:"f(g(x))·g′(x) con g=sin x, g′=cos x. u=sin x: límites 0→1. ∫₀¹ e^u du = e−1 ≈ 1.72."},
- {n:2,q:"Área entre y=5x−x² e y=x",opts:["∫(5x−x²−x)dx en [0,4]","∫(5x−x²)dx en [0,4]","π·∫(5x−x²−x)²dx"],ok:0,exp:"ÁREA entre curvas = ∫(arriba−abajo). Intersecciones: 5x−x²=x → x=0,4. ∫₀⁴(4x−x²)dx = 32/3. (Ítem REAL 16a del profe.)"},
- {n:2,q:"∫₁² 3x² dx",opts:["Potencia directa → 7","Sustitución u=3x²","Partes"],ok:0,exp:"Antiderivada de 3x² es x³: 2³−1³ = 7. Sin truco — así empieza el ítem 10 del profe."},
- {n:2,q:"∫₀¹ (2x+1)⁵ dx",opts:["Sustitución u=2x+1","Expandir el binomio","TFC directo"],ok:0,exp:"u=2x+1, du=2dx: (1/2)∫₁³ u⁵ du = (3⁶−1)/12 = 182/3. Expandir también funciona pero es lento — el profe premia el método corto."},
- {n:3,q:"∫₀^√π x·cos(x²) dx",opts:["Sustitución u=x²","Partes (x·cos)","TFC directo"],ok:0,exp:"ÍTEM REAL 7b del profe. u=x², du=2xdx: (1/2)∫₀^π cos u du = 0. Ojo: con u=x², el límite x=√π se vuelve u=π (no √π)."},
- {n:3,q:"∫₁² (4+u²)/u³ du",opts:["Separar: 4u⁻³ + u⁻¹","Sustitución u=… (la variable ya es u)","Partes"],ok:0,exp:"ÍTEM REAL 10k del profe. Separa: 4/u³ + 1/u → [−2/u² + ln u]₁² = 3/2 + ln 2. No hay sustitución que hacer: la variable ES u."},
- {n:3,q:"Área entre y=x³−6x²+8x y el eje x",opts:["Partir en [0,2] y [2,4] con | |","∫₀⁴ directo","∫(x³−6x²+8x)dx solo de 2 a 4"],ok:0,exp:"ÍTEM REAL 15c. Ceros: 0,2,4. La curva cruza el eje en 2: ∫₀² + |∫₂⁴| = 4+4 = 8. Un solo ∫₀⁴ da 0 — el área NO es la integral neta."},
- {n:3,q:"∫₀¹ (x²−|x−1|) dx",opts:["Partir donde |x−1| cambia (x=1)","|x−1| = x−1 siempre acá","Sustitución u=x−1"],ok:0,exp:"ÍTEM REAL 7h del profe. En [0,1], x−1<0 → |x−1| = 1−x. ∫₀¹(x²−1+x)dx = 1/3−1+1/2 = −1/6… ¡y el ítem pide el valor, cuidado con el signo!"},
- {n:3,q:"∫_½¹ csc(πt)·cot(πt) dt",opts:["Sustitución u=πt + tabla (csc·cot)","Partes","TFC directo sin sustituir"],ok:0,exp:"ÍTEM REAL 7c del profe. u=πt, du=πdt: (1/π)∫ csc u cot u du = (1/π)[−csc u] = 1/π. La tabla: d(csc)/dx = −csc·cot."},
- {n:3,q:"∫₀¹ 2x·e^(x²) dx",opts:["Sustitución u=x²","Partes","TFC directo"],ok:0,exp:"g=x², g′=2x exacto. u=x²: límites 0→1. ∫₀¹ e^u du = e−1 ≈ 1.718."},
- {n:3,q:"Área bajo y=4x−x² y el eje x",opts:["∫₀⁴ (4x−x²) dx","∫₋₄⁰ (4x−x²) dx","∫₀² (4x−x²) dx"],ok:0,exp:"ÍTEM REAL 15a. Ceros: x=0 y x=4 → región en [0,4]. ∫₀⁴(4x−x²)dx = 32/3 ≈ 10.67. Cero en 0: no te pases con los límites."},
- {n:3,q:"∫₋₁¹ x(x²+1)² dx",opts:["Simetría: impar → 0","Sustitución u=x²+1","Expandir y evaluar"],ok:0,exp:"f(x)=x(x²+1)² es IMPAR (producto de impar×par). En [−1,1] → 0. La sustitución también llega (u: 2→2, ojo: límites iguales = 0). Dos caminos, misma trampa."},
- {n:3,q:"∫₁² x²·(x³+2) dx",opts:["Expandir: x⁵+2x²","Sustitución u=x³+2","Partes"],ok:0,exp:"Ambos métodos funcionan (esto es intercalado fino). Expandir: [x⁶/6+2x³/3]₁² = 91/6. Sustitución: u=x³+2, límites 3→10, (1/3)·u²/2|₃¹⁰ = (100−9)/6 = 91/6. Igual resultado — elige el que veas primero."}
+ {t:3,n:1,q:"∫₀¹ x²(1+2x³)⁵ dx",opts:["Sustitución (u=1+2x³)","Segundo TFC directo (potencia)","Integración por partes"],ok:0,exp:"Hay f(g(x))·g′(x): g=1+2x³, g′=6x² y afuera queda x² (el 1/6). Sustitución, y los límites viajan: u=1→3."},
+ {t:1,n:1,q:"∫₁ᵉ (1/x) dx",opts:["Sustitución trigonométrica","ln|x| directo","Partir en valor absoluto"],ok:1,exp:"Regla de la tabla: ∫dx/x = ln|x|. Resultado: ln e − ln 1 = 1. Esto también es el ítem 8a del profe (acotación): ½ ≤ ∫ ≤ 1 ✓."},
+ {t:1,n:1,q:"∫₀⁹ √x dx",opts:["Sustitución u=√x","Potencia directa (x^½)","Partes"],ok:1,exp:"√x = x^{1/2}: potencia directa. ∫ = [x^{3/2}/(3/2)]₀⁹ = 2/3·27 = 18."},
+ {t:1,n:1,q:"∫₋₁² |x| dx",opts:["Directo, |x| integra como x","Partir en x<0 y x>0","Sustitución u=|x|"],ok:1,exp:"|x| cambia de signo en 0: ∫₋₁⁰(−x)dx + ∫₀²(x)dx = ½ + 2 = 5/2. Nunca integres |x| sin partir."},
+ {t:1,n:2,q:"∫₋₂² x³ dx",opts:["Simetría: impar → 0","Calcular F(2)−F(−2) = 4","Sustitución"],ok:0,exp:"Impar en intervalo simétrico → integral 0. Esto ES evaluar F(2)−F(−2) = 4 − 4 = 0. Truco de auditor: si te sale ≠ 0, revisa el signo."},
+ {t:3,n:2,q:"∫₀^(π/2) e^(sin x)·cos x dx",opts:["Sustitución u=sin x","Partes (e^sin x)","TFC directo"],ok:0,exp:"f(g(x))·g′(x) con g=sin x, g′=cos x. u=sin x: límites 0→1. ∫₀¹ e^u du = e−1 ≈ 1.72."},
+ {t:4,n:2,q:"Área entre y=5x−x² e y=x",opts:["∫(5x−x²−x)dx en [0,4]","∫(5x−x²)dx en [0,4]","π·∫(5x−x²−x)²dx"],ok:0,exp:"ÁREA entre curvas = ∫(arriba−abajo). Intersecciones: 5x−x²=x → x=0,4. ∫₀⁴(4x−x²)dx = 32/3. (Ítem REAL 16a del profe.)"},
+ {t:2,n:2,q:"∫₁² 3x² dx",opts:["Potencia directa → 7","Sustitución u=3x²","Partes"],ok:0,exp:"Antiderivada de 3x² es x³: 2³−1³ = 7. Sin truco — así empieza el ítem 10 del profe."},
+ {t:3,n:2,q:"∫₀¹ (2x+1)⁵ dx",opts:["Sustitución u=2x+1","Expandir el binomio","TFC directo"],ok:0,exp:"u=2x+1, du=2dx: (1/2)∫₁³ u⁵ du = (3⁶−1)/12 = 182/3. Expandir también funciona pero es lento — el profe premia el método corto."},
+ {t:3,n:3,q:"∫₀^√π x·cos(x²) dx",opts:["Sustitución u=x²","Partes (x·cos)","TFC directo"],ok:0,exp:"ÍTEM REAL 7b del profe. u=x², du=2xdx: (1/2)∫₀^π cos u du = 0. Ojo: con u=x², el límite x=√π se vuelve u=π (no √π)."},
+ {t:1,n:3,q:"∫₁² (4+u²)/u³ du",opts:["Separar: 4u⁻³ + u⁻¹","Sustitución u=… (la variable ya es u)","Partes"],ok:0,exp:"ÍTEM REAL 10k del profe. Separa: 4/u³ + 1/u → [−2/u² + ln u]₁² = 3/2 + ln 2. No hay sustitución que hacer: la variable ES u."},
+ {t:4,n:3,q:"Área entre y=x³−6x²+8x y el eje x",opts:["Partir en [0,2] y [2,4] con | |","∫₀⁴ directo","∫(x³−6x²+8x)dx solo de 2 a 4"],ok:0,exp:"ÍTEM REAL 15c. Ceros: 0,2,4. La curva cruza el eje en 2: ∫₀² + |∫₂⁴| = 4+4 = 8. Un solo ∫₀⁴ da 0 — el área NO es la integral neta."},
+ {t:1,n:3,q:"∫₀¹ (x²−|x−1|) dx",opts:["Partir donde |x−1| cambia (x=1)","|x−1| = x−1 siempre acá","Sustitución u=x−1"],ok:0,exp:"ÍTEM REAL 7h del profe. En [0,1], x−1<0 → |x−1| = 1−x. ∫₀¹(x²−1+x)dx = 1/3−1+1/2 = −1/6… ¡y el ítem pide el valor, cuidado con el signo!"},
+ {t:3,n:3,q:"∫_{1/6}^{1/2} csc(πt)·cot(πt) dt",opts:["Sustitución u=πt + tabla (csc·cot)","Partes","TFC directo sin sustituir"],ok:0,exp:"ÍTEM REAL 7c del profe. u=πt, du=πdt: límites 1/6→1/2 se vuelven π/6→π/2. (1/π)∫ csc u cot u du = (1/π)[−csc u] = 1/π. OJO: con límites ½→1 la integral NO existe (csc diverge en t=1) — el profe pregunta 'si existe' por algo."},
+ {t:3,n:3,q:"∫₀¹ 2x·e^(x²) dx",opts:["Sustitución u=x²","Partes","TFC directo"],ok:0,exp:"g=x², g′=2x exacto. u=x²: límites 0→1. ∫₀¹ e^u du = e−1 ≈ 1.718."},
+ {t:4,n:3,q:"Área bajo y=4x−x² y el eje x",opts:["∫₀⁴ (4x−x²) dx","∫₋₄⁰ (4x−x²) dx","∫₀² (4x−x²) dx"],ok:0,exp:"ÍTEM REAL 15a. Ceros: x=0 y x=4 → región en [0,4]. ∫₀⁴(4x−x²)dx = 32/3 ≈ 10.67. Cero en 0: no te pases con los límites."},
+ {t:1,n:3,q:"∫₋₁¹ x(x²+1)² dx",opts:["Simetría: impar → 0","Sustitución u=x²+1","Expandir y evaluar"],ok:0,exp:"f(x)=x(x²+1)² es IMPAR (producto de impar×par). En [−1,1] → 0. La sustitución también llega (u: 2→2, ojo: límites iguales = 0). Dos caminos, misma trampa."},
+ {t:3,n:3,q:"∫₁² x²·(x³+2) dx",opts:["Expandir: x⁵+2x²","Sustitución u=x³+2","Partes"],ok:0,exp:"Ambos métodos funcionan (esto es intercalado fino). Expandir: [x⁶/6+2x³/3]₁² = 91/6. Sustitución: u=x³+2, límites 3→10, (1/3)·u²/2|₃¹⁰ = (100−9)/6 = 91/6. Igual resultado — elige el que veas primero."}
 ];
 let arcIdx=[],arcPos=0,arcScore=0,arcRacha=0,arcHist=[],ARC_N=10,arcCur=1;
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -1023,9 +1038,9 @@ function arcPick(btn,i){
   document.querySelectorAll('#arcopts .opt').forEach(o=>{
     o.classList.add(o.dataset.idx==it.ok?'right':'wrong');
   });
-  if(ok){arcScore++;arcRacha++;recHit(3);
+  if(ok){arcScore++;arcRacha++;recHit(it.t||3);
     document.getElementById('arcrach').textContent=arcRacha;
-  }else{arcRacha=0;recMiss(3);
+  }else{arcRacha=0;recMiss(it.t||3);
     document.getElementById('arcrach').textContent='0';
   }
   document.getElementById('arcscore').textContent=arcScore;
@@ -1071,7 +1086,7 @@ const JBANK=[
 {"id":"T06","tema":2,"enunciado":"∫₀¹ eˣ dx = e−…","opciones":["3.7183","1.7183","0.6487","−1.7183"],"correcta":1},
 {"id":"S01","tema":3,"enunciado":"∫₀¹ 2x·e^(x²) dx  [u=x²]","opciones":["3.7183","0.284","1.7183","−1.7183"],"correcta":2},
 {"id":"S02","tema":3,"enunciado":"∫₀¹ 3x²(x³+1)² dx  [u=x³+1]","opciones":["217/1536","7/3","10/3","−7/3"],"correcta":1},
-{"id":"S03","tema":3,"enunciado":"∫₀¹ (2x+1)⁵ dx  [u=2x+1 — REAL 7a]","opciones":["185/3","−182/3","182/3","21/4"],"correcta":2},
+{"id":"S03","tema":3,"enunciado":"∫₀¹ (2x+1)⁵ dx  [u=2x+1 — tipo REAL 7a]","opciones":["185/3","−182/3","182/3","21/4"],"correcta":2},
 {"id":"S04","tema":3,"enunciado":"∫₀^(π/2) e^(sen x)·cos x dx  [u=sen x]","opciones":["1.0281","1.7183","−1.7183","3.7183"],"correcta":1},
 {"id":"S05","tema":3,"enunciado":"∫₀¹ x/√(x²+1) dx  [u=x²+1]","opciones":["−0.4142","0.118","0.4142","2.4142"],"correcta":2},
 {"id":"S06","tema":3,"enunciado":"∫₋₁¹ x(x²+1)² dx  [impar]","opciones":["7/3","7/6","0","−7/6"],"correcta":2},
@@ -1084,12 +1099,12 @@ const JBANK=[
 {"id":"A05","tema":4,"enunciado":"Área y=x² vs y=2x en [0,2]","opciones":["7/3","4/3","2/3","−4/3"],"correcta":1},
 {"id":"A06","tema":4,"enunciado":"Área eˣ vs e⁻ˣ hasta x=1","opciones":["−1.0862","0.2553","1.0862","5.0862"],"correcta":2}
 ];
-let jQ=[],jPos=0,jScore=0,jTimer=null,jLeft=0,jTotal=0;
+let jQ=[],jPos=0,jScore=0,jTimer=null,jLeft=0,jTotal=0,jRight=[];
 function jefeStart(min,n){
   clearInterval(jTimer);
   document.querySelectorAll('#jm1,#jm2').forEach(b=>b.classList.toggle('on',+b.dataset.n===n));
   jQ=shuffle(JBANK).slice(0,n);
-  jPos=0;jScore=0;jTotal=n;
+  jPos=0;jScore=0;jTotal=n;jRight=[];
   document.getElementById('jefebox').style.display='block';
   document.getElementById('jeferes').style.display='none';
   document.getElementById('jtotal').textContent=n;
@@ -1131,7 +1146,7 @@ function jefePick(btn,i){
   const fb=document.getElementById('jfb');
   fb.className='fb '+(ok?'ok':'no');
   fb.innerHTML=(ok?'✅ Correcto (+10 XP) ':'❌ La respuesta era la '+['🅰','🅱','🅲','🅳'][it.correcta]+'. ')+'Pista: repásalo en el tema '+(it.tema===4?'4 (áreas)':it.tema===3?'3 (sustitución)':it.tema===2?'2 (TFC)':'1 (propiedades)')+'.';
-  if(ok){jScore++;recHit(it.tema)}else{recMiss(it.tema)}
+  if(ok){jScore++;recHit(it.tema);jRight.push(jPos)}else{recMiss(it.tema)}
   document.getElementById('jscore').textContent=jScore;
   document.getElementById('jnext').style.display='inline-block';
   if(jPos===jQ.length-1)document.getElementById('jres').style.display='inline-block';
@@ -1151,11 +1166,13 @@ function jefeResults(){
   document.getElementById('jtag').textContent='finalizado · '+pct+'%';
   const hist=document.getElementById('jhist');
   hist.innerHTML='<b>Resumen ('+jScore+'/'+jTotal+' = '+pct+'%):</b><br>'+
-    jQ.map((it,i)=>'<div class="h-entry">'+(i<jScore?'✅':'❌')+' '+it.enunciado+'</div>').join('');
+    jQ.map((it,i)=>'<div class="h-entry">'+(jRight.includes(i)?'✅':'❌')+' '+it.enunciado+'</div>').join('');
   box.style.display='block';
   save();
 }
-function qd(el,id){if(el.classList.toggle('done')){markDone(id)}else{delete ST.done[id];save()}};document.querySelectorAll('.quest').forEach(q=>{const id=q.getAttribute('onclick').match(/'(d\d[a-d])'/)[1];if(isDone(id))q.classList.add('done')});
+/* quests de la misión */
+function qd(el,id){if(el.classList.toggle('done')){markDone(id)}else{delete ST.done[id];save()}}
+document.querySelectorAll('.quest').forEach(q=>{const m=q.getAttribute('onclick').match(/'(d\d[a-d])'/);if(m&&isDone(m[1]))q.classList.add('done')});
 </script>
 </body>
 </html>
