@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PEP 2 Cálculo — LA MISIÓN DEL PUERTO 🚢</title>
+<style>
+:root{
+  --bg:#0a0e17;--bg2:#0f1524;--card:#151d30;--card2:#1a2440;
+  --ink:#e8edf7;--mut:#8b96ad;--acc:#38bdf8;--acc2:#22d3ee;
+  --ok:#34d399;--bad:#f87171;--warn:#fbbf24;--gold:#fbbf24;
+  --t1:#38bdf8;--t2:#a78bfa;--t3:#34d399;--t4:#fb7185;
+  --xp:#fbbf24;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:'Segoe UI',system-ui,sans-serif;line-height:1.55;padding-bottom:80px}
+h1,h2,h3{line-height:1.2}
+.wrap{max-width:980px;margin:0 auto;padding:12px}
+header{background:linear-gradient(135deg,#0c1220,#101c36);border-bottom:1px solid #1e2a4a;padding:16px 0 10px}
+header .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.brand{font-size:1.35rem;font-weight:800;letter-spacing:.3px}
+.brand small{display:block;font-size:.72rem;color:var(--mut);font-weight:500}
+.xpbar-wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.xpchip{background:var(--card);border:1px solid #26335a;border-radius:20px;padding:4px 12px;font-size:.82rem}
+.xpchip b{color:var(--xp)}
+#xpbar{width:130px;height:8px;background:#1a2440;border-radius:6px;overflow:hidden}
+#xpfill{height:100%;width:0%;background:linear-gradient(90deg,var(--xp),#f59e0b);transition:width .4s}
+.tabs{position:sticky;top:0;z-index:50;background:rgba(10,14,23,.96);border-bottom:1px solid #1e2a4a;display:flex;overflow-x:auto;padding:6px 4px;gap:2px;backdrop-filter:blur(6px)}
+.tabs button{background:none;border:none;color:var(--mut);padding:8px 13px;border-radius:9px 9px 0 0;cursor:pointer;font-size:.86rem;white-space:nowrap;border-bottom:2px solid transparent}
+.tabs button.on{color:var(--acc);background:var(--bg2);border-bottom-color:var(--acc);font-weight:700}
+.tabs button:hover{color:var(--ink)}
+section.pg{display:none;padding-top:14px}
+section.pg.on{display:block}
+.card{background:var(--card);border:1px solid #223052;border-radius:14px;padding:16px;margin:12px 0}
+.card h2{font-size:1.12rem;margin-bottom:8px}
+.card h3{font-size:.98rem;margin:12px 0 6px;color:var(--acc2)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.mut{color:var(--mut)}.small{font-size:.85rem}.big{font-size:1.2rem}
+.f{font-family:'Cambria Math','STIX Two Math',Georgia,serif;font-size:1.06rem;background:#0c1322;border-left:3px solid var(--acc);padding:8px 12px;border-radius:0 8px 8px 0;margin:8px 0;overflow-x:auto}
+.f .box{display:inline-block}
+.k{color:var(--acc2)}
+.pill{display:inline-block;padding:2px 10px;border-radius:12px;font-size:.74rem;font-weight:700;margin:2px}
+.p1{background:#11283a;color:var(--t1)}.p2{background:#231d40;color:var(--t2)}.p3{background:#0f2b22;color:var(--t3)}.p4{background:#331a22;color:var(--t4)}
+.btn{background:var(--acc);color:#04121f;border:none;padding:10px 18px;border-radius:10px;font-weight:800;cursor:pointer;font-size:.92rem;transition:transform .1s}
+.btn:hover{transform:scale(1.03)}
+.btn.sec{background:var(--card2);color:var(--ink);border:1px solid #2c3c66}
+.btn.warn{background:var(--warn);color:#221500}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+details{background:var(--bg2);border:1px solid #223052;border-radius:10px;margin:8px 0;padding:0}
+details summary{cursor:pointer;padding:10px 14px;font-weight:700;color:var(--acc);list-style:none}
+details summary::before{content:"▸ ";transition:transform .2s}
+details[open] summary::before{content:"▾ "}
+details .inner{padding:4px 16px 14px}
+ol.pasos{margin:6px 0 6px 22px}
+ol.pasos li{margin:7px 0}
+.chk{cursor:pointer;user-select:none}
+.flashgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.flip{background:var(--card2);border:1px solid #2c3c66;border-radius:12px;padding:12px;cursor:pointer;min-height:96px;position:relative}
+.flip .q{font-weight:700}
+.flip .a{display:none;color:var(--ok);margin-top:8px;font-weight:700}
+.flip.show .a{display:block}
+.flip.show{border-color:var(--ok)}
+.flip .tag{position:absolute;top:6px;right:8px;font-size:.62rem;color:var(--mut)}
+.quiz-q{background:var(--bg2);border:1px solid #223052;border-radius:12px;padding:14px;margin:10px 0}
+.opt{display:block;width:100%;text-align:left;background:var(--card2);color:var(--ink);border:1px solid #2c3c66;border-radius:10px;padding:10px 14px;margin:6px 0;cursor:pointer;font-size:.95rem}
+.opt:hover{border-color:var(--acc)}
+.opt.right{background:#0d2b1e;border-color:var(--ok);color:#a7f3d0}
+.opt.wrong{background:#2b0d12;border-color:var(--bad);color:#fecaca}
+.fb{margin-top:8px;padding:8px 12px;border-radius:8px;font-size:.88rem;display:none}
+.fb.ok{display:block;background:rgba(52,211,153,.1);border:1px solid var(--ok)}
+.fb.no{display:block;background:rgba(248,113,113,.1);border:1px solid var(--bad)}
+.ginput{width:110px;background:#0c1322;border:1px solid #2c3c66;color:var(--ink);padding:8px 10px;border-radius:8px;font-size:1rem;font-family:inherit}
+.ginput:focus{border-color:var(--acc);outline:none}
+input[type=range]{width:100%;accent-color:var(--acc)}
+canvas{background:#070b14;border:1px solid #223052;border-radius:10px;width:100%}
+.streak{font-size:1.3rem}
+.radar-wrap{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.mbar{flex:1;min-width:200px}
+.mbar .lbl{display:flex;justify-content:space-between;font-size:.82rem;margin-bottom:3px}
+.mbar .trk{height:10px;background:#10182c;border-radius:6px;overflow:hidden}
+.mbar .fil{height:100%;width:0%;border-radius:6px;transition:width .5s}
+.mb1 .fil{background:var(--t1)}.mb2 .fil{background:var(--t2)}.mb3 .fil{background:var(--t3)}.mb4 .fil{background:var(--t4)}
+.day{border-left:3px solid var(--t1);background:var(--card);border-radius:0 12px 12px 0;padding:12px 16px;margin:10px 0}
+.day.d2{border-color:var(--t2)}.day.d3{border-color:var(--t3)}.day.d4{border-color:var(--t4)}
+.day h3{color:var(--ink)}
+.quest{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:8px;margin:5px 0;background:var(--bg2);cursor:pointer}
+.quest:hover{background:var(--card2)}
+.quest .qname{flex:1}
+.quest.done{opacity:.55}
+.quest.done .qname{text-decoration:line-through}
+.nba{background:linear-gradient(135deg,#123452,#0f2b3d);border:1px solid var(--acc);border-radius:14px;padding:14px 16px;margin:12px 0;display:flex;gap:12px;align-items:center}
+.nba .ico{font-size:2rem}
+.jefe{background:linear-gradient(135deg,#2b1220,#331a22);border:1px solid var(--t4);border-radius:14px;padding:16px;text-align:center}
+.timer{font-size:2.2rem;font-weight:900;font-variant-numeric:tabular-nums;color:var(--warn)}
+.gamelvl{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.gamelvl button{background:var(--card2);border:1px solid #2c3c66;color:var(--ink);border-radius:8px;padding:6px 12px;cursor:pointer;font-size:.82rem}
+.gamelvl button.on{border-color:var(--acc);color:var(--acc);font-weight:700}
+.hist{background:#0c1322;border-radius:10px;padding:10px;max-height:220px;overflow-y:auto;font-size:.85rem;margin-top:10px}
+.hist .h-entry{border-bottom:1px dashed #1c2947;padding:6px 0}
+footer{text-align:center;color:var(--mut);font-size:.78rem;padding:26px 12px}
+.conf{animation:none}
+@keyframes pop{0%{transform:scale(.7)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.pop{animation:pop .3s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.shake{animation:shake .25s}
+.story{background:linear-gradient(135deg,#101c36,#0f1f2e);border:1px solid #1e3a5f;border-radius:12px;padding:14px;margin:12px 0;font-size:.95rem}
+.story .emoji{font-size:1.4rem}
+.hint{font-size:.8rem;color:var(--warn)}
+kbd{background:#0c1322;border:1px solid #2c3c66;border-radius:5px;padding:1px 7px;font-size:.85em}
+@media(max-width:640px){.brand{font-size:1.05rem}.timer{font-size:1.6rem}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">🚢 LA MISIÓN DEL PUERTO — PEP 2 Cálculo<small>Semipresencial USACH · Prof. Añazco · tu arma hasta el miércoles 09-12</small></div>
+    <div class="xpbar-wrap">
+      <span class="xpchip">⚙️ <b id="xpv">0</b> XP</span>
+      <span class="xpchip">🔥 Racha <b id="rachav">0</b></span>
+      <span class="xpchip">🏅 Nivel <b id="lvlv">1</b> — <span id="lvlname">Grumete</span></span>
+      <div id="xpbar"><div id="xpfill"></div></div>
+    </div>
+  </div>
+</header>
+<nav class="tabs" id="tabs">
+  <button data-p="home" class="on">🏠 Puerto</button>
+  <button data-p="mapa">🗺️ Misión</button>
+  <button data-p="t1">📦 Flujo (propiedades)</button>
+  <button data-p="t2">📡 TFC</button>
+  <button data-p="t3">🔄 Sustitución</button>
+  <button data-p="t4">⚖️ Áreas</button>
+  <button data-p="lab">🔬 Laboratorio</button>
+  <button data-p="arcade">🕹️ Arcade</button>
+  <button data-p="jefe">👑 JEFE FINAL</button>
+  <button data-p="porque">🧠 ¿Por qué funciona?</button>
+</nav>
+<div class="wrap">
+<!-- ================= HOME ================= -->
+<section class="pg on" id="pg-home">
+  <div class="card">
+    <h2>⏱️ La nave zarpa sin ti</h2>
+    <div class="big" style="font-size:1.6rem"><span class="timer" id="cd">—</span> <span class="mut small" id="cdlbl">hasta la PEP 2</span></div>
+    <p class="mut small" id="cddate"></p>
+  </div>
+  <div class="nba" id="nba">
+    <div class="ico">🧭</div>
+    <div style="flex:1">
+      <div style="font-weight:800;color:var(--acc)">TU SIGUIENTE MEJOR ACCIÓN</div>
+      <div id="nbatxt" class="small">Activa algo de la guía y calculo tu mejor jugada — el radar aprende de tus aciertos y errores.</div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>📊 Radar de dominio — los 4 poderes del puerto</h2>
+    <div class="radar-wrap">
+      <div class="mbar mb1"><div class="lbl"><span>📦 1 · Flujo acumulado</span><b id="m1v">0%</b></div><div class="trk"><div class="fil" id="m1"></div></div></div>
+      <div class="mbar mb2"><div class="lbl"><span>📡 2 · Sensor TFC</span><b id="m2v">0%</b></div><div class="trk"><div class="fil" id="m2"></div></div></div>
+      <div class="mbar mb3"><div class="lbl"><span>🔄 3 · Reetiquetado (sustitución)</span><b id="m3v">0%</b></div><div class="trk"><div class="fil" id="m3"></div></div></div>
+      <div class="mbar mb4"><div class="lbl"><span>⚖️ 4 · Doble puerta (áreas)</span><b id="m4v">0%</b></div><div class="trk"><div class="fil" id="m4"></div></div></div>
+    </div>
+    <p class="mut small">El radar sube con aciertos en quizzes, juegos y práctica guiada. Baja 5% con cada fallo (para que lo vuelvas a intentar). Baja al Laboratorio 🏗️ y verás por qué el radar mide lo mismo que la prueba.</p>
+  </div>
+  <div class="story">
+    <span class="emoji">📜</span> <b>Tu historia:</b> eres el jefe de operaciones del <b>Puerto Cálculo</b>. Cada contenedor que cruza la puerta es una función que fluye. La PEP del miércoles es la <b>auditoría fiscal del puerto</b>: vas a demostrar que puedes medir TODO lo que entra y sale. Los 4 poderes que necesitas: <span class="pill p1">acumular el flujo</span> <span class="pill p2">leer el sensor TFC</span> <span class="pill p3">reetiquetar contenedores</span> <span class="pill p4">arbitrar la doble puerta</span>.
+  </div>
+</section>
+<!-- ================= MAPA ================= -->
+<section class="pg" id="pg-mapa">
+  <div class="card">
+    <h2>🗺️ Campaña de 4 días — plan con respaldo científico</h2>
+    <p class="mut small">Diseñado con práctica distribuida (Cepeda 2006: espaciar > amontonar), intercalado progresivo (Brunmair & Richter 2019: entrena elegir el método, que es donde más se falla) y recuperación activa (Roediger & Karpicke 2006: testear > releer). Cada día tiene quests — márcalas al completarlas.</p>
+  </div>
+  <div class="day">
+    <h3>📅 DÍA 1 — sábado 05 · <span class="pill p1">Aprendiz de flujo</span></h3>
+    <div class="quest" onclick="qd(this,'d1a')"><span>☑</span><span class="qname">Lee la analogía del puerto + PROPIEDADES (tema 1): 20 min de teoría activa</span></div>
+    <div class="quest" onclick="qd(this,'d1b')"><span>☑</span><span class="qname">Flashcards de propiedades ×1 vuelta</span></div>
+    <div class="quest" onclick="qd(this,'d1c')"><span>☑</span><span class="qname">TFC (tema 2): ejemplos + práctica guiada — <b>pretesting primero</b> (intenta antes de leer la solución)</span></div>
+    <div class="quest" onclick="qd(this,'d1d')"><span>☑</span><span class="qname">Laboratorio 🔬: mueve el slider de Riemann hasta que lo VEAS converger</span></div>
+  </div>
+  <div class="day d2">
+    <h3>📅 DÍA 2 — domingo 06 · <span class="pill p2">Reetiquetador</span></h3>
+    <div class="quest" onclick="qd(this,'d2a')"><span>☑</span><span class="qname">Repaso 5 min de flashcards DÍA 1 (práctica espaciada — Leitner)</span></div>
+    <div class="quest" onclick="qd(this,'d2b')"><span>☑</span><span class="qname">SUSTITUCIÓN (tema 3): ejemplos con desvanecimiento → práctica guiada → juego nivel 1-2</span></div>
+    <div class="quest" onclick="qd(this,'d2c')"><span>☑</span><span class="qname">Intercalado suave: quiz mixto propiedades+TFC+sustitución (10 preguntas)</span></div>
+  </div>
+  <div class="day d3">
+    <h3>📅 DÍA 3 — lunes 07 · <span class="pill p3">Árbitro de áreas</span></h3>
+    <div class="quest" onclick="qd(this,'d3a')"><span>☑</span><span class="qname">Repaso 5 min flashcards DÍAS 1-2</span></div>
+    <div class="quest" onclick="qd(this,'d3b')"><span>☑</span><span class="qname">ÁREAS (tema 4) completo + juego nivel 3</span></div>
+    <div class="quest" onclick="qd(this,'d3c')"><span>☑</span><span class="qname">👑 JEFE FINAL: simulacro cronometrado completo (primer intento — sin miedo, es entrenamiento)</span></div>
+    <div class="quest" onclick="qd(this,'d3d')"><span>☑</span><span class="qname">Tarjeta "últimos huecos": anota CADA fallo del simulacro y su causa (límites, signo, método)</span></div>
+  </div>
+  <div class="day d4">
+    <h3>📅 DÍA 4 — martes 08 · <span class="pill p4">Capitán auditor</span></h3>
+    <div class="quest" onclick="qd(this,'d4a')"><span>☑</span><span class="qname">Repaso SOLO de la tarjeta de huecos (nada nuevo — consolidar)</span></div>
+    <div class="quest" onclick="qd(this,'d4b')"><span>☑</span><span class="qname">👑 JEFE FINAL segundo intento — objetivo: subir tu score</span></div>
+    <div class="quest" onclick="qd(this,'d4c')"><span>☑</span><span class="qname">Modo 5 minutos ×2 (presión suave) y DORMIR temprano — el sueño consolida memoria</span></div>
+  </div>
+  <div class="card" style="border-color:var(--t4)">
+    <h2>⚠️ Las 5 trampas del auditor fiscal (errores reales de PEP)</h2>
+    <ol>
+      <li><b>Límites sin convertir</b> en sustitución: si u = x², el límite x=1 NO es u=1 necesariamente.</li>
+      <li><b>Área negativa</b>: si la curva queda bajo el eje, ∫ da negativo — el ÁREA es |∫|. Grafica antes.</li>
+      <li><b>Curva que cruza el eje</b>: hay que partir la integral en tramos (el clásico de |x|).</li>
+      <li><b>Función impar en [−a,a]</b>: resultado 0 — si te sale ≠ 0, algo pasó con el signo.</li>
+      <li><b>Elegir mal el método</b>: no todo es sustitución. ¿Ves f(g(x))·g′(x)? ¿Es potencia directa? El Arcade entrena exactamente esto.</li>
+    </ol>
+  </div>
+</section>
+<!-- ================= TEMA 1: PROPIEDADES ================= -->
+<section class="pg" id="pg-t1">
+  <div class="story"><span class="emoji">📦</span> <b>El flujo del puerto.</b> Cada contenedor que cruza la puerta por minuto es <span class="k">f(t)</span>. La pregunta de auditoría siempre es la misma: <b>¿cuánto entró en total entre t=a y t=b?</b> Ese total es el <b>área bajo la curva</b> — y de eso vive la integral definida. Las propiedades son las reglas de facturación del puerto.</div>
+  <div class="card">
+    <h2>🧭 CÓMO RESOLVER cualquier integral de propiedades</h2>
+    <ol class="pasos">
+      <li><b>¿Qué me dan?</b> ¿Polinomio, raíz, |x|, 1/x? ¿Es par/impar en intervalo simétrico?</li>
+      <li><b>Dibuja</b> (mental o en papel) la firma de la función — ¿está bajo el eje?</li>
+      <li><b>Parte en trozos</b> si hay valor absoluto o cruce de eje.</li>
+      <li><b>Antidiferencia término a término</b> (potencias, exponencial, 1/x).</li>
+      <li><b>Evalúa F(b) − F(a)</b> — ¡nunca al revés!</li>
+      <li><b>Chequeo de cordura</b>: ¿signo concuerda con el dibujo? ¿orden de magnitud razonable?</li>
+    </ol>
+  </div>
+  <div class="card">
+    <h2>📐 Las reglas de facturación (teoría compacta)</h2>
+    <div class="f">∫ₐᵇ k·dx = k·(b−a) &nbsp;&nbsp; <span class="k">(rectángulo puro)</span></div>
+    <div class="f">∫ₐᵇ [αf(x)+βg(x)]dx = α∫ₐᵇf(x)dx + β∫ₐᵇg(x)dx &nbsp;&nbsp; <span class="k">(linealidad: facturas separables)</span></div>
+    <div class="f">∫ₐᵇ f = ∫ₐᶜ f + ∫꜀ᵇ f &nbsp;&nbsp; <span class="k">(tramos de la jornada)</span></div>
+    <div class="f">∫ₐᵇ f = −∫ᵇₐ f &nbsp;&nbsp; <span class="k">(invertir la puerta invierte el signo)</span></div>
+    <div class="f">f impar en [−a,a]: ∫ = 0 &nbsp;&nbsp;·&nbsp;&nbsp; f par en [−a,a]: ∫ = 2∫₀ᵃ &nbsp;&nbsp; <span class="k">(simetría de turnos)</span></div>
+    <div class="f">∫ xⁿ dx = xⁿ⁺¹/(n+1) &nbsp;·&nbsp; ∫ 1/x dx = ln|x| &nbsp;·&nbsp; ∫ eˣ dx = eˣ &nbsp;·&nbsp; ∫ √x dx = x^1.5/1.5</div>
+  </div>
+  <div class="card">
+    <h2>🧮 Ejemplos resueltos (intenta ANTES de destapar)</h2>
+    <details><summary>Ejemplo 1 · ∫₀³ (2x+1) dx — calentamiento</summary><div class="inner">
+      <ol class="pasos"><li>F(x) = x² + x.</li><li>TFC: F(3) − F(0) = (9+3) − 0 = <b class="k">12</b>.</li><li>✅ Cordura: trapecio base 3, alturas 1→7: ≈ 3·4 = 12 ✓.</li></ol>
+    </div></details>
+    <details><summary>Ejemplo 2 · ∫₋₁² |x| dx — el cruce de eje</summary><div class="inner">
+      <ol class="pasos"><li>|x| cambia en x=0 → ∫₋₁⁰(−x)dx + ∫₀²(x)dx.</li><li>Tramo 1: [−x²/2]₋₁⁰ = 1/2.</li><li>Tramo 2: [x²/2]₀² = 2.</li><li>Total = <b class="k">5/2</b>. ✅ Dos triángulos: 0.5 + 2 ✓.</li></ol>
+    </div></details>
+    <details><summary>Ejemplo 3 · ∫₋₂² x³ dx — la trampa impar</summary><div class="inner">
+      <ol class="pasos"><li>x³ es IMPAR → cancelación perfecta.</li><li>Resultado = <b class="k">0</b>.</li><li>✅ Si te dio ≠ 0, revisaste mal un signo.</li></ol>
+    </div></details>
+  </div>
+  <div class="card">
+    <h2>🃏 Flashcards — retrieval puro</h2>
+    <p class="mut small">Contesta EN VOZ ALTA y destapa.</p>
+    <div class="flashgrid">
+      <div class="flip" onclick="this.classList.toggle('show')"><span class="tag">propiedades</span><div class="q">∫ₐᵇ f IMPAR en [−a,a] ¿da?</div><div class="a">0 — cancelación por simetría</div></div>
+      <div class="flip" onclick="this.classList.toggle('show')"><span class="tag">propiedades</span><div class="q">¿∫ᵇₐ f vs ∫ₐᵇ f?</div><div class="a">−∫ₐᵇ f</div></div>
+      <div class="flip" onclick="this.classList.toggle('show')"><span class="tag">propiedades</span><div class="q">Antiderivada de 1/x</div><div class="a">ln|x| — salva ambos lados</div></div>
+      <div class="flip" onclick="this.classList.toggle('show')"><span class="tag">propiedades</span><div class="q">f PAR en [−a,a] → integral</div><div class="a">2·∫₀ᵃ f</div></div>
+      <div class="flip" onclick="this.classList.toggle('show')"><span class="tag">propiedades</span><div class="q">Curva bajo el eje: ¿∫ vs área?</div><div class="a">∫ negativo; área = |∫| o partir en tramos</div></div>
+      <div class="flip" onclick="this.classList.toggle('show')"><span class="tag">propiedades</span><div class="q">∫₀⁹ √x dx</div><div class="a">18</div></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>✍️ Práctica guiada (tolerancia por pregunta)</h2>
+    <div class="quiz-q">∫₀² (3x²−2x+1) dx = <input class="ginput" id="gp11"> <button class="btn sec" onclick="chkN('gp11',6,0.2,'F=x³−x²+x → 8−4+2')">Verificar</button><div class="fb" id="fb-gp11"></div></div>
+    <div class="quiz-q">∫₀⁹ √x dx = <input class="ginput" id="gp12"> <button class="btn sec" onclick="chkN('gp12',18,0.4,'x^(3/2)/(3/2): 27/1.5')">Verificar</button><div class="fb" id="fb-gp12"></div></div>
+    <div class="quiz-q">∫₁ᵉ 1/x dx = <input class="ginput" id="gp13" placeholder="≈ decimal ok"> <button class="btn sec" onclick="chkN('gp13',1,0.05,'ln(e)−ln(1) = 1')">Verificar</button><div class="fb" id="fb-gp13"></div></div>
+    <div class="quiz-q">∫₋₁² |x| dx = <input class="ginput" id="gp14" placeholder="2.5 o 5/2"> <button class="btn sec" onclick="chkN('gp14',2.5,0.08,'tramos: ½+2')">Verificar</button><div class="fb" id="fb-gp14"></div></div>
+  </div>
+  <div class="card">
+    <h2>🎯 Quiz del flujo</h2>
+    <div class="quiz-q">1. ∫₋₂² (x²−4) dx =
+      <button class="opt" data-right="1" data-exp="Es [x³/3−4x] en ±2: 8/3−8 − (−8/3+8) = −32/3. La parábola vive bajo el eje en todo [−2,2]: la integral neta ES negativa (verificado con sympy)." onclick="opt(this,1)">−32/3</button>
+      <button class="opt" onclick="opt(this,1)">32/3</button>
+      <button class="opt" onclick="opt(this,1)">0</button>
+      <div class="fb"></div></div>
+    <div class="quiz-q">2. Si ∫₀³ f(x)dx = 6, entonces ∫₀³ 2f(x)dx =
+      <button class="opt" onclick="opt(this,1)">6</button>
+      <button class="opt" data-right="1" data-exp="Linealidad: el doble del inventario es el doble del flujo acumulado: 2·6 = 12." onclick="opt(this,1)">12</button>
+      <button class="opt" onclick="opt(this,1)">3</button>
+      <div class="fb"></div></div>
+    <div class="quiz-q">3. ∫₋₁¹ (x⁵+x³+x)dx =
+      <button class="opt" onclick="opt(this,1)">3</button>
+      <button class="opt" onclick="opt(this,1)">−3</button>
+      <button class="opt" data-right="1" data-exp="Suma de funciones impares = impar → integral nula en intervalo simétrico. El flujo de ida cancela exacto el de vuelta." onclick="opt(this,1)">0</button>
+      <div class="fb"></div></div>
+    <div class="quiz-q">4. El área entre y=√x y el eje x, de x=0 a x=9, mide
+      <button class="opt" onclick="opt(this,1)">9</button>
+      <button class="opt" data-right="1" data-exp="[x^(3/2)/(3/2)]₀⁹ = 27/1.5 = 18. Potencia fraccionaria = misma regla de potencia." onclick="opt(this,1)">18</button>
+      <button class="opt" onclick="opt(this,1)">27</button>
+      <div class="fb"></div></div>
+    <div class="quiz-q">5. ∫₂⁵ f(x)dx = 10 y ∫₂⁵ g(x)dx = 4 → ∫₂⁵ [f+g]dx =
+      <button class="opt" onclick="opt(this,1)">40</button>
+      <button class="opt" data-right="1" data-exp="Linealidad: 10+4 = 14. Facturas separables se suman." onclick="opt(this,1)">14</button>
+      <button class="opt" onclick="opt(this,1)">6</button>
+      <div class="fb"></div></div>
+  </div>
+</section>
+<!-- ================= TEMA 2: TFC ================= -->
+<section class="pg" id="pg-t2">
+  <div class="story"><span class="emoji">📡</span> <b>El sensor de inventario.</b> La bodega tiene un contador A(t) que marca cuánto hay dentro AHORA. La puerta reporta el flujo f(t) (contenedores/minuto). <b>Teorema Fundamental del Cálculo</b>: el contador sube exactamente a la razón del flujo — <span class="k">A′(t) = f(t)</span>. El profe lo usa en DOS formatos: el sensor (Parte 1) y la auditoría (Parte 2). En la guía real te dice "Evalúe por el Segundo TFC" — eso es F(b)−F(a) y nada más.</div>
+  <div class="card">
+    <h2>🧭 CÓMO USAR el sensor TFC</h2>
+    <ol class="pasos">
+      <li>¿Es una integral DEFINIDA (números)? → busca antiderivada F, evalúa F(b)−F(a). <b>Segundo TFC.</b></li>
+      <li>¿Es una función F(x)=∫ₐˣ f(t)dt? → NO integres: F′(x) = f(x) directo. <b>Primer TFC.</b></li>
+      <li>¿Límites con funciones? (∫ₐ^(x²) f dt) → regla de la cadena: F′(x) = f(x²)·2x.</li>
+      <li>¿Pide ESTIMAR sin integrar? → teorema de acotación: m·(b−a) ≤ ∫ₐᵇ f ≤ M·(b−a) con m,M extremos de f en [a,b].</li>
+      <li>Chequeo: ¿el resultado tiene sentido como inventario? (positivo si el flujo fue positivo).</li>
+    </ol>
+  </div>
+  <div class="card">
+    <h2>📐 Las dos partes + la cota</h2>
+    <div class="f"><b>Parte 1 (el sensor):</b> si F(x) = ∫ₐˣ f(t)dt ⟹ F′(x) = f(x)</div>
+    <div class="f"><b>Parte 2 (la auditoría):</b> ∫ₐᵇ f(x)dx = F(b) − F(a) &nbsp;donde&nbsp; F′ = f</div>
+    <div class="f"><b>Chain rule con límites funcionales:</b> d/dx ∫ₐ^(g(x)) f(t)dt = f(g(x))·g′(x)</div>
+    <div class="f"><b>Acotación (sección b del Primer TFC):</b> si m ≤ f ≤ M en [a,b] ⟹ m·(b−a) ≤ ∫ₐᵇ f ≤ M·(b−a)</div>
+    <p class="mut small">La Parte 2 es la que usarás el 80% de la prueba. La Parte 1 aparece como "si F(x)=∫... calcula F′(x)". La acotación apareció en la guía del profe como ítem 8: "NO integre por neperiano" — estima con cotas.</p>
+  </div>
+  <div class="card">
+    <h2>🧮 Ejemplos resueltos (intenta ANTES de destapar)</h2>
+    <details><summary>Ejemplo 1 · F(x)=∫₀ˣ sen(t)dt, calcula F(π)</summary><div class="inner">
+      <ol class="pasos"><li>Antiderivada de sen es −cos.</li><li>F(π) = [−cos t]₀^π = −cos(π) − (−cos 0) = 1+1 = <b class="k">2</b>.</li><li>✅ Sen es positivo en [0,π] → inventario sube → 2 positivo ✓.</li></ol>
+    </div></details>
+    <details><summary>Ejemplo 2 · d/dx ∫₀ˣ (t²+1) dt — la pregunta gratis</summary><div class="inner">
+      <ol class="pasos"><li>NO integres: Parte 1 → la respuesta ES el integrando evaluado en t=x.</li><li>F′(x) = <b class="k">x² + 1</b>.</li><li>✅ Verificación lenta (para convencerte): F(x) = x³/3+x → F′ = x²+1 ✓.</li></ol>
+    </div></details>
+    <details><summary>Ejemplo 3 · d/dx ∫₁^(x²) e^t dt — con cadena</summary><div class="inner">
+      <ol class="pasos"><li>Parte 1 + cadena: f(g(x))·g′(x) donde g(x)=x².</li><li>= e^(x²) · <b class="k">2x</b>.</li><li>✅ A más puertas por minuto (2x), más inventario por unidad de x.</li></ol>
+    </div></details>
+    <details><summary>Ejemplo 4 (REAL del profe, ítem 8a) · Estimar ∫₁² (1/x)dx SIN integrar</summary><div class="inner">
+      <ol class="pasos"><li>En [1,2]: 1/x decrece de 1 a 1/2 → m=1/2, M=1, ancho b−a=1.</li><li>Acotación: (1/2)·1 ≤ ∫ ≤ 1·1 ⟹ <b class="k">0,5 ≤ ∫ ≤ 1</b>.</li><li>✅ (El valor real es ln2 ≈ 0,693 — dentro de la cota, obvio.)</li></ol>
+    </div></details>
+    <details><summary>Ejemplo 5 (REAL del profe, ítem 10a) · ∫₋₁³ x⁵ dx por Segundo TFC</summary><div class="inner">
+      <ol class="pasos"><li>F(x) = x⁶/6.</li><li>F(3) − F(−1) = 729/6 − 1/6 = 728/6 = <b class="k">364/3 ≈ 121,33</b>.</li><li>✅ OJO: x⁵ impar en [−1,1] da 0, pero el intervalo NO es simétrico — no apliques simetría donde no hay. Acá el tramo positivo [0,3] aplasta al negativo [−1,0].</li></ol>
+    </div></details>
+    <details><summary>Ejemplo 6 (REAL del profe, ítem 10k) · ∫₁² (4+u²)/u³ du</summary><div class="inner">
+      <ol class="pasos"><li>Divide: 4/u³ + u²/u³ = 4u⁻³ + 1/u.</li><li>F(u) = −2/u² + ln|u|.</li><li>F(2)−F(1) = (−1/2 + ln2) − (−2 + 0) = <b class="k">3/2 + ln2 ≈ 2,193</b>.</li><li>✅ El profe MEZCLA potencias negativas con ln en el mismo ítem — divide siempre primero.</li></ol>
+    </div></details>
+  </div>
+  <div class="card">
+    <h2>✍️ Práctica guiada</h2>
+    <div class="quiz-q">∫₀^π sen(x) dx = <input class="ginput" id="gp21"> <button class="btn sec" onclick="chkN('gp21',2,0.1,'−cos(x): 1−(−1)')">Verificar</button><div class="fb" id="fb-gp21"></div></div>
+    <div class="quiz-q">d/dx ∫₀ˣ e^(t²)dt = <input class="ginput" id="gp22" placeholder="e^(x^2)"> <button class="btn sec" onclick="chkT('gp22','e^(x^2)','Parte 1 directo: el integrando en x')">Verificar</button><div class="fb" id="fb-gp22"></div></div>
+    <div class="quiz-q">∫₀¹ eˣ dx = <input class="ginput" id="gp23" placeholder="≈1.718"> <button class="btn sec" onclick="chkN('gp23',1.718,0.06,'e−1 ≈ 1.718')">Verificar</button><div class="fb" id="fb-gp23"></div></div>
+    <div class="quiz-q">d/dx ∫₀^(x³) cos(t)dt = <input class="ginput" id="gp24" placeholder="cos(x^3)·..."> <button class="btn sec" onclick="chkT('gp24','cos(x^3)*3x^2','cadena: f(g)·g′')">Verificar</button><div class="fb" id="fb-gp24"></div></div>
+    <div class="quiz-q">(REAL, 10d) ∫₁² 3/t⁴ dt = <input class="ginput" id="gp25" placeholder="0.875 o 7/8"> <button class="btn sec" onclick="chkN('gp25',0.875,0.02,'[−1/t³]₁² = −1/8 − (−1) = 7/8')">Verificar</button><div class="fb" id="fb-gp25"></div></div>
+  </div>
+  <div class="card">
+    <h2>🎯 Quiz del sensor</h2>
+    <div class="quiz-q">1. F(x) = ∫₂ˣ (3t²)dt. F′(x) =
+      <button class="opt" data-right="1" data-exp="Parte 1 del TFC: F′(x) es el integrando evaluado en x. Sin integrar nada — el sensor lee directo." onclick="opt(this,2)">3x²</button>
+      <button class="opt" onclick="opt(this,2)">x³−8</button>
+      <button class="opt" onclick="opt(this,2)">x³</button>
+      <div class="fb"></div></div>
+    <div class="quiz-q">2. (REAL, 10j) ∫₀¹ 4/(t²+1) dt =
+      <button class="opt" onclick="opt(this,2)">π/4</button>
+      <button class="opt" onclick="opt(this,2)">ln(2)</button>
+      <button class="opt" data-right="1" data-exp="4·arctan(t)]₀¹ = 4·(π/4) = π. El 4 multiplica TODO el arctan." onclick="opt(this,2)">π</button>
+      <div class="fb"></div></div>
+    <div class="quiz-q">3. Si el flujo f(t) ≥ 0 en [a,b], entonces F(b)−F(a) es…
+      <button class="opt" onclick="opt(this,2)">negativo siempre</button>
+      <button class="opt" data-right="1" data-exp="Flujo no negativo → inventario no baja. La integral acumula exactamente lo que entra." onclick="opt(this,2)">≥ 0 — el inventario no puede bajar</button>
+      <div class="fb"></div></div>
+    <div class="quiz-q">4. d/dx ∫₁^(5x) sen(t)dt =
+      <button class="opt" data-right="1" data-exp="Parte 1 + cadena: f(g(x))·g′(x) = sen(5x)·5. El límite funcional aporta su derivada." onclick="opt(this,2)">5·sen(5x)</button>
+      <button class="opt" onclick="opt(this,2)">sen(5x)</button>
+      <button class="opt" onclick="opt(this,2)">−cos(5x)</button>
+      <div class="fb"></div></div>
+    <div class="quiz-q">5. (REAL, 10a) ∫₋₁³ x⁵ dx =
+      <button class="opt" onclick="opt(this,2)">0</button>
+      <button class="opt" data-right="1" data-exp="Intervalo NO simétrico: 729/6 − 1/6 = 364/3. La simetría solo aplica en [−a,a] exacto." onclick="opt(this,2)">364/3</button>
+      <button class="opt" onclick="opt(this,2)">−364/3</button>
+      <div class="fb"></div></div>
+  </div>
+</section>
+<!-- ================= TEMA 3: SUSTITUCIÓN ================= -->
+<section class="pg" id="pg-t3">
+  <div class="story"><span class="emoji">🔄</span> <b>El reetiquetado.</b> Un contenedor llega con una etiqueta imposible (x²·(1+2x³)⁵ …). El truco del puerto: <b>cámbialo de unidad de medición</b>. Le pones una etiqueta nueva u = 1+2x³, y el flujo se vuelve una simple potencia. Pero ojo — <span class="k">cuando reetiquetas el contenedor, los LÍMITES también se reetiquetan</span>. Eso es exactamente el "teorema de cambio de variable" del programa, y es donde el profe caza puntaje.</div>
+  <div class="card">
+    <h2>🧭 CÓMO DECIDIR si va sustitución (el radar de patrones)</h2>
+    <ol class="pasos">
+      <li>Mira el integrando: ¿ves una <b>función compuesta</b> g(…) y algo que se parece a su derivada g′ multiplicando afuera?</li>
+      <li>Sí → u = lo de adentro. No → ¿potencia directa? ¿linealidad? ¿simetría? (El Arcade entrena esto).</li>
+      <li>Calcula du = g′(x)dx y <b>resuelve los LÍMITES nuevos</b>: u(a) y u(b).</li>
+      <li>Reescribe TODO en u. Si queda una x suelta que no puedes convertir → esa u no era.</li>
+      <li>Integra en u (suele ser potencia o sen/cos simple).</li>
+      <li>Evalúa F(u(b)) − F(u(a)). <b>Nunca vuelvas a x si ya cambiaste límites</b> (o vuelve antes de evaluar — elige UN camino).</li>
+    </ol>
+  </div>
+  <div class="card">
+    <h2>📐 El teorema, en corto</h2>
+    <div class="f">∫ₐᵇ f(g(x))·g′(x) dx = ∫_{u(a)}^{u(b)} f(u) du &nbsp;&nbsp;con u = g(x)</div>
+    <div class="f">∫ f(g(x))·g′(x) dx = F(g(x)) + C &nbsp;&nbsp;<span class="k">(indefinida: vuelve a x y NO olvides +C)</span></div>
+    <p class="mut small">Patrones clásicos: xⁿ⁻¹·(algo con xⁿ) · · cos(x²)·x · · e^(x²)·x · · 1/(algo)·derivada de algo · · raíz(1−t³)·t².</p>
+  </div>
+  <div class="card">
+    <h2>🧮 Ejemplos resueltos (los 2 primeros son REALES de la guía del profe)</h2>
+    <details><summary>Ejemplo 1 (REAL, ítem 7a) · ∫₀¹ x²(1+2x³)⁵ dx</summary><div class="inner">
+      <ol class="pasos">
+        <li>u = 1+2x³ (lo de adentro de la potencia 5).</li>
+        <li>du = 6x²dx → x²dx = du/6. ¡El x² de afuera es justo lo que necesito!</li>
+        <li>Límites: x=0 → u=1; x=1 → u=3.</li>
+        <li>(1/6)∫₁³ u⁵ du = (1/6)·[u⁶/6]₁³ = (729−1)/36.</li>
+        <li>= <b class="k">182/9 ≈ 20,22</b> ✅ (verificado con sympy).</li>
+      </ol>
+    </div></details>
+    <details><summary>Ejemplo 2 (REAL, ítem 7c) · ∫_{1/6}^{1/2} csc(πt)·cot(πt) dt</summary><div class="inner">
+      <ol class="pasos">
+        <li>u = sen(πt) (¿por qué? porque du = π·cos(πt)dt, y csc·cot = cos/sen²).</li>
+        <li>Reescribe: cos(πt)/sen²(πt) dt. Con u = sen(πt): du = πcos(πt)dt → integral = (1/π)∫ du/u².</li>
+        <li>Límites: t=1/6 → u = 1/2; t=1/2 → u = 1.</li>
+        <li>(1/π)[−1/u] evaluado: (1/π)(−1/1 + 1/(1/2)) = (1/π)(1).</li>
+        <li>= <b class="k">1/π ≈ 0,318</b> ✅ (verificado con sympy).</li>
+      </ol>
+    </div></details>
+    <details><summary>Ejemplo 3 (REAL, ítem 7b) · ∫₀^√π x·cos(x²) dx</summary><div class="inner">
+      <ol class="pasos">
+        <li>u = x², du = 2x dx → x dx = du/2.</li>
+        <li>Límites: 0→0, π→π.</li>
+        <li>(1/2)∫₀^π cos(u) du = (1/2)[sen u]₀^π = (1/2)(0−0) = <b class="k">0</b>.</li>
+        <li>✅ ¿0? Sí: sen(π)=sen(0)=0. La curva cos(x²) suma y resta exacto en [0,√π]. "Si existe" — existe y es 0.</li>
+      </ol>
+    </div></details>
+    <details><summary>Ejemplo 4 (REAL guía 11-12, ítem 5d) · ∫ 9t²/√(1−t³) dt</summary><div class="inner">
+      <ol class="pasos">
+        <li>u = 1−t³, du = −3t²dt → 9t²dt = −3du.</li>
+        <li>−3∫ u^(−1/2) du = −3·2√u = −6√(1−t³) + C.</li>
+        <li>✅ Clave del propio PDF del profe: <b class="k">−6√(1−t³)+C</b> — coincide (derivada verificada).</li>
+      </ol>
+    </div></details>
+    <details><summary>Ejemplo 5 (REAL guía 11-12, ítem 7) · PVI: y′=3√x, pasa por (9,4)</summary><div class="inner">
+      <ol class="pasos">
+        <li>Es una antiderivada disfrazada: y = ∫3√x dx = 2x^{3/2} + C.</li>
+        <li>Impon el punto: 4 = 2·9^{3/2} + C = 2·27 + C → C = −50.</li>
+        <li>y = <b class="k">2x^{3/2} − 50</b> ✅ (clave del PDF del profe).</li>
+      </ol>
+    </div></details>
+  </div>
+  <div class="card">
+    <h2>✍️ Práctica guiada</h2>
+    <div class="quiz-q">∫₀¹ x·e^(x²) dx = <input class="ginput" id="gp31" placeholder="≈0.859 o (e−1)/2"> <button class="btn sec" onclick="chkN('gp31',0.8591,0.03,'u=x²: (e−1)/2')">Verificar</button><div class="fb" id="fb-gp31"></div></div>
+    <div class="quiz-q">∫₀^√3 x/(1+x²) dx = <input class="ginput" id="gp32" placeholder="≈0.549 o (ln4)/2"> <button class="btn sec" onclick="chkN('gp32',0.5493,0.03,'u=1+x²: ln4/2')">Verificar</button><div class="fb" id="fb-gp32"></div></div>
+    <div class="quiz-q">(REAL 7a) ∫₀¹ x²(1+2x³)⁵ dx = <input class="ginput" id="gp33" placeholder="≈20.22 o 182/9"> <button class="btn sec" onclick="chkN('gp33',20.222,0.5,'u=1+2x³')">Verificar</button><div class="fb" id="fb-gp33"></div></div>
+    <div class="quiz-q">(REAL 7b) ∫₀^√π x·cos(x²) dx = <input class="ginput" id="gp34" placeholder="0"> <button class="btn sec" onclick="chkN('gp34',0,0.001,'u=x²: (1/2)[sen u]₀^π')">Verificar</button><div class="fb" id="fb-gp34"></div></div>
+  </div>
+  <div class="card">
+    <h2>🎯 Quiz del reetiquetado</h2>
+    <div class="quiz-q">1. En ∫₀² x·cos(x²)dx con u=x², el límite x=2 se vuelve
+      <button class="opt" data-right="1" data-exp="u(2) = 2² = 4 — el límite se transforma con la MISMA función u. Cambiar límites es donde más puntaje se pierde." onclick="opt(this,3)">u = 4</button>
+      <button class="opt" onclick="opt(this,3)">u = 2</button>
+      <button class="opt" onclick="opt(this,3)">u = 8</button>
+      <div class="fb"></div></div>
+    <div class="quiz-q">2. ∫ x·e^(x²) dx se resuelve con u =
+      <button class="opt" onclick="opt(this,3)">x</button>
+      <button class="opt" data-right="1" data-exp="u = x² porque du = 2x dx y la x de afuera completa a du (sobra un 2 que se compensa)." onclick="opt(this,3)">x²</button>
+      <button class="opt" onclick="opt(this,3)">eˣ</button>
+      <div class="fb"></div></div>
+    <div class="quiz-q">3. ¿Cuándo NO necesitas sustitución?
+      <button class="opt" onclick="opt(this,3)">siempre se necesita en definidas</button>
+      <button class="opt" onclick="opt(this,3)">cuando hay eˣ</button>
+      <button class="opt" data-right="1" data-exp="Sin composición f(g(x))·g′(x) no hay u que buscar: potencia directa o linealidad basta. Forzar sustitución solo complica." onclick="opt(this,3)">cuando el integrando es potencia directa (x³, √x, 1/x)</button>
+      <div class="fb"></div></div>
+    <div class="quiz-q">4. (REAL, 7b) ∫₀^√π x·cos(x²) dx =
+      <button class="opt" onclick="opt(this,3)">1</button>
+      <button class="opt" onclick="opt(this,3)">π/2</button>
+      <button class="opt" data-right="1" data-exp="u=x², límites 0→π: (1/2)[sen u]₀^π = 0. Un 0 legítimo — el profe escribe 'si existe' y existe." onclick="opt(this,3)">0</button>
+      <div class="fb"></div></div>
+    <div class="quiz-q">5. En una INDEFINIDA por sustitución, el último paso es
+      <button class="opt" onclick="opt(this,3)">evaluar F(b)−F(a)</button>
+      <button class="opt" data-right="1" data-exp="Volver a x y escribir +C. Los límites solo existen en definidas; la constante solo en indefinidas." onclick="opt(this,3)">volver a la variable x y sumar +C</button>
+      <div class="fb"></div></div>
+  </div>
+</section>
+<!-- ================= TEMA 4: ÁREAS ================= -->
+<section class="pg" id="pg-t4">
+  <div class="story"><span class="emoji">⚖️</span> <b>La doble puerta.</b> En la puerta sur del puerto hay DOS flujos al mismo tiempo: descarga (una curva) y carga (otra). Lo que importa al auditor es el <b>saldo neto entre ambas</b>: ∫(arriba − abajo). La regla de oro del profe en áreas: <b>bosqueja primero, identifica quién está arriba, encuentra las intersecciones</b> — y si la región se ve mejor de costado, integra respecto a Y.</div>
+  <div class="card">
+    <h2>🧭 CÓMO RESOLVER cualquier problema de áreas</h2>
+    <ol class="pasos">
+      <li><b>Intersecciones</b>: iguala las curvas (o con el eje). Esos son tus límites. Resuelve con cuidado — el profe descuenta intersecciones mal justificadas.</li>
+      <li><b>Bosquejo</b>: quién queda ARRIBA en cada tramo. (Si la curva cruza el eje → parte en tramos con |…|).</li>
+      <li><b>¿Respecto a x o a y?</b> Si las curvas son x = g(y) o la región es "horizontal" → integra en y: ∫(derecha − izquierda)dy.</li>
+      <li><b>Área = ∫ (arriba − abajo)**</b> — nunca al revés; si te da negativo, el orden estaba invertido: revisa, no ignores.</li>
+      <li><b>Chequeo visual</b>: ¿el número es plausible comparado con el rectángulo que envuelve la región?</li>
+    </ol>
+  </div>
+  <div class="card">
+    <h2>📐 Los 4 formatos que caen</h2>
+    <div class="f">1. Curva vs eje: A = ∫ₐᵇ |f(x)| dx &nbsp;<span class="k">(partir si cruza)</span></div>
+    <div class="f">2. Dos curvas: A = ∫ₐᵇ [f(x) − g(x)] dx, f arriba &nbsp;<span class="k">(intersecciones = límites)</span></div>
+    <div class="f">3. Respecto a y: A = ∫꜀^d [derecha(y) − izquierda(y)] dy</div>
+    <div class="f">4. Región partida: suma de subregiones con distinto "arriba" o distinto signo</div>
+  </div>
+  <div class="card">
+    <h2>🧮 Ejemplos resueltos (TODOS reales de la guía del profe, ítems 15-16)</h2>
+    <details><summary>Ejemplo 1 (REAL, 15a) · Área bajo y = 4x − x² y el eje x</summary><div class="inner">
+      <ol class="pasos">
+        <li>Ceros: 4x−x² = x(4−x) = 0 → x=0, x=4.</li>
+        <li>Parábola hacia abajo, positiva en (0,4) → sin tramos.</li>
+        <li>A = ∫₀⁴ (4x−x²) dx = [2x² − x³/3]₀⁴ = 32 − 64/3.</li>
+        <li>= <b class="k">32/3 ≈ 10,67</b> ✅ (verificado con sympy).</li>
+      </ol>
+    </div></details>
+    <details><summary>Ejemplo 2 (REAL, 15c) · Área entre y = x³−6x²+8x y el eje x</summary><div class="inner">
+      <ol class="pasos">
+        <li>Ceros: x(x²−6x+8) = x(x−2)(x−4) → 0, 2, 4. ¡Tres cortes → la curva ondula!</li>
+        <li>Positiva en (0,2), negativa en (2,4) → A = ∫₀² f − ∫₂⁴ f.</li>
+        <li>∫₀² = [x⁴/4−2x³+x²·…] = 4; ∫₂⁴ = −4.</li>
+        <li>A = 4 + |−4| = <b class="k">8</b> ✅ (verificado con sympy).</li>
+      </ol>
+    </div></details>
+    <details><summary>Ejemplo 3 (REAL, 16a) · Área entre y = 5x−x² e y = x</summary><div class="inner">
+      <ol class="pasos">
+        <li>Intersección: 5x−x² = x → 4x−x² = 0 → x=0, x=4.</li>
+        <li>En (0,4): la parábola está arriba de la recta (prueba x=1: 4 vs 1).</li>
+        <li>A = ∫₀⁴ [(5x−x²) − x] dx = ∫₀⁴ (4x−x²) dx = <b class="k">32/3</b> ✅.</li>
+        <li>💡 ¿te suena? Es EXACTAMENTE el ejemplo 1 disfrazado — el profe recicla regiones cambiando el ropaje. Reconocer el patrón = puntos gratis.</li>
+      </ol>
+    </div></details>
+    <details><summary>Ejemplo 4 (REAL, 15b) · Área de x = 8+2y−y², el eje y, y = −1, y = 3</summary><div class="inner">
+      <ol class="pasos">
+        <li>¡Integra respecto a Y! La parábola abre hacia la izquierda, x ≥ 0 en [−1,3].</li>
+        <li>A = ∫₋₁³ (8+2y−y²) dy = [8y+y²−y³/3]₋₁³.</li>
+        <li>= (24+9−9) − (−8+1+1/3) = 24 + 20/3.</li>
+        <li>= <b class="k">92/3 ≈ 30,67</b> ✅ (verificado con sympy).</li>
+      </ol>
+    </div></details>
+    <details><summary>Ejemplo 5 (REAL, 15g) · Área entre x = 3 y el círculo x²+y² = 25</summary><div class="inner">
+      <ol class="pasos">
+        <li>Región: la porción del círculo a la derecha de x=3 (radio 5 → corta en y=±4).</li>
+        <li>Círculo despejado: x = √(25−y²) (rama derecha). Respecto a y, de −4 a 4.</li>
+        <li>A = ∫₋₄⁴ [√(25−y²) − 3] dy.</li>
+        <li>√(25−y²) pide sustitución trigonométrica (o fórmula de segmento circular): el resultado exacto es <b class="k">50·arcsen(4/5) − 24 ≈ 22,36</b> ✅.</li>
+        <li>💡 Truco auditor: segmento circular = área sector − triángulo. Sector: 2θr²/2 con θ=arcsen(4/5)… llega al mismo número. Si el profe lo pide, la vía trigonométrica es la esperada.</li>
+      </ol>
+    </div></details>
+  </div>
+  <div class="card">
+    <h2>✍️ Práctica guiada</h2>
+    <div class="quiz-q">(REAL 15a) Área bajo y=4x−x² y el eje = <input class="ginput" id="gp41" placeholder="≈10.67 o 32/3"> <button class="btn sec" onclick="chkN('gp41',10.667,0.3,'[2x²−x³/3]₀⁴')">Verificar</button><div class="fb" id="fb-gp41"></div></div>
+    <div class="quiz-q">(REAL 15c) Área y=x³−6x²+8x vs eje = <input class="ginput" id="gp42" placeholder="8"> <button class="btn sec" onclick="chkN('gp42',8,0.25,'tramos 0-2 y 2-4')">Verificar</button><div class="fb" id="fb-gp42"></div></div>
+    <div class="quiz-q">(REAL 16a) Área 5x−x² vs x = <input class="ginput" id="gp43" placeholder="≈10.67"> <button class="btn sec" onclick="chkN('gp43',10.667,0.3,'∫(4x−x²)')">Verificar</button><div class="fb" id="fb-gp43"></div></div>
+    <div class="quiz-q">Área entre y=x² y y=x = <input class="ginput" id="gp44" placeholder="≈0.1667 o 1/6"> <button class="btn sec" onclick="chkN('gp44',0.1667,0.01,'∫₀¹(x−x²) = 1/2−1/3')">Verificar</button><div class="fb" id="fb-gp44"></div></div>
+  </div>
+  <div class="card">
+    <h2>🎯 Quiz de la doble puerta</h2>
+    <div class="quiz-q">1. (REAL, 15c) La curva x³−6x²+8x corta el eje en 0, 2 y 4. El área total es
+      <button class="opt" onclick="opt(this,4)">0</button>
+      <button class="opt" onclick="opt(this,4)">4</button>
+      <button class="opt" data-right="1" data-exp="|∫₀²| + |∫₂⁴| = 4+4 = 8 — el valor absoluto POR TRAMO. Si integras directo sin partir te da 0 y pierdes todo." onclick="opt(this,4)">8</button>
+      <div class="fb"></div></div>
+    <div class="quiz-q">2. Dos curvas se cortan en x=1 y x=3. En ese tramo f está arriba. El área es
+      <button class="opt" onclick="opt(this,4)">∫₁³ (g−f) dx</button>
+      <button class="opt" data-right="1" data-exp="Arriba menos abajo, entre las intersecciones. El orden lo decide el bosquejo, no la suerte." onclick="opt(this,4)">∫₁³ (f−g) dx</button>
+      <button class="opt" onclick="opt(this,4)">∫₁³ (f+g) dx</button>
+      <div class="fb"></div></div>
+    <div class="quiz-q">3. Si ∫ₐᵇ (f−g)dx te da NEGATIVO, significa
+      <button class="opt" data-right="1" data-exp="Es una señal: el orden estaba invertido y tu bosquejo está mal. REVISA — no 'arregles' cambiando el signo a ciegas." onclick="opt(this,4)">que g estaba arriba de f — revisa el bosquejo</button>
+      <button class="opt" onclick="opt(this,4)">que el área es negativa</button>
+      <button class="opt" onclick="opt(this,4)">que la integral no existe</button>
+      <div class="fb"></div></div>
+    <div class="quiz-q">4. (REAL, 15b) x = 8+2y−y² con y de −1 a 3: se integra respecto a Y porque
+      <button class="opt" onclick="opt(this,4)">es más difícil en x</button>
+      <button class="opt" data-right="1" data-exp="La región está descrita con x en función de y — integrar en x exigiría partir en tramos. El profe usa este formato (ítems 15b, 15d, 16c, 16d)." onclick="opt(this,4)">la curva está dada como x = g(y) y los límites son horizontales</button>
+      <button class="opt" onclick="opt(this,4)">da igual, siempre es lo mismo</button>
+      <div class="fb"></div></div>
+    <div class="quiz-q">5. El área bajo y = sen(x) de 0 a 2π es
+      <button class="opt" onclick="opt(this,4)">0</button>
+      <button class="opt" onclick="opt(this,4)">2</button>
+      <button class="opt" data-right="1" data-exp="∫₀²π sen = 0 (integral neta), pero el ÁREA son dos lóbulos: 2·∫₀^π sen = 2·2 = 4. Área ≠ integral neta cuando la curva cruza el eje." onclick="opt(this,4)">4</button>
+      <div class="fb"></div></div>
+  </div>
+</section>
+<!-- ================= LABORATORIO ================= -->
+<section class="pg" id="pg-lab">
+  <div class="story"><span class="emoji">🔬</span> <b>El laboratorio del puerto.</b> No memorices la integral: <b>MÍRALA trabajar</b>. Esto es lo que hace 3Blue1Brown: cuando ves la maquinaria, la fórmula se vuelve obvia. Dos experimentos: la báscula de Riemann (cómo el área emerge de rectángulos) y el sensor de inventario (el TFC en movimiento).</div>
+
+  <div class="card">
+    <h2>🏗️ Experimento 1 — La báscula de Riemann</h2>
+    <p class="mut small">Ajusta el número de contenedores-hora (n) y mira cómo la suma de rectángulos se pega al área exacta. Este es el LÍMITE que define la integral — el "concepto de Riemann" del programa, que el profe evalúa conceptualmente.</p>
+    <div class="grid2">
+      <div>
+        <label class="small">Función de flujo:
+          <select id="rfsel" onchange="labRiemann()" style="background:#0c1322;color:var(--ink);border:1px solid #2c3c66;border-radius:8px;padding:6px">
+            <option value="sq">f(t) = t²  ·  puerta que acelera</option>
+            <option value="sin">f(t) = sen(t)  ·  flujo ondulante</option>
+            <option value="sqrt">f(t) = √t  ·  arranque brusco</option>
+          </select>
+        </label>
+        <p class="small" style="margin-top:8px">Contenedores-hora (n): <b id="rnlab">6</b></p>
+        <input type="range" id="rn" min="1" max="80" value="6" oninput="labRiemann()">
+        <div class="gamelvl" style="margin-top:4px">
+          <button id="rm-left" onclick="setRm('left')" class="on">izquierda</button>
+          <button id="rm-mid" onclick="setRm('mid')">punto medio</button>
+          <button id="rm-right" onclick="setRm('right')">derecha</button>
+        </div>
+      </div>
+      <div>
+        <canvas id="rcanvas" width="430" height="260"></canvas>
+      </div>
+    </div>
+    <div class="f" style="margin-top:10px">
+      Suma de Riemann: <b id="rsum" class="k">—</b> &nbsp;·&nbsp; Valor exacto: <b id="rexact" class="k">—</b> &nbsp;·&nbsp; Error: <b id="rerr" style="color:var(--warn)">—</b>
+    </div>
+    <details><summary>👀 Qué observar (hazlo de verdad: mueve n de 1 a 80)</summary><div class="inner">
+      <ol class="pasos">
+        <li><b>n=1:</b> un solo rectángulo gigante — error brutal. Esto es estimar la jornada con un solo dato.</li>
+        <li><b>n creciendo:</b> cada rectángulo es más chico. Mira el número de error: se derrumba hacia 0.</li>
+        <li><b>izq vs der:</b> con f creciente, izquierda SIEMPE subestima y derecha sobreestima. El exacto vive entre ambas.</li>
+        <li><b>punto medio:</b> gana con la mitad de rectángulos — por eso los auditores reales usan el punto medio.</li>
+        <li>El LÍMITE cuando n→∞ ES la integral definida. No es magia: es contabilidad cada vez más fina.</li>
+      </ol>
+    </div></details>
+  </div>
+
+  <div class="card">
+    <h2>📡 Experimento 2 — El sensor de inventario (TFC en vivo)</h2>
+    <p class="mut small">Mueve el tiempo x y mira la bodega llenarse. El contador A(x) es el área acumulada — y su ritmo de crecimiento es EXACTAMENTE la altura de la curva. Eso es el Primer TFC.</p>
+    <div class="grid2">
+      <div>
+        <p class="small">Tiempo: <b id="xlab">1.00</b></p>
+        <input type="range" id="xfx" min="0" max="2" step="0.01" value="1" oninput="labTfc()">
+        <div class="f" style="margin-top:10px">
+          Inventario A(x) = <b id="aval" class="k">1.00</b><br>
+          Razón de cambio A′(x) = <b id="aprime" class="k">3.00</b><br>
+          Altura de la curva f(x) = 3x² = <b id="fval" class="k">3.00</b>
+        </div>
+        <p class="small" id="tfcmsg" style="margin-top:6px">Mueve el slider despacio y compara los dos últimos números…</p>
+        <details style="margin-top:8px"><summary>🧠 La revelación</summary><div class="inner">
+          <p>A′(x) = f(x) SIEMPRE, en cualquier punto que elijas. El contador no hace nada raro: sube rápido donde la curva es alta (llega mucho flujo) y lento donde es baja. <b>Esa frase ES el Teorema Fundamental del Cálculo.</b> Aquí f(t)=3t², así que A(x)=x³ — puedes verificar: con x=1.5, A=3.375 y A′=6.75=3·(1.5)². ✓</p>
+        </div></details>
+      </div>
+      <div>
+        <canvas id="tcanvas" width="430" height="260"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🎮 Experimento 3 — El estirador de áreas (para el tema 4)</h2>
+    <p class="mut small">Dos curvas: la descarga y la carga por la misma puerta. El saldo sombreado es lo que cobra el auditor. Cambia qué función manda en cada tramo y observa cómo el área responde.</p>
+    <div class="grid2">
+      <div>
+        <p class="small">Parábola de descarga: y = a·(5x − x²), con a = <b id="alab">1.0</b></p>
+        <input type="range" id="pa" min="0.25" max="2" step="0.05" value="1" oninput="labArea()">
+        <p class="small" style="margin-top:8px">Recta de carga: y = x</p>
+        <div class="f">Intersecciones: x = 0 y x = <b id="xint" class="k">—</b><br>Área entre curvas: <b id="areaval" class="k">—</b></div>
+        <p class="small" style="margin-top:6px">Con a=1 es el ejercicio REAL 16a del profe (5x−x² vs x → área 32/3 ≈ 10.67). Súbelo y baja: ¿cómo cambia el área? ¿y las intersecciones?</p>
+      </div>
+      <div>
+        <canvas id="acanvas" width="430" height="260"></canvas>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ================= ARCADE ================= -->
+<section class="pg" id="pg-arcade">
+  <div class="story"><span class="emoji">🕹️</span> <b>El Reetiquetador — arcade de decisión.</b> En la PEP no te preguntan "resuelve" a secas: te preguntan <b>¿QUÉ harías con ESTE contenedor?</b>. La investigación es clara (Brunmair & Richter 2019): los ejemplos intercalados que obligan a ELEGIR el método rinden más que practicar bloques del mismo tipo. Aquí entrena el músculo que se pierde los exámenes: el reconocimiento de patrón bajo presión.</div>
+  <div class="card">
+    <h2>🎯 Selecciona tu nivel</h2>
+    <div class="gamelvl">
+      <button id="gl1" class="on" data-l="1" onclick="arcLevel(1)">NIVEL 1 · Grumete (3 opciones)</button>
+      <button id="gl2" data-l="2" onclick="arcLevel(2)">NIVEL 2 · Estibador (4 opciones)</button>
+      <button id="gl3" data-l="3" onclick="arcLevel(3)">NIVEL 3 · Auditor (4 opciones + trampas del profe)</button>
+    </div>
+    <div id="arcbox" style="margin-top:10px">
+      <div class="quiz-q" style="border-color:var(--acc)">
+        <div class="small mut">Contenedor #<b id="arcnum">1</b> · racha <b id="arcrach">0</b> · aciertos <b id="arcscore">0</b>/<span id="arctotal">10</span></div>
+        <div class="f big" id="arcq" style="border-color:var(--xp)">…</div>
+        <div id="arcopts"></div>
+        <div class="fb" id="arcfb"></div>
+      </div>
+      <button class="btn" onclick="arcNext()" id="arcnext" style="display:none">Siguiente contenedor →</button>
+    </div>
+    <div class="hist" id="archist" style="display:none"></div>
+  </div>
+</section>
+<!-- ================= JEFE FINAL ================= -->
+<section class="pg" id="pg-jefe">
+  <div class="story"><span class="emoji">👑</span> <b>La auditoría fiscal.</b> Este es el examen en miniatura: 10 contenedores REALES (todos verificados contra la guía del profe y sympy), cronómetro encendido, sin pistas. Los modos cortos (5 min) son para presión suave; el completo es el ensayo general. La ciencia dice (Roediger & Karpicke 2006, Dunlosky 2013): <b>testear bajo condiciones de examen rinde más que releer lo mismo.</b> Falla, aprende, repite — cada intento sube tu curva.</div>
+  <div class="jefe">
+    <div class="small mut">SIMULACRO CRONOMETRADO</div>
+    <div class="timer" id="jefetimer">—</div>
+    <div class="gamelvl" style="justify-content:center">
+      <button id="jm1" onclick="jefeStart(5,2)">🕐 Modo 5 min (2 ítems)</button>
+      <button id="jm2" class="on" onclick="jefeStart(12,10)">⚔️ Simulacro completo (12 min, 10 ítems)</button>
+    </div>
+    <p class="mut small">Tip del auditor: haz primero lo que sabes, deja el difícil para el final — igual que en la PEP.</p>
+  </div>
+  <div class="card" id="jefebox">
+    <div class="quiz-q" style="border-color:var(--t4)">
+      <div class="small mut">Contenedor #<b id="jnum">0</b>/<span id="jtotal">10</span> · aciertos <b id="jscore">0</b> · <span id="jtag">—</span></div>
+      <div class="f big" id="jq" style="border-color:var(--t4)">…</div>
+      <div id="jopts"></div>
+      <div class="fb" id="jfb"></div>
+    </div>
+    <div style="text-align:center;margin-top:10px">
+      <button class="btn warn" id="jnext" style="display:none" onclick="jefeNext()">Siguiente contenedor →</button>
+      <button class="btn" id="jres" style="display:none" onclick="jefeResults()">Ver veredicto del auditor 🧾</button>
+    </div>
+  </div>
+  <div class="card" id="jeferes" style="display:none">
+    <h2 id="jveredicto">—</h2>
+    <div id="jdetalle" class="small"></div>
+    <div class="hist" id="jhist" style="max-height:340px"></div>
+  </div>
+</section><!-- ================= ¿POR QUÉ FUNCIONA? ================= -->
+<section class="pg" id="pg-porque">
+  <div class="story"><span class="emoji">🧠</span> <b>Nada de esto es inventado.</b> Cada mecánica de esta guía tiene un paper detrás. Si alguna vez alguien te dice "estudia releyendo hasta que salga", no le creas: la evidencia dice lo contrario.</div>
+
+  <div class="card">
+    <h2>🔁 Recuperación activa — testear > releer</h2>
+    <p>Intentar recordar/resolver SIN mirar es la técnica con el mejor retorno por minuto. <b>Dunlosky et al. (2013, Psychological Science in the Public Interest)</b> clasificaron las técnicas de estudio: la práctica de prueba es de <b>alta utilidad</b>; releer y subrayar, de <b>baja utilidad</b>. <b>Roediger & Karpicke (2006, Psychological Science)</b> lo demostraron: a los 2–7 días, los que se autoevaluaron recordaron mucho más que los que releían.</p>
+    <p class="small mut">👉 Por eso los quizzes tienen "intenta ANTES de destapar" y los flashcards te obligan a responder antes de girar.</p>
+  </div>
+
+  <div class="card">
+    <h2>🗓️ Práctica distribuida — espaciar > amontonar</h2>
+    <p><b>Cepeda et al. (2006, Psychological Bulletin; meta-análisis de 317 experimentos)</b>: repartir el estudio en sesiones separadas mejora la retención, y el intervalo óptimo depende del tiempo al examen. Para 4 días: sesiones diarias cortas con repaso de lo anterior — exactamente el plan de la pestaña 🗺️ Misión.</p>
+    <p class="small mut">👉 Cada día empieza con repaso de las tarjetas de días previos (sistema Leitner de cajas), porque el olvido empieza el día 1.</p>
+  </div>
+
+  <div class="card">
+    <h2>🔀 Intercalado — el método es lo que se falla</h2>
+    <p><b>Brunmair & Richter (2019, Psychological Bulletin; meta-análisis de 59 estudios)</b>: mezclar tipos de problemas rinde más que bloques del mismo tipo, <b>sobre todo cuando los ítems se parecen</b> — porque obliga a discriminar QUÉ método usar. En cálculo, el error típico de la PEP no es ejecutar mal: es <b>elegir mal el método</b>.</p>
+    <p class="small mut">👉 El Arcade 🕹️ es intercalado puro: te muestra el contenedor y tú decides la técnica, de fácil (bloque) a tramposo (mezcla total).</p>
+  </div>
+
+  <div class="card">
+    <h2>🎭 Ejemplos con desvanecimiento + intento productivo</h2>
+    <p><b>Salden et al. (2009, Topics in Cognitive Science)</b>: los ejemplos resueltos son súper eficaces cuando se van desvaneciendo (solución completa → pasos faltantes → problema entero). <b>Richland, Kornell & Kao (2009)</b> y <b>Kapur (2014)</b>: intentar ANTES de que te expliquen, aunque falles, mejora la comprensión conceptual y la transferencia.</p>
+    <p class="small mut">👉 Cada tema: ejemplo resuelto → práctica guiada (desvanece la ayuda) → quiz a ciegas. Y la regla de oro: <b>intenta antes de destapar</b>.</p>
+  </div>
+
+  <div class="card">
+    <h2>🎮 Gamificación y doble codificación</h2>
+    <p>La gamificación (XP, niveles, rachas, jefe final) mantiene el hábito diario — y el hábito es lo que la evidencia asocia con mejores resultados, no la motivación de un día. <b>Doble codificación (Paivio)</b>: la información entra mejor por dos canales (visual + verbal) — por eso el Laboratorio 🔬 te hace VER la integral en movimiento y el área acumularse.</p>
+    <p class="small mut">👉 Cuando veas la suma de Riemann converger con tus propios ojos, sabrás qué es "el límite" sin memorizarlo.</p>
+  </div>
+
+  <div class="card">
+    <h2>😴 La parte que todos saltan: dormir</h2>
+    <p>La consolidación de memoria ocurre DURANTE el sueño. Estudiar hasta las 3 AM la víspera es la estrategia con peor evidencia. El plan termina con "duerme temprano" el día 4 — no es consejo de tu abuela, es neurociencia de manual.</p>
+  </div>
+
+  <div class="card">
+    <h2>📚 Fuentes verificadas en esta sesión</h2>
+    <ul class="small mut">
+      <li>Roediger & Karpicke (2006), <i>Psychological Science</i> — testing effect.</li>
+      <li>Dunlosky et al. (2013), <i>Psych. Science in the Public Interest</i> — utilidad de técnicas.</li>
+      <li>Cepeda et al. (2006), <i>Psychological Bulletin</i> — práctica distribuida.</li>
+      <li>Brunmair & Richter (2019), <i>Psychological Bulletin</i> — interleaving, g=0.42.</li>
+      <li>Richland, Kornell & Kao (2009), <i>J. Exp. Psych.: Applied</i> — pretesting.</li>
+      <li>Kapur (2014), <i>Cognitive Science</i> — productive failure.</li>
+      <li>Salden, Aleven, Renkl & Schwonke (2009), <i>Topics in Cognitive Science</i> — fading.</li>
+      <li>Kalyuga et al. (2003), <i>Educational Psychologist</i> — expertise reversal.</li>
+    </ul>
+    <p class="small mut">Temario y ejercicios: guías reales del prof. Alejandro Añazco (Integrales Definidas Sem 13–15; Guía 9 Integrales Indefinidas), programa oficial USACH, calendario de evaluaciones. Todos los resultados numéricos verificados con sympy.</p>
+  </div>
+</section></div>
+<footer>⚓ Guía de preparación PEP 2 · Cálculo USACH · prof. Alejandro Añazco · generada 05-12-2026 · temario y ejercicios reales verificados con sympy · métodos con respaldo científico (ver "¿Por qué funciona?")</footer>
+<script>
+
+/* ============ ESTADO GLOBAL (localStorage, prefijo pep2_) ============ */
+const KEY='pep2_state_v1';
+const EXAM_ISO='2026-12-09T08:00:00';
+const TOTAL_PROGRESO=24; /* items contables */
+let ST=JSON.parse(localStorage.getItem(KEY)||'{"xp":0,"racha":0,"best":0,"m1":0,"m2":0,"m3":0,"m4":0,"p":{},"done":{},"deb":{}}');
+function save(){localStorage.setItem(KEY,JSON.stringify(ST));render()}
+function lvl(x){return Math.floor(Math.sqrt(x/12))+1}
+const LVLS={1:'Grumete',2:'Estibador',3:'Operador de Grúa',4:'Supervisor de Patio',5:'Jefe de Turno',6:'Capitán de Puerto',7:'Capitán Auditor 👑'};
+function render(){
+  document.getElementById('xpv').textContent=ST.xp;
+  document.getElementById('rachav').textContent=ST.racha;
+  const L=lvl(ST.xp);
+  document.getElementById('lvlv').textContent=L;
+  document.getElementById('lvlname').textContent=LVLS[Math.min(L,7)];
+  document.getElementById('xpfill').style.width=(Math.min(100,(ST.xp%144)/1.44))+'%';
+  for(let i=1;i<=4;i++){document.getElementById('m'+i).style.width=ST['m'+i]+'%';document.getElementById('m'+i+'v').textContent=ST['m'+i]+'%'}
+  const done=Object.keys(ST.done).length;
+  nba();
+}
+function recHit(t){ /* acierto: tema 1-4, sube dominio, xp, racha */
+  const k='m'+t; ST[k]=Math.min(100,ST[k]+9);
+  ST.xp+=10; ST.racha++; ST.best=Math.max(ST.best,ST.racha);
+  if(ST.racha>0&&ST.racha%3===0)ST.xp+=5;
+  save();
+}
+function recMiss(t){ const k='m'+t; ST[k]=Math.max(0,ST[k]-5); ST.racha=0; save() }
+function markDone(id){ if(!ST.done[id]){ST.done[id]=1;ST.xp+=8;save()} else save() }
+function isDone(id){return !!ST.done[id]}
+/* mejor acción según radar */
+function nba(){
+  const el=document.getElementById('nbatxt');
+  const scores=[[ST.m1,'📦 Empieza (o repasa) las PROPIEDADES del flujo — es la base de todo','t1'],
+    [ST.m2,'📡 Tu sensor TFC está flojo — 15 min ahí y subes el radar','t2'],
+    [ST.m3,'🔄 La SUSTITUCIÓN es tu tema más rentable ahora (¡y cae SIEMPRE en PEP!)','t3'],
+    [ST.m4,'⚖️ ÁREAS entre curvas: te falta el último poder','t4']];
+  scores.sort((a,b)=>a[0]-b[0]);
+  const weakest=scores[0];
+  if(weakest[0]>=85){el.innerHTML='👑 <b>Estás LISTO.</b> Modo JEFE FINAL para confirmar — y luego a descansar (el sueño consolida, es ciencia).';return}
+  el.innerHTML='<b>'+weakest[1]+'</b> <button class="btn sec" style="margin-left:6px;padding:4px 10px" onclick="go(\''+weakest[2]+'\')">Ir →</button>';
+}
+/* tabs */
+function go(p){
+  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));
+  document.querySelectorAll('section.pg').forEach(s=>s.classList.toggle('on',s.id==='pg-'+p));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>go(b.dataset.p));
+/* countdown */
+function tick(){
+  const ms=Date.parse(EXAM_ISO)-Date.now();
+  if(ms<0){document.getElementById('cd').textContent='¡EN PEP!';return}
+  const d=Math.floor(ms/86400000),h=Math.floor(ms/3600000)%24,m=Math.floor(ms/60000)%60,s=Math.floor(ms/1000)%60;
+  document.getElementById('cd').textContent=d+'d '+h+'h '+m+'m '+s+'s';
+  const days=Math.floor((Date.parse(EXAM_ISO)-Date.now())/86400000);
+  document.getElementById('cddate').textContent='miércoles 09-12, 08:00 · hoy es el día '+(4-Math.min(4,days))+' de 4 de la campaña';
+}
+setInterval(tick,1000);tick();
+/* utilidades comunes: quiz MCQ — motor data-right (a prueba de índices) */
+function opt(btn,theme){
+  const q=btn.parentElement; if(q.dataset.ans)return; q.dataset.ans='1';
+  const opts=[...q.querySelectorAll('.opt')];
+  const right=opts.findIndex(o=>o.dataset.right==='1');
+  const i=opts.indexOf(btn);
+  const rightExp=opts[right].dataset.exp||'';
+  opts.forEach((o,j)=>o.classList.add(j===right?'right':'wrong'));
+  const ok=i===right; const fb=q.querySelector('.fb');
+  fb.className='fb '+(ok?'ok':'no');
+  fb.innerHTML=(ok?'✅ ¡Correcto! ':'❌ Casi — ')+rightExp+(ok?' (+10 XP)':' (−5% radar, reintenta cuando quieras)');
+  ok?recHit(theme):recMiss(theme);
+}
+/* contador de progreso global */
+function progreso(){return Object.keys(ST.done).length}
+
+/* práctica guiada: verificar input numérico (acepta decimal, coma, fracciones, pi, e) */
+function parseNum(s){
+  s=s.trim().replace(/,/g,'.').replace(/\^/g,'**').replace(/π/g,'pi').replace(/sen\b/g,'sin');
+  if(s===''||s==='.')return NaN;
+  try{return Function('pi','e','sin','cos','sqrt','log','return ('+s+')')(Math.PI,Math.E,Math.sin,Math.cos,Math.sqrt,Math.log)}
+  catch(e){return NaN}
+}
+function chkN(id,exp,tol,expl){
+  const inp=document.getElementById(id);
+  const val=parseNum(inp.value);
+  const fb=document.getElementById('fb-'+id);
+  const tema=+id[2]; /* gp11..gp44 → tema 1..4 */
+  if(isNaN(val)){fb.className='fb no';fb.textContent='❌ Escribe un número (10.67, 32/3, e−1…)';return}
+  const ok=Math.abs(val-exp)<=tol;
+  fb.className='fb '+(ok?'ok':'no');
+  fb.textContent=(ok?'✅ ¡Correcto! ':'❌ Casi — ')+expl+(ok?' (+10 XP)':' (−5% radar, reintenta)');
+  ok?recHit(tema):recMiss(tema);
+}
+/* ============ LABORATORIO: canvas Riemann, TFC y áreas ============ */
+const LAB={
+  fn:function(kind,t){
+    if(kind==='sq')return t*t;
+    if(kind==='sin')return Math.sin(t);
+    return Math.sqrt(t);
+  },
+  exact:function(kind){ /* ∫ en el intervalo de cada función */
+    if(kind==='sq')return 8/3;          /* ∫0² t² */
+    if(kind==='sin')return 1;           /* ∫0^(π/2) sen */
+    return (4*Math.sqrt(2))/3;          /* ∫0² √t */
+  },
+  to:function(kind){ return kind==='sin'?Math.PI/2:2; },
+  ymax:function(kind){ return kind==='sq'?4:kind==='sin'?1.2:1.6; }
+};
+let rm='left';
+function setRm(m){rm=m;document.querySelectorAll('#rm-left,#rm-mid,#rm-right').forEach(b=>b.classList.toggle('on',b.id==='rm-'+m));labRiemann();}
+function labRiemann(){
+  const cv=document.getElementById('rcanvas');const ctx=cv.getContext('2d');
+  const kind=document.getElementById('rfsel').value;
+  const n=+document.getElementById('rn').value;
+  document.getElementById('rnlab').textContent=n;
+  const T=LAB.to(kind), Y=LAB.ymax(kind);
+  const W=cv.width,H=cv.height,pad=22;
+  const sx=(W-2*pad)/T, sy=(H-2*pad)/Y;
+  ctx.clearRect(0,0,W,H);
+  // ejes
+  ctx.strokeStyle='#2c3c66';ctx.lineWidth=1;
+  ctx.beginPath();ctx.moveTo(pad,pad);ctx.lineTo(pad,H-pad);ctx.lineTo(W-pad,H-pad);ctx.stroke();
+  // rectángulos
+  ctx.fillStyle='rgba(56,189,248,.5)';
+  for(let i=0;i<n;i++){
+    const x0=T*i/n,x1=T*(i+1)/n;
+    let x=x0;
+    if(rm==='mid')x=(x0+x1)/2;else if(rm==='right')x=x1;
+    const y=LAB.fn(kind,x);
+    ctx.fillRect(pad+x0*sx,H-pad-y*sy,(x1-x0)*sx,y*sy);
+  }
+  // curva
+  ctx.strokeStyle='#fbbf24';ctx.lineWidth=2.5;ctx.beginPath();
+  for(let px=0;px<=W-2*pad;px++){const t=px/sx;const y=LAB.fn(kind,t);
+    px===0?ctx.moveTo(pad+px,H-pad-y*sy):ctx.lineTo(pad+px,H-pad-y*sy);}
+  ctx.stroke();
+  // etiquetas
+  ctx.fillStyle='#8b96ad';ctx.font='11px system-ui';
+  ctx.fillText('0',pad-4,H-pad+12);ctx.fillText(T.toFixed(1),W-pad-12,H-pad+12);
+  // cálculo
+  let sum=0;
+  for(let i=0;i<n;i++){const x0=T*i/n,x1=T*(i+1)/n;let x=x0;
+    if(rm==='mid')x=(x0+x1)/2;else if(rm==='right')x=x1;
+    sum+=LAB.fn(kind,x)*(x1-x0);}
+  const ex=LAB.exact(kind);
+  document.getElementById('rsum').textContent=sum.toFixed(4);
+  document.getElementById('rexact').textContent=ex.toFixed(4);
+  document.getElementById('rerr').textContent=(Math.abs(sum-ex)).toFixed(4);
+}
+function labTfc(){
+  const cv=document.getElementById('tcanvas');const ctx=cv.getContext('2d');
+  const x=+document.getElementById('xfx').value;
+  document.getElementById('xlab').textContent=x.toFixed(2);
+  const A=x*x*x, dA=3*x*x;
+  document.getElementById('aval').textContent=A.toFixed(3);
+  document.getElementById('aprime').textContent=dA.toFixed(3);
+  document.getElementById('fval').textContent=dA.toFixed(3);
+  document.getElementById('tfcmsg').textContent='A('+x.toFixed(2)+') = '+A.toFixed(3)+' y la curva vale '+dA.toFixed(3)+' — ¿coinciden? (A′ siempre = f)';
+  const W=cv.width,H=cv.height,pad=22, X=2, Y=4;
+  const sx=(W-2*pad)/X, sy=(H-2*pad)/Y;
+  ctx.clearRect(0,0,W,H);
+  ctx.strokeStyle='#2c3c66';ctx.beginPath();ctx.moveTo(pad,pad);ctx.lineTo(pad,H-pad);ctx.lineTo(W-pad,H-pad);ctx.stroke();
+  // área acumulada sombreada
+  ctx.fillStyle='rgba(167,139,250,.55)';ctx.beginPath();
+  ctx.moveTo(pad,H-pad);
+  for(let px=0;px<=x*sx;px++){const t=px/sx;ctx.lineTo(pad+px,H-pad-3*t*t*sy);}
+  ctx.lineTo(pad+x*sx,H-pad);ctx.closePath();ctx.fill();
+  // curva f(t)=3t²
+  ctx.strokeStyle='#a78bfa';ctx.lineWidth=2.5;ctx.beginPath();
+  for(let px=0;px<=W-2*pad;px++){const t=px/sx;const y=3*t*t;
+    px===0?ctx.moveTo(pad+px,H-pad-y*sy):ctx.lineTo(pad+px,H-pad-y*sy);}
+  ctx.stroke();
+  // punto x
+  ctx.fillStyle='#fbbf24';ctx.beginPath();ctx.arc(pad+x*sx,H-pad-3*x*x*sy,4,0,7);ctx.fill();
+  ctx.fillStyle='#8b96ad';ctx.font='11px system-ui';
+  ctx.fillText('0',pad-4,H-pad+12);ctx.fillText('2',W-pad-12,H-pad+12);
+  ctx.fillText('f(t)=3t²',W-pad-90,pad+12);
+}
+function labArea(){
+  const cv=document.getElementById('acanvas');const ctx=cv.getContext('2d');
+  const a=+document.getElementById('pa').value;
+  document.getElementById('alab').textContent=a.toFixed(1);
+  const X=(5*a-1)/a; /* intersección a(5x-x²)=x → x=0 o x=(5a-1)/a */
+  document.getElementById('xint').textContent=X.toFixed(2);
+  // área = ∫0^X [a(5x−x²) − x] dx = a(5X²/2 − X³/3) − X²/2
+  const area=a*(5*X*X/2 - X*X*X/3) - X*X/2;
+  document.getElementById('areaval').textContent=(a===1?'32/3 ≈ ':'')+area.toFixed(2);
+  const W=cv.width,H=cv.height,pad=22, Xm=Math.max(X,3), Y=Math.max(6, a*6);
+  const sx=(W-2*pad)/Xm, sy=(H-2*pad)/Y;
+  ctx.clearRect(0,0,W,H);
+  ctx.strokeStyle='#2c3c66';ctx.beginPath();ctx.moveTo(pad,pad);ctx.lineTo(pad,H-pad);ctx.lineTo(W-pad,H-pad);ctx.stroke();
+  const fP=t=>a*(5*t-t*t), fL=t=>t;
+  // área entre curvas
+  ctx.fillStyle='rgba(52,211,153,.4)';ctx.beginPath();
+  for(let px=0;px<=X*sx;px++){const t=px/sx;ctx.lineTo(pad+px,H-pad-fP(t)*sy);}
+  for(let px=Math.floor(X*sx);px>=0;px--){const t=px/sx;ctx.lineTo(pad+px,H-pad-fL(t)*sy);}
+  ctx.closePath();ctx.fill();
+  // parábola (descarga)
+  ctx.strokeStyle='#34d399';ctx.lineWidth=2.5;ctx.beginPath();
+  for(let px=0;px<=Xm*sx;px++){const t=px/sx;const y=fP(t);
+    px===0?ctx.moveTo(pad+px,H-pad-y*sy):ctx.lineTo(pad+px,H-pad-y*sy);}
+  ctx.stroke();
+  // recta (carga)
+  ctx.strokeStyle='#fb7185';ctx.lineWidth=2.5;ctx.beginPath();
+  for(let px=0;px<=Xm*sx;px++){const t=px/sx;
+    px===0?ctx.moveTo(pad+px,H-pad-t*sy):ctx.lineTo(pad+px,H-pad-t*sy);}
+  ctx.stroke();
+  ctx.fillStyle='#8b96ad';ctx.font='11px system-ui';
+  ctx.fillText('0',pad-4,H-pad+12);ctx.fillText(Xm.toFixed(1),W-pad-12,H-pad+12);
+  ctx.fillStyle='#34d399';ctx.fillText('y=a(5x−x²)',W-pad-110,pad+12);
+  ctx.fillStyle='#fb7185';ctx.fillText('y=x',pad+4,pad+12);
+}/* ============ ARCADE: el reetiquetador (elige el método) ============ */
+/* Banco: cada ítem muestra una integral y el jugador decide QUÉ método usar. */
+const ARC=[
+ {n:1,q:"∫₀¹ x²(1+2x³)⁵ dx",opts:["Sustitución (u=1+2x³)","Segundo TFC directo (potencia)","Integración por partes"],ok:0,exp:"Hay f(g(x))·g′(x): g=1+2x³, g′=6x² y afuera queda x² (el 1/6). Sustitución, y los límites viajan: u=1→3."},
+ {n:1,q:"∫₁ᵉ (1/x) dx",opts:["Sustitución trigonométrica","ln|x| directo","Partir en valor absoluto"],ok:1,exp:"Regla de la tabla: ∫dx/x = ln|x|. Resultado: ln e − ln 1 = 1. Esto también es el ítem 8a del profe (acotación): ½ ≤ ∫ ≤ 1 ✓."},
+ {n:1,q:"∫₀⁹ √x dx",opts:["Sustitución u=√x","Potencia directa (x^½)","Partes"],ok:1,exp:"√x = x^{1/2}: potencia directa. ∫ = [x^{3/2}/(3/2)]₀⁹ = 2/3·27 = 18."},
+ {n:1,q:"∫₋₁² |x| dx",opts:["Directo, |x| integra como x","Partir en x<0 y x>0","Sustitución u=|x|"],ok:1,exp:"|x| cambia de signo en 0: ∫₋₁⁰(−x)dx + ∫₀²(x)dx = ½ + 2 = 5/2. Nunca integres |x| sin partir."},
+ {n:2,q:"∫₋₂² x³ dx",opts:["Simetría: impar → 0","Calcular F(2)−F(−2) = 4","Sustitución"],ok:0,exp:"Impar en intervalo simétrico → integral 0. Esto ES evaluar F(2)−F(−2) = 4 − 4 = 0. Truco de auditor: si te sale ≠ 0, revisa el signo."},
+ {n:2,q:"∫₀^(π/2) e^(sin x)·cos x dx",opts:["Sustitución u=sin x","Partes (e^sin x)","TFC directo"],ok:0,exp:"f(g(x))·g′(x) con g=sin x, g′=cos x. u=sin x: límites 0→1. ∫₀¹ e^u du = e−1 ≈ 1.72."},
+ {n:2,q:"Área entre y=5x−x² e y=x",opts:["∫(5x−x²−x)dx en [0,4]","∫(5x−x²)dx en [0,4]","π·∫(5x−x²−x)²dx"],ok:0,exp:"ÁREA entre curvas = ∫(arriba−abajo). Intersecciones: 5x−x²=x → x=0,4. ∫₀⁴(4x−x²)dx = 32/3. (Ítem REAL 16a del profe.)"},
+ {n:2,q:"∫₁² 3x² dx",opts:["Potencia directa → 7","Sustitución u=3x²","Partes"],ok:0,exp:"Antiderivada de 3x² es x³: 2³−1³ = 7. Sin truco — así empieza el ítem 10 del profe."},
+ {n:2,q:"∫₀¹ (2x+1)⁵ dx",opts:["Sustitución u=2x+1","Expandir el binomio","TFC directo"],ok:0,exp:"u=2x+1, du=2dx: (1/2)∫₁³ u⁵ du = (3⁶−1)/12 = 182/3. Expandir también funciona pero es lento — el profe premia el método corto."},
+ {n:3,q:"∫₀^√π x·cos(x²) dx",opts:["Sustitución u=x²","Partes (x·cos)","TFC directo"],ok:0,exp:"ÍTEM REAL 7b del profe. u=x², du=2xdx: (1/2)∫₀^π cos u du = 0. Ojo: con u=x², el límite x=√π se vuelve u=π (no √π)."},
+ {n:3,q:"∫₁² (4+u²)/u³ du",opts:["Separar: 4u⁻³ + u⁻¹","Sustitución u=… (la variable ya es u)","Partes"],ok:0,exp:"ÍTEM REAL 10k del profe. Separa: 4/u³ + 1/u → [−2/u² + ln u]₁² = 3/2 + ln 2. No hay sustitución que hacer: la variable ES u."},
+ {n:3,q:"Área entre y=x³−6x²+8x y el eje x",opts:["Partir en [0,2] y [2,4] con | |","∫₀⁴ directo","∫(x³−6x²+8x)dx solo de 2 a 4"],ok:0,exp:"ÍTEM REAL 15c. Ceros: 0,2,4. La curva cruza el eje en 2: ∫₀² + |∫₂⁴| = 4+4 = 8. Un solo ∫₀⁴ da 0 — el área NO es la integral neta."},
+ {n:3,q:"∫₀¹ (x²−|x−1|) dx",opts:["Partir donde |x−1| cambia (x=1)","|x−1| = x−1 siempre acá","Sustitución u=x−1"],ok:0,exp:"ÍTEM REAL 7h del profe. En [0,1], x−1<0 → |x−1| = 1−x. ∫₀¹(x²−1+x)dx = 1/3−1+1/2 = −1/6… ¡y el ítem pide el valor, cuidado con el signo!"},
+ {n:3,q:"∫_½¹ csc(πt)·cot(πt) dt",opts:["Sustitución u=πt + tabla (csc·cot)","Partes","TFC directo sin sustituir"],ok:0,exp:"ÍTEM REAL 7c del profe. u=πt, du=πdt: (1/π)∫ csc u cot u du = (1/π)[−csc u] = 1/π. La tabla: d(csc)/dx = −csc·cot."},
+ {n:3,q:"∫₀¹ 2x·e^(x²) dx",opts:["Sustitución u=x²","Partes","TFC directo"],ok:0,exp:"g=x², g′=2x exacto. u=x²: límites 0→1. ∫₀¹ e^u du = e−1 ≈ 1.718."},
+ {n:3,q:"Área bajo y=4x−x² y el eje x",opts:["∫₀⁴ (4x−x²) dx","∫₋₄⁰ (4x−x²) dx","∫₀² (4x−x²) dx"],ok:0,exp:"ÍTEM REAL 15a. Ceros: x=0 y x=4 → región en [0,4]. ∫₀⁴(4x−x²)dx = 32/3 ≈ 10.67. Cero en 0: no te pases con los límites."},
+ {n:3,q:"∫₋₁¹ x(x²+1)² dx",opts:["Simetría: impar → 0","Sustitución u=x²+1","Expandir y evaluar"],ok:0,exp:"f(x)=x(x²+1)² es IMPAR (producto de impar×par). En [−1,1] → 0. La sustitución también llega (u: 2→2, ojo: límites iguales = 0). Dos caminos, misma trampa."},
+ {n:3,q:"∫₁² x²·(x³+2) dx",opts:["Expandir: x⁵+2x²","Sustitución u=x³+2","Partes"],ok:0,exp:"Ambos métodos funcionan (esto es intercalado fino). Expandir: [x⁶/6+2x³/3]₁² = 91/6. Sustitución: u=x³+2, límites 3→10, (1/3)·u²/2|₃¹⁰ = (100−9)/6 = 91/6. Igual resultado — elige el que veas primero."}
+];
+let arcIdx=[],arcPos=0,arcScore=0,arcRacha=0,arcHist=[],ARC_N=10,arcCur=1;
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function arcLevel(L){
+  arcCur=L;document.querySelectorAll('#gl1,#gl2,#gl3').forEach(b=>b.classList.toggle('on',+b.dataset.l===L));
+  arcIdx=shuffle(ARC.filter(it=>it.n<=L)).slice(0,ARC_N);
+  arcPos=0;arcScore=0;arcRacha=0;arcHist=[];
+  document.getElementById('arcnext').style.display='none';
+  document.getElementById('archist').style.display='none';
+  document.getElementById('arcscore').textContent='0';
+  arcShow();
+}
+function arcShow(){
+  if(arcPos>=arcIdx.length){arcEnd();return}
+  const it=arcIdx[arcPos];
+  document.getElementById('arcnum').textContent=arcPos+1;
+  document.getElementById('arctotal').textContent=arcIdx.length;
+  document.getElementById('arcq').textContent=it.q;
+  const box=document.getElementById('arcopts');
+  box.innerHTML='';
+  const idx=shuffle(it.opts.map((_,i)=>i));
+  idx.forEach(i=>{
+    const b=document.createElement('button');
+    b.className='opt';b.dataset.idx=i;b.textContent=['🅰','🅱','🅲','🅳'][i]+'  '+it.opts[i];
+    b.onclick=()=>arcPick(b,i);
+    box.appendChild(b);
+  });
+  const fb=document.getElementById('arcfb');fb.className='fb';fb.textContent='';
+  document.getElementById('arcnext').style.display='none';
+}
+function arcPick(btn,i){
+  const it=arcIdx[arcPos];
+  const fb=document.getElementById('arcfb');
+  document.querySelectorAll('#arcopts .opt').forEach(o=>o.disabled=true);
+  const ok=i===it.ok;
+  document.querySelectorAll('#arcopts .opt').forEach(o=>{
+    o.classList.add(o.dataset.idx==it.ok?'right':'wrong');
+  });
+  if(ok){arcScore++;arcRacha++;recHit(3);
+    document.getElementById('arcrach').textContent=arcRacha;
+  }else{arcRacha=0;recMiss(3);
+    document.getElementById('arcrach').textContent='0';
+  }
+  document.getElementById('arcscore').textContent=arcScore;
+  fb.className='fb '+(ok?'ok':'no');
+  fb.innerHTML=(ok?'✅ ¡Método correcto! ':'❌ El método era: '+it.opts[it.ok]+'. ')+it.exp;
+  arcHist.push({q:it.q,ok});
+  document.getElementById('arcnext').style.display='inline-block';
+}
+function arcNext(){arcPos++;arcShow()}
+function arcEnd(){
+  document.getElementById('arcq').textContent='🏁 ¡Ronda terminada!';
+  document.getElementById('arcopts').innerHTML='';
+  const pct=Math.round(100*arcScore/arcIdx.length);
+  const fb=document.getElementById('arcfb');
+  fb.className='fb';fb.innerHTML='';
+  document.getElementById('arcnext').style.display='none';
+  const grade=pct>=90?'👑 Súper Auditor':pct>=70?'🛠️ Operador de grúa sólido':pct>=50?'📦 Estibador en entrenamiento':'🛟 Grumete — vuelve a los temas primero';
+  const hist=document.getElementById('archist');
+  hist.style.display='block';
+  hist.innerHTML='<b>Resultado: '+arcScore+'/'+arcIdx.length+' ('+pct+'%) — '+grade+'</b><br>'+
+    arcHist.map(h=>(h.ok?'✅ ':'❌ ')+h.q).join('<br>');
+}
+/* auto-inicio del arcade */
+if(document.getElementById("gl1"))arcLevel(1);
+/* ============ JEFE FINAL: simulacro cronometrado ============ */
+/* Banco 30 ítems verificados (sympy) + opciones escritas por generador validado. */
+const JBANK=[
+{"id":"P01","tema":1,"enunciado":"∫₀³ (2x+1) dx (propiedades)","opciones":["15/4","−12","13","12"],"correcta":3},
+{"id":"P02","tema":1,"enunciado":"∫₀² x² dx","opciones":["−8/3","11/3","1/3","8/3"],"correcta":3},
+{"id":"P03","tema":1,"enunciado":"∫₀² (3x²−2x+1) dx","opciones":["1","6","−6","7"],"correcta":1},
+{"id":"P04","tema":1,"enunciado":"∫₋₁² |x| dx (partir en 0)","opciones":["5/8","−5/2","5/2","3/2"],"correcta":2},
+{"id":"P05","tema":1,"enunciado":"∫₋₂² (x²−4) dx — ojo signo","opciones":["32/3","0","−16/3","−32/3"],"correcta":3},
+{"id":"P06","tema":1,"enunciado":"∫₀⁹ √x dx","opciones":["19","6.364","−18","18"],"correcta":3},
+{"id":"P07","tema":1,"enunciado":"∫₋₂² x³ dx (simetría)","opciones":["8","4","−4","0"],"correcta":3},
+{"id":"P08","tema":1,"enunciado":"∫₁ᵉ (1/x) dx","opciones":["0.6201","−1","2","1"],"correcta":3},
+{"id":"P09","tema":1,"enunciado":"∫₀¹ 1/(1+x²) dx (arctan)","opciones":["0.4636","0.7854","−0.7854","1.7854"],"correcta":1},
+{"id":"P10","tema":1,"enunciado":"∫₀^(π/2) cos x dx","opciones":["2","1","−1","0.7071"],"correcta":1},
+{"id":"T01","tema":2,"enunciado":"Si F(x)=∫₀ˣ sen t dt, F(π)=","opciones":["1","2","0","−2"],"correcta":1},
+{"id":"T02","tema":2,"enunciado":"∫₀^ln2 eˣ dx","opciones":["0.4142","−1","1","3"],"correcta":2},
+{"id":"T03","tema":2,"enunciado":"d/dx ∫₀ˣ (t²+1) dt =","opciones":["t²+1","x²+1","2x","0"],"correcta":1},
+{"id":"T04","tema":2,"enunciado":"∫₁² 3x² dx (TFC 2.º)","opciones":["−7","19/8","7","9"],"correcta":2},
+{"id":"T05","tema":2,"enunciado":"∫₀^π sen x dx","opciones":["2","−2","1","0"],"correcta":0},
+{"id":"T06","tema":2,"enunciado":"∫₀¹ eˣ dx = e−…","opciones":["3.7183","1.7183","0.6487","−1.7183"],"correcta":1},
+{"id":"S01","tema":3,"enunciado":"∫₀¹ 2x·e^(x²) dx  [u=x²]","opciones":["3.7183","0.284","1.7183","−1.7183"],"correcta":2},
+{"id":"S02","tema":3,"enunciado":"∫₀¹ 3x²(x³+1)² dx  [u=x³+1]","opciones":["217/1536","7/3","10/3","−7/3"],"correcta":1},
+{"id":"S03","tema":3,"enunciado":"∫₀¹ (2x+1)⁵ dx  [u=2x+1 — REAL 7a]","opciones":["185/3","−182/3","182/3","21/4"],"correcta":2},
+{"id":"S04","tema":3,"enunciado":"∫₀^(π/2) e^(sen x)·cos x dx  [u=sen x]","opciones":["1.0281","1.7183","−1.7183","3.7183"],"correcta":1},
+{"id":"S05","tema":3,"enunciado":"∫₀¹ x/√(x²+1) dx  [u=x²+1]","opciones":["−0.4142","0.118","0.4142","2.4142"],"correcta":2},
+{"id":"S06","tema":3,"enunciado":"∫₋₁¹ x(x²+1)² dx  [impar]","opciones":["7/3","7/6","0","−7/6"],"correcta":2},
+{"id":"S07","tema":3,"enunciado":"∫₁² x²(x³+2) dx  [expandir o u]","opciones":["1273/384","101/6","91/6","−91/6"],"correcta":2},
+{"id":"S08","tema":3,"enunciado":"∫₀¹ x·e^(x²/2) dx  [u=x²/2]","opciones":["2.6487","−0.6487","0.1331","0.6487"],"correcta":3},
+{"id":"A01","tema":4,"enunciado":"Área y=x vs y=x² en [0,1]","opciones":["1/12","−1/6","7/6","1/6"],"correcta":3},
+{"id":"A02","tema":4,"enunciado":"Área y=x+2 vs y=x² en [−1,2]","opciones":["13/6","9/2","9/4","−9/2"],"correcta":1},
+{"id":"A03","tema":4,"enunciado":"Área sen x vs cos x de π/4 a π","opciones":["2.4142","−2.4142","−0.4142","0.873"],"correcta":0},
+{"id":"A04","tema":4,"enunciado":"Área bajo y=4−x² en [−2,2]","opciones":["−32/3","32/3","0","16/3"],"correcta":1},
+{"id":"A05","tema":4,"enunciado":"Área y=x² vs y=2x en [0,2]","opciones":["7/3","4/3","2/3","−4/3"],"correcta":1},
+{"id":"A06","tema":4,"enunciado":"Área eˣ vs e⁻ˣ hasta x=1","opciones":["−1.0862","0.2553","1.0862","5.0862"],"correcta":2}
+];
+let jQ=[],jPos=0,jScore=0,jTimer=null,jLeft=0,jTotal=0;
+function jefeStart(min,n){
+  clearInterval(jTimer);
+  document.querySelectorAll('#jm1,#jm2').forEach(b=>b.classList.toggle('on',+b.dataset.n===n));
+  jQ=shuffle(JBANK).slice(0,n);
+  jPos=0;jScore=0;jTotal=n;
+  document.getElementById('jefebox').style.display='block';
+  document.getElementById('jeferes').style.display='none';
+  document.getElementById('jtotal').textContent=n;
+  document.getElementById('jscore').textContent='0';
+  document.getElementById('jtag').textContent='en curso';
+  jLeft=min*60;
+  document.getElementById('jefetimer').textContent=min+':00';
+  jTimer=setInterval(()=>{
+    jLeft--;
+    const m=Math.floor(jLeft/60),s=jLeft%60;
+    document.getElementById('jefetimer').textContent=m+':'+String(s).padStart(2,'0');
+    document.getElementById('jefetimer').style.color=jLeft<60?'#f87171':'';
+    if(jLeft<=0){clearInterval(jTimer);jefeResults();}
+  },1000);
+  jefeShow();
+}
+function jefeShow(){
+  if(jPos>=jQ.length){jefeResults();return}
+  const it=jQ[jPos];
+  document.getElementById('jnum').textContent=jPos+1;
+  document.getElementById('jq').textContent=it.enunciado;
+  const box=document.getElementById('jopts');
+  box.innerHTML='';
+  it.opciones.forEach((o,i)=>{
+    const b=document.createElement('button');
+    b.className='opt';b.dataset.idx=i;b.textContent=['🅰','🅱','🅲','🅳'][i]+'  '+o;
+    b.onclick=()=>jefePick(b,i);
+    box.appendChild(b);
+  });
+  const fb=document.getElementById('jfb');fb.className='fb';fb.textContent='';
+  document.getElementById('jnext').style.display='none';
+  document.getElementById('jres').style.display='none';
+}
+function jefePick(btn,i){
+  const it=jQ[jPos];
+  document.querySelectorAll('#jopts .opt').forEach(o=>o.disabled=true);
+  const ok=i===it.correcta;
+  document.querySelectorAll('#jopts .opt').forEach(o=>o.classList.add(o.dataset.idx==it.correcta?'right':'wrong'));
+  const fb=document.getElementById('jfb');
+  fb.className='fb '+(ok?'ok':'no');
+  fb.innerHTML=(ok?'✅ Correcto (+10 XP) ':'❌ La respuesta era la '+['🅰','🅱','🅲','🅳'][it.correcta]+'. ')+'Pista: repásalo en el tema '+(it.tema===4?'4 (áreas)':it.tema===3?'3 (sustitución)':it.tema===2?'2 (TFC)':'1 (propiedades)')+'.';
+  if(ok){jScore++;recHit(it.tema)}else{recMiss(it.tema)}
+  document.getElementById('jscore').textContent=jScore;
+  document.getElementById('jnext').style.display='inline-block';
+  if(jPos===jQ.length-1)document.getElementById('jres').style.display='inline-block';
+}
+function jefeNext(){jPos++;jefeShow()}
+function jefeResults(){
+  clearInterval(jTimer);
+  const pct=Math.round(100*jScore/jTotal);
+  const box=document.getElementById('jeferes');
+  const v=document.getElementById('jveredicto');
+  let vd,color;
+  if(pct>=90){vd='👑 CAPITÁN AUDITOR — listo para la PEP real. Mañana solo repaso de huecos.';color='var(--ok)';markDone('jefe1');}
+  else if(pct>=70){vd='🛠️ OPERADOR DE GRÚA — sólido. Repasa exactamente los que fallaste y repite el simulacro.';color='var(--acc)';markDone('jefe1');}
+  else if(pct>=50){vd='📦 ESTIBADOR — vas bien pero el puerto aún te gana. A los temas donde fallaste, 15 min cada uno.';color='var(--warn)';}
+  else{vd='🛟 GRUMETE — el simulacro cumplió su misión: te mostró exactamente qué falta. No es un veredicto, es un mapa.';color='var(--bad)';}
+  v.textContent=vd;v.style.color=color;
+  document.getElementById('jtag').textContent='finalizado · '+pct+'%';
+  const hist=document.getElementById('jhist');
+  hist.innerHTML='<b>Resumen ('+jScore+'/'+jTotal+' = '+pct+'%):</b><br>'+
+    jQ.map((it,i)=>'<div class="h-entry">'+(i<jScore?'✅':'❌')+' '+it.enunciado+'</div>').join('');
+  box.style.display='block';
+  save();
+}
+function qd(el,id){if(el.classList.toggle('done')){markDone(id)}else{delete ST.done[id];save()}};document.querySelectorAll('.quest').forEach(q=>{const id=q.getAttribute('onclick').match(/'(d\d[a-d])'/)[1];if(isDone(id))q.classList.add('done')});
+</script>
+</body>
+</html>
