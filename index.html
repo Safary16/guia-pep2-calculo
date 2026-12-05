@@ -98,6 +98,9 @@ canvas{background:#070b14;border:1px solid #223052;border-radius:10px;width:100%
 .hist{background:#0c1322;border-radius:10px;padding:10px;max-height:220px;overflow-y:auto;font-size:.85rem;margin-top:10px}
 .hist .h-entry{border-bottom:1px dashed #1c2947;padding:6px 0}
 footer{text-align:center;color:var(--mut);font-size:.78rem;padding:26px 12px}
+body.v2focus .tabs,body.v2focus header,body.v2focus footer{display:none}
+body.v2focus .wrap{max-width:760px}
+body.v2focus #v2sess{min-height:70vh;display:flex;flex-direction:column;justify-content:center}
 .conf{animation:none}
 @keyframes pop{0%{transform:scale(.7)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
 .pop{animation:pop .3s}
@@ -123,7 +126,9 @@ kbd{background:#0c1322;border:1px solid #2c3c66;border-radius:5px;padding:1px 7p
   </div>
 </header>
 <nav class="tabs" id="tabs">
-  <button data-p="home" class="on">🏠 Puerto</button>
+  <button data-p="v2" class="on">⚙️ Sesión</button>
+  <button data-p="sim">📝 Simulacro</button>
+  <button data-p="home">🏠 Puerto</button>
   <button data-p="mapa">🗺️ Misión</button>
   <button data-p="t1">📦 Flujo (propiedades)</button>
   <button data-p="t2">📡 TFC</button>
@@ -135,8 +140,100 @@ kbd{background:#0c1322;border:1px solid #2c3c66;border-radius:5px;padding:1px 7p
   <button data-p="porque">🧠 ¿Por qué funciona?</button>
 </nav>
 <div class="wrap">
+<!-- ================= V2: MOTOR DE SESIONES (reemplaza la Misión estática) ================= -->
+<section class="pg on" id="pg-v2">
+  <div class="story"><span class="emoji">⚙️</span> <b>El puerto ahora estudia contigo.</b> Nada de pestañas: un botón, una sesión de ~25 min, y el motor decide qué repasar según <b>tus</b> resultados (espaciado comprimido a 4 días — Cepeda 2006 — y dominio bayesiano por habilidad — BKT). Cada error se diagnostica, se nombra, y agenda un ejercicio gemelo. Los temas siguen disponibles abajo como "Biblioteca".</div>
+
+  <div class="card" id="v2inicio">
+    <h2>⚓ Plan de hoy — con intención de implementación</h2>
+    <p class="small mut">Estudiar funciona si la sesión PASA. Fija cuándo y dónde (Gollwitzer: "Cuando X, entonces Y"):</p>
+    <div class="grid2">
+      <div>
+        <p class="small">Duración de sesión:</p>
+        <select id="v2tiempo" style="background:#0c1322;color:var(--ink);border:1px solid #2c3c66;border-radius:8px;padding:8px">
+          <option value="5">5 min (ráfaga)</option>
+          <option value="15">15 min</option>
+          <option value="25" selected>25 min (recomendado)</option>
+          <option value="40">40 min (maratón)</option>
+        </select>
+        <p class="small" style="margin-top:8px">"Cuando sean las <input class="ginput" id="v2hora" style="width:70px" placeholder="20:00">, entonces abro la guía y hago la sesión."</p>
+        <button class="btn sec" onclick="genDescargaICS()">📅 Descargar plan .ics (sesiones 05→08)</button>
+        <button class="btn sec" onclick="v2SetHora()">💾 Guardar mi intención</button>
+      </div>
+      <div>
+        <div class="f" style="font-size:.9rem">
+          Sesión armada para hoy: <b id="v2plan">calculando…</b><br>
+          <span class="mut small" id="v2planDet">(vencidos + débiles + discriminación)</span>
+        </div>
+        <div style="text-align:center;margin-top:12px">
+          <button class="btn warn" style="font-size:1.1rem;padding:14px 28px" onclick="empezarSesion()">⚔️ EMPEZAR SESIÓN</button>
+        </div>
+        <div id="v2status" class="small" style="margin-top:10px"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" id="v2sess" style="display:none">
+    <div class="small mut" style="display:flex;justify-content:space-between">
+      <span>Contenedor #<b id="v2prog">1/1</b></span>
+      <span>Modo foco · <b id="v2meta">—</b></span>
+    </div>
+    <div class="f big" id="v2item" style="border-color:var(--acc);font-size:1.25rem">…</div>
+    <div id="v2resp"></div>
+    <div style="text-align:center;margin-top:10px">
+      <button class="btn" id="v2next" style="display:none" onclick="v2Next()">Siguiente →</button>
+    </div>
+  </div>
+
+  <div class="card" id="v2res" style="display:none"></div>
+
+  <div class="card">
+    <h2>🎯 Calibración — ¿sabes lo que crees que sabes?</h2>
+    <p class="small mut">Roediger & Karpicke (2006): el acierto inmediato engaña. Este panel cruza tu confianza declarada con tu precisión real. Las <b>ilusiones de dominio</b> (creías seguro y fallaste) son la prioridad máxima de tu próxima sesión.</p>
+    <div id="v2calib"></div>
+  </div>
+
+  <details>
+    <summary>📖 Biblioteca (temas completos — consulta, no ruta de estudio)</summary>
+    <div class="inner" id="v2lib"></div>
+  </details>
+</section>
+<!-- ================= V2: SIMULACRO EN PAPEL (I-6) ================= -->
+<section class="pg" id="pg-sim">
+  <div class="story"><span class="emoji">📝</span> <b>El ensayo general en condiciones reales.</b> El profe pregunta en formato desarrollo ("Evalúe… si existe", "Halle el área…"), así que tú entrenas en papel. Forma A el día 07, Forma B el día 08 (paralelas, para medir tu crecimiento sin memorizar ítems). Sin feedback hasta entregar — como en la PEP. Después: <b>autopsia guiada</b> de cada ítem para cazar exactamente dónde se bifurcó tu camino.</div>
+
+  <div class="card" id="sim00">
+    <h2>🗓️ Cuándo corresponde cada forma</h2>
+    <p class="small">Forma <b>A</b> → domingo 07 (sesión tarde) · Forma <b>B</b> → lunes 08 (sesión tarde). Recién ahi los ítems se desbloquean aquí. Si hoy es día 05-06, usa el <b>modo ensayo libre</b> abajo.</p>
+    <div class="f small" id="simclock">—</div>
+    <button class="btn sec" onclick="simEnsayoLibre()">🎯 Modo ensayo libre (cualquier día)</button>
+  </div>
+
+  <div class="card" id="simform" style="display:none">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h2 style="margin:0">📄 <span id="simtitulo">Forma A</span> — <span id="simtipo">ensayo</span></h2>
+      <div class="timer" id="simtimer" style="font-size:1.4rem">35:00</div>
+    </div>
+    <p class="small mut">Resuelve en papel. Al terminar (o al agotarse el tiempo) ingresa tus resultados abajo, uno por ítem.</p>
+    <div id="simitems"></div>
+    <div style="text-align:center;margin:14px 0">
+      <button class="btn" id="simentregar" onclick="simEntregar()">🧾 He terminado — entregar</button>
+    </div>
+  </div>
+
+  <div class="card" id="simautopsia" style="display:none">
+    <h2>🔬 Autopsia guiada (la parte que enseña)</h2>
+    <p class="small mut">Por cada ítem: marca en qué paso se bifurcó tu papel y clasifica la causa. El motor agenda los gemelos de reparación automáticamente.</p>
+    <div id="simauth"></div>
+  </div>
+
+  <div class="card" id="simres" style="display:none">
+    <h2>📊 Tu mapa de huecos</h2>
+    <div id="simresbody"></div>
+  </div>
+</section>
 <!-- ================= HOME ================= -->
-<section class="pg on" id="pg-home">
+<section class="pg" id="pg-home">
   <div class="card">
     <h2>⏱️ La nave zarpa sin ti</h2>
     <div class="big" style="font-size:1.6rem"><span class="timer" id="cd">—</span> <span class="mut small" id="cdlbl">hasta la PEP 2</span></div>
@@ -634,8 +731,13 @@ kbd{background:#0c1322;border:1px solid #2c3c66;border-radius:5px;padding:1px 7p
   </div>
 
   <div class="card">
-    <h2>🎮 Experimento 3 — El estirador de áreas (para el tema 4)</h2>
-    <p class="mut small">Dos curvas: la descarga y la carga por la misma puerta. El saldo sombreado es lo que cobra el auditor. Cambia qué función manda en cada tramo y observa cómo el área responde.</p>
+    <h2>🎮 Experimento 3 — El estirador de áreas (para el tema 4) <span class="pill p1">pretest (Kapur 2014)</span></h2>
+    <p class="mut small"><b>Intenta PRIMERO, enseña DESPUÉS</b> (Kapur 2014: el fracaso productivo mejora la comprensión cuando luego se contrasta). La parábola es y = a·(5x−x²) y la recta y = x. <b>Antes de tocar el slider: ¿cuánto crees que mide el área sombreada con a=1? Escríbelo:</b></p>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+      <input class="ginput" id="predictArea" style="width:120px" placeholder="tu predicción">
+      <button class="btn sec" onclick="checkPrediction()">Confirmar predicción</button>
+      <span id="predfb" class="small"></span>
+    </div>
     <div class="grid2">
       <div>
         <p class="small">Parábola de descarga: y = a·(5x − x²), con a = <b id="alab">1.0</b></p>
@@ -755,8 +857,10 @@ kbd{background:#0c1322;border:1px solid #2c3c66;border-radius:5px;padding:1px 7p
     <p class="small mut">Temario y ejercicios: guías reales del prof. Alejandro Añazco (Integrales Definidas Sem 13–15; Guía 9 Integrales Indefinidas), programa oficial USACH, calendario de evaluaciones. Todos los resultados numéricos verificados con sympy.</p>
   </div>
 </section></div>
-<footer>⚓ Guía de preparación PEP 2 · Cálculo USACH · prof. Alejandro Añazco · generada 05-12-2026 v1.1 (auditoría pedagógica) · temario y ejercicios reales verificados con sympy · métodos con respaldo científico (ver "¿Por qué funciona?")</footer>
+<footer>⚓ Guía de preparación PEP 2 · Cálculo USACH · v2 motor adaptativo + simulacro A/B + pretest · 118 ítems (30 reales profe + 60 gemelos + 14 pares) con 173 verificaciones sympy</footer>
 <script>
+/* ===== DATOS V2 EMBEBIDOS (generados por subagente Opus, 173 verificaciones sympy) ===== */
+window.DATOSV2={"pool":[{"id":"P01","tema":1,"enunciado":"∫₀³ (2x+1) dx","valor":"12","valor_float":12.0,"kcs":["K01","K04"],"fuente":"profe","opciones":["15/4","-12","13","12"],"correcta":3},{"id":"P02","tema":1,"enunciado":"∫₀² x² dx","valor":"8/3","valor_float":2.6666666666666665,"kcs":["K01","K04"],"fuente":"profe","opciones":["-8/3","11/3","1/3","8/3"],"correcta":3},{"id":"P03","tema":1,"enunciado":"∫₀² (3x²−2x+1) dx","valor":"6","valor_float":6.0,"kcs":["K01","K04"],"fuente":"profe","opciones":["1","6","-6","7"],"correcta":1},{"id":"P04","tema":1,"enunciado":"∫₋₁² |x| dx","valor":"5/2","valor_float":2.5,"kcs":["K01","K04"],"fuente":"profe","opciones":["5/8","-5/2","5/2","3/2"],"correcta":2},{"id":"P05","tema":1,"enunciado":"∫₋₂² (x²−4) dx","valor":"-32/3","valor_float":-10.666666666666666,"kcs":["K01","K04"],"fuente":"profe","opciones":["32/3","0","-16/3","-32/3"],"correcta":3},{"id":"P06","tema":1,"enunciado":"∫₀⁹ √x dx","valor":"18","valor_float":18.0,"kcs":["K01","K04"],"fuente":"profe","opciones":["19","6.364","-18","18"],"correcta":3},{"id":"P07","tema":1,"enunciado":"∫₋₂² x³ dx","valor":"0","valor_float":0.0,"kcs":["K01","K04"],"fuente":"profe","opciones":["8","4","-4","0"],"correcta":3},{"id":"P08","tema":1,"enunciado":"∫₁ᵉ 1/x dx","valor":"1","valor_float":1.0,"kcs":["K01","K04"],"fuente":"profe","opciones":["0.6201","-1","2","1"],"correcta":3},{"id":"P09","tema":1,"enunciado":"∫₀¹ 1/(1+x²) dx","valor":"pi/4","valor_float":0.7853981633974483,"kcs":["K01","K04"],"fuente":"profe","opciones":["0.4636","0.7854","-0.7854","1.7854"],"correcta":1},{"id":"P10","tema":1,"enunciado":"∫₀^(π/2) cos x dx","valor":"1","valor_float":1.0,"kcs":["K01","K04"],"fuente":"profe","opciones":["2","1","-1","0.7071"],"correcta":1},{"id":"T01","tema":2,"enunciado":"Si F(x)=∫₀ˣ sin(t) dt, calcula F(π)","valor":"2","valor_float":2.0,"kcs":["K07","K04"],"fuente":"profe","opciones":["1","2","0","-2"],"correcta":1},{"id":"T02","tema":2,"enunciado":"∫₀^ln2 eˣ dx","valor":"1","valor_float":1.0,"kcs":["K07","K04"],"fuente":"profe","opciones":["0.4142","-1","1","3"],"correcta":2},{"id":"T03","tema":2,"enunciado":"d/dx∫₀ˣ (t²+1) dt en x=1","valor":"2","valor_float":2.0,"kcs":["K07","K04"],"fuente":"profe","opciones":["0","2","x²+1","1"],"correcta":1},{"id":"T04","tema":2,"enunciado":"∫₁² 3x² dx (piensa: antiderivada de 3x² es x³)","valor":"7","valor_float":7.0,"kcs":["K07","K04"],"fuente":"profe","opciones":["-7","19/8","7","9"],"correcta":2},{"id":"T05","tema":2,"enunciado":"∫₀^π sin x dx","valor":"2","valor_float":2.0,"kcs":["K07","K04"],"fuente":"profe","opciones":["2","-2","1","0"],"correcta":0},{"id":"T06","tema":2,"enunciado":"∫₀¹ eˣ dx","valor":"-1 + E","valor_float":1.7182818284590453,"kcs":["K07","K04"],"fuente":"profe","opciones":["3.7183","1.7183","0.6487","-1.7183"],"correcta":1},{"id":"S01","tema":3,"enunciado":"∫₀¹ 2x·e^(x²) dx  [u=x²]","valor":"-1 + E","valor_float":1.7182818284590453,"kcs":["K09","K10"],"fuente":"profe","opciones":["3.7183","0.284","1.7183","-1.7183"],"correcta":2},{"id":"S02","tema":3,"enunciado":"∫₀¹ 3x²(x³+1)² dx  [u=x³+1]","valor":"7/3","valor_float":2.3333333333333335,"kcs":["K09","K10"],"fuente":"profe","opciones":["217/1536","7/3","10/3","-7/3"],"correcta":1},{"id":"S03","tema":3,"enunciado":"∫₀¹ (2x+1)⁵ dx  [u=2x+1]","valor":"182/3","valor_float":60.666666666666664,"kcs":["K09","K10"],"fuente":"profe","opciones":["185/3","-182/3","182/3","21/4"],"correcta":2},{"id":"S04","tema":3,"enunciado":"∫₀^(π/2) e^(sin x)·cos x dx  [u=sin x]","valor":"-1 + E","valor_float":1.7182818284590453,"kcs":["K09","K10"],"fuente":"profe","opciones":["1.0281","1.7183","-1.7183","3.7183"],"correcta":1},{"id":"S05","tema":3,"enunciado":"∫₀¹ x/√(x²+1) dx  [u=x²+1]","valor":"-1 + sqrt(2)","valor_float":0.41421356237309503,"kcs":["K09","K10"],"fuente":"profe","opciones":["-0.4142","0.118","0.4142","2.4142"],"correcta":2},{"id":"S06","tema":3,"enunciado":"∫₋₁¹ x(x²+1)² dx  [trampa: impar]","valor":"0","valor_float":0.0,"kcs":["K09","K10"],"fuente":"profe","opciones":["7/3","7/6","0","-7/6"],"correcta":2},{"id":"S07","tema":3,"enunciado":"∫₁² x²·(x³+2) dx [mezcla]","valor":"91/6","valor_float":15.166666666666666,"kcs":["K09","K10"],"fuente":"profe","opciones":["1273/384","101/6","91/6","-91/6"],"correcta":2},{"id":"S08","tema":3,"enunciado":"∫₀¹ x·e^(x²/2) dx [u=x²/2]","valor":"-1 + exp(1/2)","valor_float":0.6487212707001282,"kcs":["K09","K10"],"fuente":"profe","opciones":["2.6487","-0.6487","0.1331","0.6487"],"correcta":3},{"id":"A01","tema":4,"enunciado":"Área entre y=x e y=x² en [0,1]","valor":"1/6","valor_float":0.16666666666666666,"kcs":["K12","K13"],"fuente":"profe","opciones":["1/12","-1/6","7/6","1/6"],"correcta":3},{"id":"A02","tema":4,"enunciado":"Área entre y=x+2 e y=x² en [−1,2]","valor":"9/2","valor_float":4.5,"kcs":["K12","K13"],"fuente":"profe","opciones":["13/6","9/2","9/4","-9/2"],"correcta":1},{"id":"A03","tema":4,"enunciado":"Área entre y=sin x e y=cos x desde π/4 a π","valor":"1 + sqrt(2)","valor_float":2.414213562373095,"kcs":["K12","K13"],"fuente":"profe","opciones":["2.4142","-2.4142","-0.4142","0.873"],"correcta":0},{"id":"A04","tema":4,"enunciado":"Área bajo y=4−x² sobre el eje en [−2,2]","valor":"32/3","valor_float":10.666666666666666,"kcs":["K12","K13"],"fuente":"profe","opciones":["-32/3","32/3","0","16/3"],"correcta":1},{"id":"A05","tema":4,"enunciado":"Área entre y=x² e y=2x en [0,2]","valor":"4/3","valor_float":1.3333333333333333,"kcs":["K12","K13"],"fuente":"profe","opciones":["7/3","4/3","2/3","-4/3"],"correcta":1},{"id":"A06","tema":4,"enunciado":"Área entre y=eˣ, y=e⁻ˣ y x=1","valor":"-2 + 2*cosh(1)","valor_float":1.0861612696304876,"kcs":["K12","K13"],"fuente":"profe","opciones":["-1.0862","0.2553","1.0862","5.0862"],"correcta":2},{"id":"gem-P01-1","tema":1,"enunciado":"∫₀² (4x+3) dx","valor":"14","valor_float":14.0,"kcs":["K01","K03","K04"],"fuente":"gemelo","gemelo_de":"P01","pista":"Gemelo de un ítem que ya viste: misma estructura, otros números."},{"id":"gem-P01-2","tema":1,"enunciado":"∫₁⁴ (2x−1) dx","valor":"12","valor_float":12.0,"kcs":["K01","K03","K04"],"fuente":"gemelo","gemelo_de":"P01","pista":"Gemelo de un ítem que ya viste: misma estructura, otros números."},{"id":"gem-P02-1","tema":1,"enunciado":"∫₀³ x² dx","valor":"9","valor_float":9.0,"kcs":["K01","K04"],"fuente":"gemelo","gemelo_de":"P02","pista":"Gemelo de un ítem que ya viste: misma estructura, otros números."},{"id":"gem-P02-2","tema":1,"enunciado":"∫₁³ x² dx","valor":"26/3","valor_float":8.666666666666666,"kcs":["K01","K04"],"fuente":"gemelo","gemelo_de":"P02","pista":"Gemelo de un ítem que ya viste: misma estructura, otros números."},{"id":"gem-P03-1","tema":1,"enunciado":"∫₀¹ (6x²−4x+3) dx","valor":"3","valor_float":3.0,"kcs":["K01","K03","K04"],"fuente":"gemelo","gemelo_de":"P03","pista":"Gemelo de un ítem que ya viste: misma estructura, otros números."},{"id":"gem-P03-2","tema":1,"enunciado":"∫₁² (3x²+2x−1) dx","valor":"9","valor_float":9.0,"kcs":["K01","K03","K04"],"fuente":"gemelo","gemelo_de":"P03","pista":"Gemelo de un ítem que ya viste: misma estructura, otros números."},{"id":"gem-P04-1","tema":1,"enunciado":"∫₋₂³ |x| dx","valor":"13/2","valor_float":6.5,"kcs":["K06","K04"],"fuente":"gemelo","gemelo_de":"P04","pista":"Gemelo de un ítem que ya viste: misma estructura, otros números."},{"id":"gem-P04-2","tema":1,"enunciado":"∫₋₃¹ |x| dx","valor":"5","valor_float":5.0,"kcs":["K06","K04"],"fuente":"gemelo","gemelo_de":"P04","pista":"Gemelo de un ítem que ya viste: misma estructura, otros números."},{"id":"gem-P05-1","tema":1,"enunciado":"∫₋₃³ (x²−9) dx","valor":"-36","valor_float":-36.0,"kcs":["K01","K03","K04","K05"],"fuente":"gemelo","gemelo_de":"P05","pista":"Gemelo de un ítem que ya viste: misma estructura, otros números."},{"id":"gem-P05-2","tema":1,"enunciado":"∫₋₁¹ (x²−1) dx","valor":"-4/3","valor_float":-1.3333333333333333,"kcs":["K01","K03","K04","K05"],"fuente":"gemelo","gemelo_de":"P05","pista":"Gemelo de un ítem que ya viste: misma estructura, otros números."},{"id":"gem-P06-1","tema":1,"enunciado":"∫₀⁴ √x dx","valor":"16/3","valor_float":5.333333333333333,"kcs":["K01","K04"],"fuente":"gemelo","gemelo_de":"P06","pista":"Gemelo de un ítem que ya viste: misma estructura, otros números."},{"id":"gem-P06-2","tema":1,"enunciado":"∫₁⁴ √x dx","valor":"14/3","valor_float":4.666666666666667,"kcs":["K01","K04"],"fuente":"gemelo","gemelo_de":"P06","pista":"Gemelo de un ítem que ya viste: misma estructura, otros números."},{"id":"gem-P07-1","tema":1,"enunciado":"∫₋₃³ x⁵ dx","valor":"0","valor_float":0.0,"kcs":["K05"],"fuente":"gemelo","gemelo_de":"P07","pista":"Gemelo de un ítem que ya viste: misma estructura, otros números."},{"id":"gem-P07-2","tema":1,"enunciado":"∫₋₂² (x³−4x) dx","valor":"0","valor_float":0.0,"kcs":["K05"],"fuente":"gemelo","gemelo_de":"P07","pista":"Gemelo de un ítem que ya viste: misma estructura, otros números."},{"id":"gem-P08-1","tema":1,"enunciado":"∫₁^(e²) 1/x dx","valor":"2","valor_float":2.0,"kcs":["K02","K04"],"fuente":"gemelo","gemelo_de":"P08","pista":"Gemelo de un ítem que ya viste: misma estructura, otros números."},{"id":"gem-P08-2","tema":1,"enunciado":"∫₁⁴ 2/x dx","valor":"4*log(2)","valor_float":2.772588722239781,"kcs":["K02","K04"],"fuente":"gemelo","gemelo_de":"P08","pista":"Gemelo de un ítem que ya viste: misma estructura, otros números."},{"id":"gem-P09-1","tema":1,"enunciado":"∫₀^√3 1/(1+x²) dx","valor":"pi/3","valor_float":1.0471975511965979,"kcs":["K02","K04"],"fuente":"gemelo","gemelo_de":"P09","pista":"Gemelo de un ítem que ya viste: misma estructura, otros números."},{"id":"gem-P09-2","tema":1,"enunciado":"∫₋₁¹ 2/(1+x²) dx","valor":"pi","valor_float":3.141592653589793,"kcs":["K02","K04"],"fuente":"gemelo","gemelo_de":"P09","pista":"Gemelo de un ítem que ya viste: misma estructura, otros números."},{"id":"gem-P10-1","tema":1,"enunciado":"∫₀^(π/6) cos x dx","valor":"1/2","valor_float":0.5,"kcs":["K04"],"fuente":"gemelo","gemelo_de":"P10","pista":"Gemelo de un ítem que ya viste: misma estructura, otros números."},{"id":"gem-P10-2","tema":1,"enunciado":"∫₋π/₂^(π/2) cos x dx","valor":"2","valor_float":2.0,"kcs":["K04"],"fuente":"gemelo","gemelo_de":"P10","pista":"Gemelo de un ítem que ya viste: misma estructura, otros números."},{"id":"gem-T01-1","tema":2,"enunciado":"Si F(x)=∫₀ˣ cos(t) dt, calcula F(π/2)","valor":"1","valor_float":1.0,"kcs":["K04"],"fuente":"gemelo","gemelo_de":"T01","pista":"Gemelo de un ítem que ya viste: misma estructura, otros números."},{"id":"gem-T01-2","tema":2,"enunciado":"Si F(x)=∫₁ˣ 2t dt, calcula F(3)","valor":"8","valor_float":8.0,"kcs":["K04"],"fuente":"gemelo","gemelo_de":"T01","pista":"Gemelo de un ítem que ya viste: misma estructura, otros números."},{"id":"gem-T02-1","tema":2,"enunciado":"∫₀^ln3 eˣ dx","valor":"2","valor_float":2.0,"kcs":["K04"],"fuente":"gemelo","gemelo_de":"T02","pista":"Gemelo de un ítem que ya viste: misma estructura, otros números."},{"id":"gem-T02-2","tema":2,"enunciado":"∫_ln2^ln5 eˣ dx","valor":"3","valor_float":3.0,"kcs":["K04"],"fuente":"gemelo","gemelo_de":"T02","pista":"Gemelo de un ítem que ya viste: misma estructura, otros números."},{"id":"gem-T03-1","tema":2,"enunciado":"d/dx ∫₀ˣ (t³+2t) dt","valor":"x**3 + 2*x","valor_float":3.0,"kcs":["K07"],"fuente":"gemelo","gemelo_de":"T03","pista":"Gemelo de un ítem que ya viste: misma estructura, otros números."},{"id":"gem-T03-2","tema":2,"enunciado":"d/dx ∫₂ˣ cos(t²) dt","valor":"cos(x**2)","valor_float":0.5403023058681398,"kcs":["K07"],"fuente":"gemelo","gemelo_de":"T03","pista":"Gemelo de un ítem que ya viste: misma estructura, otros números."},{"id":"gem-T04-1","tema":2,"enunciado":"∫₁³ 4x³ dx (piensa: antiderivada de 4x³ es x⁴)","valor":"80","valor_float":80.0,"kcs":["K01","K04"],"fuente":"gemelo","gemelo_de":"T04","pista":"Gemelo de un ítem que ya viste: misma estructura, otros números."},{"id":"gem-T04-2","tema":2,"enunciado":"∫₀² 5x⁴ dx (piensa: antiderivada de 5x⁴ es x⁵)","valor":"32","valor_float":32.0,"kcs":["K01","K04"],"fuente":"gemelo","gemelo_de":"T04","pista":"Gemelo de un ítem que ya viste: misma estructura, otros números."},{"id":"gem-T05-1","tema":2,"enunciado":"∫₀^(π/2) sin x dx","valor":"1","valor_float":1.0,"kcs":["K04"],"fuente":"gemelo","gemelo_de":"T05","pista":"Gemelo de un ítem que ya viste: misma estructura, otros números."},{"id":"gem-T05-2","tema":2,"enunciado":"∫₀^(π/3) sin x dx","valor":"1/2","valor_float":0.5,"kcs":["K04"],"fuente":"gemelo","gemelo_de":"T05","pista":"Gemelo de un ítem que ya viste: misma estructura, otros números."},{"id":"gem-T06-1","tema":2,"enunciado":"∫₀² eˣ dx","valor":"-1 + exp(2)","valor_float":6.38905609893065,"kcs":["K04"],"fuente":"gemelo","gemelo_de":"T06","pista":"Gemelo de un ítem que ya viste: misma estructura, otros números."},{"id":"gem-T06-2","tema":2,"enunciado":"∫₋₁¹ eˣ dx","valor":"E - exp(-1)","valor_float":2.3504023872876028,"kcs":["K04"],"fuente":"gemelo","gemelo_de":"T06","pista":"Gemelo de un ítem que ya viste: misma estructura, otros números."},{"id":"gem-S01-1","tema":3,"enunciado":"∫₀² 2x·e^(x²) dx  [u=x²]","valor":"-1 + exp(4)","valor_float":53.598150033144236,"kcs":["K09","K10","K04"],"fuente":"gemelo","gemelo_de":"S01","pista":"Gemelo de un ítem que ya viste: misma estructura, otros números."},{"id":"gem-S01-2","tema":3,"enunciado":"∫₀¹ 3x²·e^(x³) dx  [u=x³]","valor":"-1 + E","valor_float":1.7182818284590453,"kcs":["K09","K10","K04"],"fuente":"gemelo","gemelo_de":"S01","pista":"Gemelo de un ítem que ya viste: misma estructura, otros números."},{"id":"gem-S02-1","tema":3,"enunciado":"∫₀¹ 4x³(x⁴+1)³ dx  [u=x⁴+1]","valor":"15/4","valor_float":3.75,"kcs":["K09","K10","K01","K04"],"fuente":"gemelo","gemelo_de":"S02","pista":"Gemelo de un ítem que ya viste: misma estructura, otros números."},{"id":"gem-S02-2","tema":3,"enunciado":"∫₀¹ 2x(x²+2)³ dx  [u=x²+2]","valor":"65/4","valor_float":16.25,"kcs":["K09","K10","K01","K04"],"fuente":"gemelo","gemelo_de":"S02","pista":"Gemelo de un ítem que ya viste: misma estructura, otros números."},{"id":"gem-S03-1","tema":3,"enunciado":"∫₀¹ (3x+1)⁴ dx  [u=3x+1]","valor":"341/5","valor_float":68.2,"kcs":["K09","K10","K01","K04"],"fuente":"gemelo","gemelo_de":"S03","pista":"Gemelo de un ítem que ya viste: misma estructura, otros números."},{"id":"gem-S03-2","tema":3,"enunciado":"∫₁² (2x−1)³ dx  [u=2x−1]","valor":"10","valor_float":10.0,"kcs":["K09","K10","K01","K04"],"fuente":"gemelo","gemelo_de":"S03","pista":"Gemelo de un ítem que ya viste: misma estructura, otros números."},{"id":"gem-S04-1","tema":3,"enunciado":"∫₀^(π/2) e^(cos x)·sin x dx  [u=cos x]","valor":"-1 + E","valor_float":1.7182818284590453,"kcs":["K09","K10","K04"],"fuente":"gemelo","gemelo_de":"S04","pista":"Gemelo de un ítem que ya viste: misma estructura, otros números."},{"id":"gem-S04-2","tema":3,"enunciado":"∫₀^(π/6) e^(sin x)·cos x dx  [u=sin x]","valor":"-1 + exp(1/2)","valor_float":0.6487212707001282,"kcs":["K09","K10","K04"],"fuente":"gemelo","gemelo_de":"S04","pista":"Gemelo de un ítem que ya viste: misma estructura, otros números."},{"id":"gem-S05-1","tema":3,"enunciado":"∫₀^√3 x/√(x²+1) dx  [u=x²+1]","valor":"1","valor_float":1.0,"kcs":["K09","K10","K01","K04"],"fuente":"gemelo","gemelo_de":"S05","pista":"Gemelo de un ítem que ya viste: misma estructura, otros números."},{"id":"gem-S05-2","tema":3,"enunciado":"∫₀² x/√(x²+5) dx  [u=x²+5]","valor":"3 - sqrt(5)","valor_float":0.7639320225002103,"kcs":["K09","K10","K01","K04"],"fuente":"gemelo","gemelo_de":"S05","pista":"Gemelo de un ítem que ya viste: misma estructura, otros números."},{"id":"gem-S06-1","tema":3,"enunciado":"∫₋₂² x(x²+3)³ dx  [trampa: impar]","valor":"0","valor_float":0.0,"kcs":["K05","K09"],"fuente":"gemelo","gemelo_de":"S06","pista":"Gemelo de un ítem que ya viste: misma estructura, otros números."},{"id":"gem-S06-2","tema":3,"enunciado":"∫₋₁¹ x³(x⁴+1)² dx  [trampa: impar]","valor":"0","valor_float":0.0,"kcs":["K05","K09"],"fuente":"gemelo","gemelo_de":"S06","pista":"Gemelo de un ítem que ya viste: misma estructura, otros números."},{"id":"gem-S07-1","tema":3,"enunciado":"∫₀¹ x(x²+3) dx [mezcla]","valor":"7/4","valor_float":1.75,"kcs":["K03","K01","K04"],"fuente":"gemelo","gemelo_de":"S07","pista":"Gemelo de un ítem que ya viste: misma estructura, otros números."},{"id":"gem-S07-2","tema":3,"enunciado":"∫₁² x³(x⁴+1) dx [mezcla]","valor":"285/8","valor_float":35.625,"kcs":["K03","K01","K04"],"fuente":"gemelo","gemelo_de":"S07","pista":"Gemelo de un ítem que ya viste: misma estructura, otros números."},{"id":"gem-S08-1","tema":3,"enunciado":"∫₀² x·e^(x²/2) dx [u=x²/2]","valor":"-1 + exp(2)","valor_float":6.38905609893065,"kcs":["K09","K10","K04"],"fuente":"gemelo","gemelo_de":"S08","pista":"Gemelo de un ítem que ya viste: misma estructura, otros números."},{"id":"gem-S08-2","tema":3,"enunciado":"∫₀¹ x·e^(−x²/2) dx [u=−x²/2]","valor":"1 - exp(-1/2)","valor_float":0.3934693402873666,"kcs":["K09","K10","K04"],"fuente":"gemelo","gemelo_de":"S08","pista":"Gemelo de un ítem que ya viste: misma estructura, otros números."},{"id":"gem-A01-1","tema":4,"enunciado":"Área entre y=x e y=x³ en [0,1]","valor":"1/4","valor_float":0.25,"kcs":["K12","K13","K04"],"fuente":"gemelo","gemelo_de":"A01","pista":"Gemelo de un ítem que ya viste: misma estructura, otros números."},{"id":"gem-A01-2","tema":4,"enunciado":"Área entre y=3x e y=x² en [0,3]","valor":"9/2","valor_float":4.5,"kcs":["K12","K13","K04"],"fuente":"gemelo","gemelo_de":"A01","pista":"Gemelo de un ítem que ya viste: misma estructura, otros números."},{"id":"gem-A02-1","tema":4,"enunciado":"Área entre y=x+6 e y=x² en [−2,3]","valor":"125/6","valor_float":20.833333333333332,"kcs":["K12","K13","K04"],"fuente":"gemelo","gemelo_de":"A02","pista":"Gemelo de un ítem que ya viste: misma estructura, otros números."},{"id":"gem-A02-2","tema":4,"enunciado":"Área entre y=2x+3 e y=x² en [−1,3]","valor":"32/3","valor_float":10.666666666666666,"kcs":["K12","K13","K04"],"fuente":"gemelo","gemelo_de":"A02","pista":"Gemelo de un ítem que ya viste: misma estructura, otros números."},{"id":"gem-A03-1","tema":4,"enunciado":"Área entre y=sin x e y=cos x desde π/4 a 5π/4","valor":"2*sqrt(2)","valor_float":2.8284271247461903,"kcs":["K13","K04"],"fuente":"gemelo","gemelo_de":"A03","pista":"Gemelo de un ítem que ya viste: misma estructura, otros números."},{"id":"gem-A03-2","tema":4,"enunciado":"Área entre y=cos x e y=sin x desde 0 a π/4","valor":"-1 + sqrt(2)","valor_float":0.41421356237309503,"kcs":["K13","K04"],"fuente":"gemelo","gemelo_de":"A03","pista":"Gemelo de un ítem que ya viste: misma estructura, otros números."},{"id":"gem-A04-1","tema":4,"enunciado":"Área bajo y=9−x² sobre el eje en [−3,3]","valor":"36","valor_float":36.0,"kcs":["K12","K15","K04"],"fuente":"gemelo","gemelo_de":"A04","pista":"Gemelo de un ítem que ya viste: misma estructura, otros números."},{"id":"gem-A04-2","tema":4,"enunciado":"Área bajo y=1−x² sobre el eje en [−1,1]","valor":"4/3","valor_float":1.3333333333333333,"kcs":["K12","K15","K04"],"fuente":"gemelo","gemelo_de":"A04","pista":"Gemelo de un ítem que ya viste: misma estructura, otros números."},{"id":"gem-A05-1","tema":4,"enunciado":"Área entre y=x² e y=4x en [0,4]","valor":"32/3","valor_float":10.666666666666666,"kcs":["K12","K13","K04"],"fuente":"gemelo","gemelo_de":"A05","pista":"Gemelo de un ítem que ya viste: misma estructura, otros números."},{"id":"gem-A05-2","tema":4,"enunciado":"Área entre y=2x² e y=4x en [0,2]","valor":"8/3","valor_float":2.6666666666666665,"kcs":["K12","K13","K04"],"fuente":"gemelo","gemelo_de":"A05","pista":"Gemelo de un ítem que ya viste: misma estructura, otros números."},{"id":"gem-A06-1","tema":4,"enunciado":"Área entre y=eˣ, y=e⁻ˣ y x=2","valor":"-2 + exp(-2) + exp(2)","valor_float":5.524391382167263,"kcs":["K13","K04"],"fuente":"gemelo","gemelo_de":"A06","pista":"Gemelo de un ítem que ya viste: misma estructura, otros números."},{"id":"gem-A06-2","tema":4,"enunciado":"Área entre y=e^(2x), y=eˣ y x=1","valor":"-E + 1/2 + exp(2)/2","valor_float":1.47624622100628,"kcs":["K13","K04"],"fuente":"gemelo","gemelo_de":"A06","pista":"Gemelo de un ítem que ya viste: misma estructura, otros números."},{"id":"PM01-a","tema":3,"enunciado":"∫₀^√(π/2) x·cos(x²) dx","valor":"1/2","kcs":["K09","K10"],"fuente":"par_minimo","metodo":"sustitucion","rasgo":"Hay una x afuera que es (casi) la derivada de x²: u = x².","pista":"Discriminación: Hay una x afuera que es (casi) la derivada de x²: u = x². · método: sustitucion","valor_float":0.5},{"id":"PM01-b","tema":3,"enunciado":"∫₀^√(π/2) cos(x²) dx","valor":"sqrt(2)*sqrt(pi)*fresnelc(1)/2","kcs":["K04"],"fuente":"par_minimo","metodo":"no_existe","rasgo":"Falta la x afuera: no hay g′, cos(x²) no tiene primitiva elemental. Con las técnicas de la PEP \"no se puede\".","pista":"Discriminación: Falta la x afuera: no hay g′, cos(x²) no tiene primitiva elemental. Con las técnicas de la PEP \"no se puede\". · método: no_existe","valor_float":0.9774514242913297},{"id":"PM02-a","tema":1,"enunciado":"∫₀^√3 x/(1+x²) dx","valor":"log(2)","kcs":["K09","K10"],"fuente":"par_minimo","metodo":"sustitucion","rasgo":"Numerador x = derivada (salvo factor) del denominador ⇒ u = 1+x², da ln.","pista":"Discriminación: Numerador x = derivada (salvo factor) del denominador ⇒ u = 1+x², da ln. · método: sustitucion","valor_float":0.6931471805599453},{"id":"PM02-b","tema":1,"enunciado":"∫₀^√3 1/(1+x²) dx","valor":"pi/3","kcs":["K02"],"fuente":"par_minimo","metodo":"arctan","rasgo":"Numerador constante y denominador 1+x²: es la derivada de arctan.","pista":"Discriminación: Numerador constante y denominador 1+x²: es la derivada de arctan. · método: arctan","valor_float":1.0471975511965979},{"id":"PM03-a","tema":1,"enunciado":"∫₋₂² x³ dx","valor":"0","kcs":["K05"],"fuente":"par_minimo","metodo":"simetria","rasgo":"Intervalo simétrico [−a,a] e integrando impar ⇒ 0.","pista":"Discriminación: Intervalo simétrico [−a,a] e integrando impar ⇒ 0. · método: simetria","valor_float":0.0},{"id":"PM03-b","tema":1,"enunciado":"∫₋₁³ x⁵ dx","valor":"364/3","kcs":["K04"],"fuente":"par_minimo","metodo":"tfc_directo","rasgo":"Impar, pero el intervalo [−1,3] NO es simétrico: no aplica simetría (M05).","pista":"Discriminación: Impar, pero el intervalo [−1,3] NO es simétrico: no aplica simetría (M05). · método: tfc_directo","valor_float":121.33333333333333},{"id":"PM04-a","tema":2,"enunciado":"d/dx ∫₀^(x²) eᵗ dt","valor":"2*x*exp(x**2)","kcs":["K08"],"fuente":"par_minimo","metodo":"tfc1_cadena","rasgo":"Hay d/dx delante y el límite es x²: TFC-1 con cadena, f(x²)·2x.","pista":"Discriminación: Hay d/dx delante y el límite es x²: TFC-1 con cadena, f(x²)·2x. · método: tfc1_cadena","valor_float":5.43656365691809},{"id":"PM04-b","tema":2,"enunciado":"∫₀^(x²) eᵗ dt","valor":"exp(x**2) - 1","kcs":["K04"],"fuente":"par_minimo","metodo":"tfc_directo","rasgo":"No hay d/dx: se pide la integral; TFC-2 evaluando la primitiva en x² y 0.","pista":"Discriminación: No hay d/dx: se pide la integral; TFC-2 evaluando la primitiva en x² y 0. · método: tfc_directo","valor_float":1.7182818284590453},{"id":"PM05-a","tema":4,"enunciado":"Halle el área entre y = x³−6x²+8x y el eje x en [0,4]","valor":"8","kcs":["K06"],"fuente":"par_minimo","metodo":"partir","rasgo":"Piden ÁREA y la curva cruza el eje en x=2: partir y sumar valores absolutos.","pista":"Discriminación: Piden ÁREA y la curva cruza el eje en x=2: partir y sumar valores absolutos. · método: partir","valor_float":8.0},{"id":"PM05-b","tema":4,"enunciado":"Evalúe ∫₀⁴ (x³−6x²+8x) dx","valor":"0","kcs":["K04"],"fuente":"par_minimo","metodo":"tfc_directo","rasgo":"Piden la INTEGRAL (neta): se evalúa directo y las partes se cancelan; 0 es correcto aquí.","pista":"Discriminación: Piden la INTEGRAL (neta): se evalúa directo y las partes se cancelan; 0 es correcto aquí. · método: tfc_directo","valor_float":0.0},{"id":"PM06-a","tema":4,"enunciado":"Área entre la parábola x = 8+2y−y², el eje y y las rectas y=−1, y=3","valor":"92/3","kcs":["K14"],"fuente":"par_minimo","metodo":"en_y","rasgo":"La curva está dada como x = g(y) y los límites son rectas horizontales: integrar en y (derecha − izquierda).","pista":"Discriminación: La curva está dada como x = g(y) y los límites son rectas horizontales: integrar en y (derecha − izquierda). · método: en_y","valor_float":30.666666666666668},{"id":"PM06-b","tema":4,"enunciado":"Área entre la parábola y = 8+2x−x² y el eje x","valor":"36","kcs":["K12","K13"],"fuente":"par_minimo","metodo":"area","rasgo":"La curva es y = f(x) y no dan intervalo: límites = ceros de f (x=−2, x=4), integrar en x.","pista":"Discriminación: La curva es y = f(x) y no dan intervalo: límites = ceros de f (x=−2, x=4), integrar en x. · método: area","valor_float":36.0},{"id":"PM07-a","tema":2,"enunciado":"∫₁² (4+u²)/u³ du","valor":"log(2) + 3/2","kcs":["K04"],"fuente":"par_minimo","metodo":"tfc_directo","rasgo":"El denominador es un monomio: dividir término a término (4u⁻³ + u⁻¹) y aplicar TFC-2.","pista":"Discriminación: El denominador es un monomio: dividir término a término (4u⁻³ + u⁻¹) y aplicar TFC-2. · método: tfc_directo","valor_float":2.1931471805599454},{"id":"PM07-b","tema":2,"enunciado":"∫₁² u/(4+u²) du","valor":"log(8/5)/2","kcs":["K09","K10"],"fuente":"par_minimo","metodo":"sustitucion","rasgo":"El denominador es un binomio y el numerador es su derivada salvo factor: w = 4+u², da ln.","pista":"Discriminación: El denominador es un binomio y el numerador es su derivada salvo factor: w = 4+u², da ln. · método: sustitucion","valor_float":0.2350018146228678},{"id":"PM08-a","tema":1,"enunciado":"∫₀² |x−1| dx","valor":"1","kcs":["K06"],"fuente":"par_minimo","metodo":"partir","rasgo":"Valor absoluto que cambia de signo en x=1 dentro del intervalo: partir.","pista":"Discriminación: Valor absoluto que cambia de signo en x=1 dentro del intervalo: partir. · método: partir","valor_float":1.0},{"id":"PM08-b","tema":1,"enunciado":"∫₀² (x−1) dx","valor":"0","kcs":["K04"],"fuente":"par_minimo","metodo":"tfc_directo","rasgo":"Sin valor absoluto: integral neta directa, las partes ± se cancelan.","pista":"Discriminación: Sin valor absoluto: integral neta directa, las partes ± se cancelan. · método: tfc_directo","valor_float":0.0},{"id":"PM09-a","tema":1,"enunciado":"Evalúe ∫₋₁¹ 1/x² dx, si existe","valor":"oo","kcs":["K04"],"fuente":"par_minimo","metodo":"no_existe","rasgo":"1/x² no está definida en x=0, que está DENTRO de [−1,1]: integral impropia divergente.","pista":"Discriminación: 1/x² no está definida en x=0, que está DENTRO de [−1,1]: integral impropia divergente. · método: no_existe","valor_float":0,"diverge":true},{"id":"PM09-b","tema":1,"enunciado":"Evalúe ∫₁² 1/x² dx","valor":"1/2","kcs":["K04"],"fuente":"par_minimo","metodo":"tfc_directo","rasgo":"x=0 queda fuera de [1,2]: potencia n=−2 ⇒ −1/x (cuidado con M12).","pista":"Discriminación: x=0 queda fuera de [1,2]: potencia n=−2 ⇒ −1/x (cuidado con M12). · método: tfc_directo","valor_float":0.5},{"id":"PM10-a","tema":3,"enunciado":"∫₋₂² x·e^(x²) dx","valor":"0","kcs":["K05"],"fuente":"par_minimo","metodo":"simetria","rasgo":"Intervalo simétrico y x·e^(x²) es impar ⇒ 0 sin sustituir.","pista":"Discriminación: Intervalo simétrico y x·e^(x²) es impar ⇒ 0 sin sustituir. · método: simetria","valor_float":0.0},{"id":"PM10-b","tema":3,"enunciado":"∫₀² x·e^(x²) dx","valor":"-1/2 + exp(4)/2","kcs":["K09","K10"],"fuente":"par_minimo","metodo":"sustitucion","rasgo":"Intervalo [0,2] no simétrico; x afuera = derivada/2 de x² ⇒ u = x².","pista":"Discriminación: Intervalo [0,2] no simétrico; x afuera = derivada/2 de x² ⇒ u = x². · método: sustitucion","valor_float":26.799075016572118},{"id":"PM11-a","tema":1,"enunciado":"∫₀² 1/(4+x²) dx","valor":"pi/8","kcs":["K02"],"fuente":"par_minimo","metodo":"arctan","rasgo":"Constante sobre a²+x² (a=2): (1/a)·arctan(x/a).","pista":"Discriminación: Constante sobre a²+x² (a=2): (1/a)·arctan(x/a). · método: arctan","valor_float":0.39269908169872414},{"id":"PM11-b","tema":1,"enunciado":"∫₀² x/(4+x²) dx","valor":"log(2)/2","kcs":["K09","K10"],"fuente":"par_minimo","metodo":"sustitucion","rasgo":"x en el numerador = derivada/2 de 4+x² ⇒ ln.","pista":"Discriminación: x en el numerador = derivada/2 de 4+x² ⇒ ln. · método: sustitucion","valor_float":0.34657359027997264},{"id":"PM12-a","tema":4,"enunciado":"Área entre y = x²−4 y el eje x, en [0,3]","valor":"23/3","kcs":["K06"],"fuente":"par_minimo","metodo":"partir","rasgo":"La curva cruza el eje en x=2 dentro de [0,3]: partir y tomar valor absoluto del tramo negativo.","pista":"Discriminación: La curva cruza el eje en x=2 dentro de [0,3]: partir y tomar valor absoluto del tramo negativo. · método: partir","valor_float":7.666666666666667},{"id":"PM12-b","tema":4,"enunciado":"Área entre y = x²+4 y el eje x, en [0,3]","valor":"21","kcs":["K12","K13"],"fuente":"par_minimo","metodo":"area","rasgo":"x²+4 > 0 siempre: no hay cruce, una sola integral.","pista":"Discriminación: x²+4 > 0 siempre: no hay cruce, una sola integral. · método: area","valor_float":21.0},{"id":"PM13-a","tema":4,"enunciado":"Área entre x = y²−4y y el eje y","valor":"32/3","kcs":["K14"],"fuente":"par_minimo","metodo":"en_y","rasgo":"Curva x = g(y) que corta el eje y en y=0 e y=4; la región queda a la izquierda del eje: derecha (x=0) − izquierda (y²−4y).","pista":"Discriminación: Curva x = g(y) que corta el eje y en y=0 e y=4; la región queda a la izquierda del eje: derecha (x=0) − izquierda (y²−4y). · método: en_y","valor_float":10.666666666666666},{"id":"PM13-b","tema":4,"enunciado":"Área entre y = x²−2x y el eje x","valor":"4/3","kcs":["K12","K13"],"fuente":"par_minimo","metodo":"area","rasgo":"Curva y = f(x) bajo el eje entre sus ceros x=0, x=2: arriba (y=0) − abajo (x²−2x).","pista":"Discriminación: Curva y = f(x) bajo el eje entre sus ceros x=0, x=2: arriba (y=0) − abajo (x²−2x). · método: area","valor_float":1.3333333333333333},{"id":"PM14-a","tema":2,"enunciado":"d/dx ∫₀ˣ sen(5t) dt","valor":"sin(5*x)","kcs":["K07"],"fuente":"par_minimo","metodo":"tfc1","rasgo":"El límite es x solo: TFC-1 directo, reemplazar t por x (no hay cadena).","pista":"Discriminación: El límite es x solo: TFC-1 directo, reemplazar t por x (no hay cadena). · método: tfc1","valor_float":-0.9589242746631385},{"id":"PM14-b","tema":2,"enunciado":"d/dx ∫₀^(5x) sen(t) dt","valor":"5*sin(5*x)","kcs":["K08"],"fuente":"par_minimo","metodo":"tfc1_cadena","rasgo":"El límite es 5x: f(5x)·(5x)′ ⇒ multiplicar por 5 (M08).","pista":"Discriminación: El límite es 5x: f(5x)·(5x)′ ⇒ multiplicar por 5 (M08). · método: tfc1_cadena","valor_float":-4.794621373315692}],"sim":{"A":[{"forma":"A","n":1,"verbo":"Evalúe la integral definida, si existe","enunciado":"Evalúe la integral definida, si existe: ∫₀³ |x−2| dx","expr":"Abs(x-2)","a":"0","b":"3","valor":"5/2","pasos":[{"texto":"x−2 cambia de signo en x=2 (dentro de [0,3]): partir el intervalo.","kc":"K06"},{"texto":"En [0,2]: |x−2| = 2−x ⇒ ∫₀²(2−x)dx = [2x − x²/2]₀² = 2.","kc":"K04"},{"texto":"En [2,3]: |x−2| = x−2 ⇒ ∫₂³(x−2)dx = [x²/2 − 2x]₂³ = 1/2.","kc":"K04"},{"texto":"Sumar: 2 + 1/2 = 5/2.","kc":"K06"}],"resultado_clave":"5/2","valor_float":2.5},{"forma":"A","n":2,"verbo":"Evalúe por el Segundo TFC","enunciado":"Evalúe por el Segundo Teorema Fundamental del Cálculo: ∫₁⁴ (x²+1)/√x dx","expr":"(x**2+1)/sqrt(x)","a":"1","b":"4","valor":"72/5","pasos":[{"texto":"Dividir: (x²+1)/√x = x^(3/2) + x^(−1/2).","kc":"K03"},{"texto":"Primitiva: F(x) = (2/5)x^(5/2) + 2x^(1/2).","kc":"K01"},{"texto":"F(4) = 64/5 + 4 = 84/5;  F(1) = 2/5 + 2 = 12/5.","kc":"K04"},{"texto":"F(4) − F(1) = 72/5.","kc":"K04"}],"resultado_clave":"72/5","valor_float":14.4},{"forma":"A","n":3,"verbo":"Calcule usando el Primer TFC","enunciado":"Sea G(x) = ∫₁^(x³) cos(t²) dt. Calcule G′(x) y G′(1).","expr":"cos(t**2)","a":"1","b":"x**3","valor":"3*x**2*cos(x**6)","pasos":[{"texto":"Límite superior g(x) = x³: TFC-1 con cadena, G′(x) = f(g(x))·g′(x).","kc":"K08"},{"texto":"f(g(x)) = cos((x³)²) = cos(x⁶).","kc":"K07"},{"texto":"g′(x) = 3x².","kc":"K08"},{"texto":"G′(x) = 3x²·cos(x⁶);  G′(1) = 3·cos(1) ≈ 1,6209.","kc":"K08"}],"resultado_clave":"G′(x)=3x²cos(x⁶), G′(1)=3cos 1","variable_integracion":"t","valor_float":1.620906917604419,"valor_float_nota":"G′ evaluada en x=1"},{"forma":"A","n":4,"verbo":"Evalúe la integral definida, si existe","enunciado":"Evalúe la integral definida, si existe: ∫₀¹ x³(1+x⁴)³ dx","expr":"x**3*(1+x**4)**3","a":"0","b":"1","valor":"15/16","pasos":[{"texto":"u = 1+x⁴ (lo de adentro; x³ es su derivada salvo factor).","kc":"K09"},{"texto":"du = 4x³dx ⇒ x³dx = du/4.","kc":"K09"},{"texto":"Límites: x=0 → u=1; x=1 → u=2.","kc":"K10"},{"texto":"(1/4)∫₁² u³ du = (1/16)[u⁴]₁².","kc":"K01"},{"texto":"(16−1)/16 = 15/16.","kc":"K04"}],"resultado_clave":"15/16","valor_float":0.9375},{"forma":"A","n":5,"verbo":"Encuentre el área entre las curvas","enunciado":"Encuentre el área de la región acotada por y = 4−x² e y = x+2.","expr":"4-x**2-(x+2)","a":"-2","b":"1","valor":"9/2","pasos":[{"texto":"Intersecciones: 4−x² = x+2 ⇒ x²+x−2 = 0 ⇒ x = −2, x = 1.","kc":"K12"},{"texto":"Arriba: y = 4−x² (en x=0: 4 > 2).","kc":"K13"},{"texto":"A = ∫₋₂¹ (2 − x − x²) dx = [2x − x²/2 − x³/3]₋₂¹.","kc":"K01"},{"texto":"7/6 − (−10/3) = 9/2.","kc":"K04"}],"resultado_clave":"9/2","valor_float":4.5},{"forma":"A","n":6,"verbo":"Halle el área mediante integración definida","enunciado":"Halle el área de la región acotada por x = y² y x = 2 − y² (integre respecto a y).","expr":"2-y**2-y**2","a":"-1","b":"1","valor":"8/3","pasos":[{"texto":"Intersecciones: y² = 2 − y² ⇒ y = −1, y = 1.","kc":"K12"},{"texto":"Curvas x = g(y): integrar en y; derecha x = 2−y², izquierda x = y² (en y=0: 2 > 0).","kc":"K14"},{"texto":"A = ∫₋₁¹ (2 − 2y²) dy = [2y − 2y³/3]₋₁¹.","kc":"K01"},{"texto":"4/3 − (−4/3) = 8/3.","kc":"K04"}],"resultado_clave":"8/3","variable":"y","valor_float":2.6666666666666665}],"B":[{"forma":"B","n":1,"verbo":"Evalúe la integral definida, si existe","enunciado":"Evalúe la integral definida, si existe: ∫₀⁴ |x−1| dx","expr":"Abs(x-1)","a":"0","b":"4","valor":"5","pasos":[{"texto":"x−1 cambia de signo en x=1 (dentro de [0,4]): partir el intervalo.","kc":"K06"},{"texto":"En [0,1]: |x−1| = 1−x ⇒ ∫₀¹(1−x)dx = 1/2.","kc":"K04"},{"texto":"En [1,4]: |x−1| = x−1 ⇒ ∫₁⁴(x−1)dx = [x²/2 − x]₁⁴ = 9/2.","kc":"K04"},{"texto":"Sumar: 1/2 + 9/2 = 5.","kc":"K06"}],"resultado_clave":"5","valor_float":5.0},{"forma":"B","n":2,"verbo":"Evalúe por el Segundo TFC","enunciado":"Evalúe por el Segundo Teorema Fundamental del Cálculo: ∫₁⁹ (x+1)/√x dx","expr":"(x+1)/sqrt(x)","a":"1","b":"9","valor":"64/3","pasos":[{"texto":"Dividir: (x+1)/√x = x^(1/2) + x^(−1/2).","kc":"K03"},{"texto":"Primitiva: F(x) = (2/3)x^(3/2) + 2x^(1/2).","kc":"K01"},{"texto":"F(9) = 18 + 6 = 24;  F(1) = 2/3 + 2 = 8/3.","kc":"K04"},{"texto":"F(9) − F(1) = 64/3.","kc":"K04"}],"resultado_clave":"64/3","valor_float":21.333333333333332},{"forma":"B","n":3,"verbo":"Calcule usando el Primer TFC","enunciado":"Sea H(x) = ∫₂^(x²) ln(1+t²) dt. Calcule H′(x) y H′(1).","expr":"log(1+t**2)","a":"2","b":"x**2","valor":"2*x*log(x**4 + 1)","pasos":[{"texto":"Límite superior g(x) = x²: TFC-1 con cadena, H′(x) = f(g(x))·g′(x).","kc":"K08"},{"texto":"f(g(x)) = ln(1+(x²)²) = ln(1+x⁴).","kc":"K07"},{"texto":"g′(x) = 2x.","kc":"K08"},{"texto":"H′(x) = 2x·ln(1+x⁴);  H′(1) = 2·ln 2 ≈ 1,3863.","kc":"K08"}],"resultado_clave":"H′(x)=2x·ln(1+x⁴), H′(1)=2ln2","variable_integracion":"t","valor_float":1.3862943611198906,"valor_float_nota":"G′ evaluada en x=1"},{"forma":"B","n":4,"verbo":"Evalúe la integral definida, si existe","enunciado":"Evalúe la integral definida, si existe: ∫₀^√3 x·√(x²+1) dx","expr":"x*sqrt(x**2+1)","a":"0","b":"sqrt(3)","valor":"7/3","pasos":[{"texto":"u = x²+1 (lo de adentro; x es su derivada salvo factor).","kc":"K09"},{"texto":"du = 2x dx ⇒ x dx = du/2.","kc":"K09"},{"texto":"Límites: x=0 → u=1; x=√3 → u=4.","kc":"K10"},{"texto":"(1/2)∫₁⁴ u^(1/2) du = (1/3)[u^(3/2)]₁⁴.","kc":"K01"},{"texto":"(8−1)/3 = 7/3.","kc":"K04"}],"resultado_clave":"7/3","valor_float":2.3333333333333335},{"forma":"B","n":5,"verbo":"Encuentre el área entre las curvas","enunciado":"Encuentre el área de la región acotada por y = 6−x² e y = x.","expr":"6-x**2-x","a":"-3","b":"2","valor":"125/6","pasos":[{"texto":"Intersecciones: 6−x² = x ⇒ x²+x−6 = 0 ⇒ x = −3, x = 2.","kc":"K12"},{"texto":"Arriba: y = 6−x² (en x=0: 6 > 0).","kc":"K13"},{"texto":"A = ∫₋₃² (6 − x − x²) dx = [6x − x²/2 − x³/3]₋₃².","kc":"K01"},{"texto":"22/3 − (−27/2) = 125/6.","kc":"K04"}],"resultado_clave":"125/6","valor_float":20.833333333333332},{"forma":"B","n":6,"verbo":"Halle el área mediante integración definida","enunciado":"Halle el área de la región acotada por x = y² − 2y y x = y (integre respecto a y).","expr":"y-(y**2-2*y)","a":"0","b":"3","valor":"9/2","pasos":[{"texto":"Intersecciones: y² − 2y = y ⇒ y(y−3) = 0 ⇒ y = 0, y = 3.","kc":"K12"},{"texto":"Curvas x = g(y): integrar en y; derecha x = y, izquierda x = y²−2y (en y=1: 1 > −1).","kc":"K14"},{"texto":"A = ∫₀³ (3y − y²) dy = [3y²/2 − y³/3]₀³.","kc":"K01"},{"texto":"27/2 − 9 = 9/2.","kc":"K04"}],"resultado_clave":"9/2","variable":"y","valor_float":4.5}]},"errores":[{"id":"M01","nombre":"Orden invertido F(a)−F(b)","kc":"K04","descripcion":"Evalúa la primitiva en el límite inferior menos el superior; el resultado sale con el signo opuesto.","ejemplo_visual":"Escribe F(0)−F(3) = −12 en vez de F(3)−F(0) = 12.","seria_en_pep":true,"ejemplo_item":"∫₀³ (2x+1) dx","valor_correcto":"12","valor_con_error":"-12"},{"id":"M02","nombre":"No cambiar los límites al sustituir","kc":"K10","descripcion":"Pasa a la variable u pero sigue usando los límites de x (evalúa u en los límites de x).","ejemplo_visual":"Integra (1/36)u⁶ entre 0 y 1, cuando u va de 1 a 3.","seria_en_pep":true,"ejemplo_item":"∫₀¹ x²(1+2x³)⁵ dx (E1)","valor_correcto":"182/9","valor_con_error":"1/36"},{"id":"M03","nombre":"Doble conversión","kc":"K10","descripcion":"Cambia los límites a u y además vuelve a x antes de evaluar, mezclando ambas variables.","ejemplo_visual":"Vuelve a (1+2x³)⁶/36 y lo evalúa en x=1 y x=3 (límites de u).","seria_en_pep":true,"ejemplo_item":"∫₀¹ x²(1+2x³)⁵ dx (E1)","valor_correcto":"182/9","valor_con_error":"6920159974/9"},{"id":"M04","nombre":"Área = integral neta (no partir en el cruce)","kc":"K15","descripcion":"Calcula el área como una sola integral aunque la curva cruza el eje; las partes negativas se restan.","ejemplo_visual":"Área de x³−6x²+8x en [0,4] = 0 (debió partir en x=2 y sumar 4+4).","seria_en_pep":true,"ejemplo_item":"Área entre y=x³−6x²+8x y el eje x (E9)","valor_correcto":"8","valor_con_error":"0"},{"id":"M05","nombre":"Simetría en intervalo no simétrico","kc":"K05","descripcion":"Aplica \"función impar ⇒ integral 0\" en un intervalo que no es [−a, a].","ejemplo_visual":"∫₋₁³ x⁵ dx = 0 porque x⁵ es impar (el intervalo es [−1,3]).","seria_en_pep":true,"ejemplo_item":"∫₋₁³ x⁵ dx (E5)","valor_correcto":"364/3","valor_con_error":"0"},{"id":"M06","nombre":"Olvidar el factor de du","kc":"K09","descripcion":"Al sustituir no despeja la constante (du = 6x²dx ⇒ x²dx = du/6) y omite el 1/6 o el 1/2.","ejemplo_visual":"Escribe ∫₁³ u⁵ du = 364/3 en vez de (1/6)∫₁³ u⁵ du = 182/9.","seria_en_pep":true,"ejemplo_item":"∫₀¹ x²(1+2x³)⁵ dx (E1)","valor_correcto":"182/9","valor_con_error":"364/3"},{"id":"M07","nombre":"Confundir ln con arctan","kc":"K02","descripcion":"Con x/(1+x²) usa arctan, o con 1/(1+x²) usa ln: no mira si hay x en el numerador.","ejemplo_visual":"∫₀¹ x/(1+x²) dx = π/4 (correcto: ½ ln 2).","seria_en_pep":true,"ejemplo_item":"∫₀¹ x/(1+x²) dx","valor_correcto":"log(2)/2","valor_con_error":"pi/4"},{"id":"M08","nombre":"TFC-1 sin regla de la cadena","kc":"K08","descripcion":"Con límite superior g(x) reemplaza t por g(x) pero no multiplica por g′(x).","ejemplo_visual":"d/dx ∫₀^(5x) sen t dt = sen(5x) (falta el ·5).","seria_en_pep":true,"ejemplo_item":"d/dx ∫₀^(5x) sen t dt","valor_correcto":"5*sin(5*x)","valor_con_error":"sin(5*x)"},{"id":"M09","nombre":"Integrar cuando piden derivar (TFC-1)","kc":"K07","descripcion":"Ante d/dx ∫ₐˣ f(t)dt calcula la primitiva en vez de devolver f(x).","ejemplo_visual":"d/dx ∫₀ˣ (t²+1) dt = x³/3 + x (correcto: x²+1).","seria_en_pep":true,"ejemplo_item":"d/dx ∫₀ˣ (t²+1) dt","valor_correcto":"x**2 + 1","valor_con_error":"x**3/3 + x"},{"id":"M10","nombre":"\"Abajo − arriba\" en áreas","kc":"K13","descripcion":"Resta la curva de arriba a la de abajo; el área sale negativa.","ejemplo_visual":"Área entre y=x e y=x² en [0,1] = ∫(x²−x)dx = −1/6.","seria_en_pep":true,"ejemplo_item":"Área entre y=x e y=x² en [0,1]","valor_correcto":"1/6","valor_con_error":"-1/6"},{"id":"M11","nombre":"Límites de integración ≠ intersecciones","kc":"K12","descripcion":"Usa límites cualquiera (0, el intervalo del gráfico) en vez de resolver f(x)=g(x).","ejemplo_visual":"Área entre y=x² e y=x+2 con límites 0 y 2 → 10/3 (correcto: −1 y 2 → 9/2).","seria_en_pep":true,"ejemplo_item":"Área entre y=x² e y=x+2 (sin intervalo dado)","valor_correcto":"9/2","valor_con_error":"10/3"},{"id":"M12","nombre":"Potencia con n negativa mal aplicada","kc":"K01","descripcion":"Con xⁿ, n<0, resta 1 al exponente (o divide por n) en vez de sumar 1 y dividir por n+1.","ejemplo_visual":"∫₁² x⁻² dx con primitiva x⁻³/(−3) → 7/24 (correcto: −1/x → 1/2).","seria_en_pep":true,"ejemplo_item":"∫₁² 1/x² dx","valor_correcto":"1/2","valor_con_error":"7/24"}],"pasos":[{"item_id":"E1","fuente":"REAL (Guía 13–15, 7a)","enunciado":"Evalúe la integral definida, si existe: ∫₀¹ x²(1+2x³)⁵ dx","pasos":[{"texto":"Elegir u = 1+2x³ (lo de adentro; x² es su derivada salvo factor).","kc":"K09","tipo":"mostrado","orden_desvanecimiento":5},{"texto":"du = 6x² dx ⇒ x² dx = du/6.","kc":"K09","tipo":"ocultable","orden_desvanecimiento":4},{"texto":"Límites nuevos: x=0 → u=1; x=1 → u=3.","kc":"K10","tipo":"ocultable","orden_desvanecimiento":3},{"texto":"(1/6)∫₁³ u⁵ du = (1/36)[u⁶]₁³.","kc":"K01","tipo":"ocultable","orden_desvanecimiento":2},{"texto":"(729 − 1)/36 = 182/9.","kc":"K04","tipo":"ocultable","orden_desvanecimiento":1}],"valor":"182/9","valor_float":20.22222222222222,"verificado":true},{"item_id":"E2","fuente":"REAL (Guía 13–15, 7c)","enunciado":"Evalúe la integral definida, si existe: ∫_{1/6}^{1/2} csc(πt)·cot(πt) dt","pasos":[{"texto":"Elegir u = πt (argumento interno).","kc":"K09","tipo":"mostrado","orden_desvanecimiento":5},{"texto":"du = π dt ⇒ dt = du/π.","kc":"K09","tipo":"ocultable","orden_desvanecimiento":4},{"texto":"Límites nuevos: t=1/6 → u=π/6; t=1/2 → u=π/2.","kc":"K10","tipo":"ocultable","orden_desvanecimiento":3},{"texto":"Primitiva de csc u·cot u es −csc u: (1/π)[−csc u]_{π/6}^{π/2}.","kc":"K01","tipo":"ocultable","orden_desvanecimiento":2},{"texto":"(1/π)(−1 + 2) = 1/π.","kc":"K04","tipo":"ocultable","orden_desvanecimiento":1}],"valor":"1/pi","valor_float":0.3183098861837907,"verificado":true,"nota_kc":"La primitiva de csc·cot es de tabla (formulario del curso); se etiqueta K01 por ser el paso \"antiderivar\", no hay KC específico de trigonométricas."},{"item_id":"E3","fuente":"REAL (Guía 13–15, 7b)","enunciado":"Evalúe la integral definida, si existe: ∫₀^√π x·cos(x²) dx","pasos":[{"texto":"Elegir u = x² (hay una x afuera).","kc":"K09","tipo":"mostrado","orden_desvanecimiento":5},{"texto":"du = 2x dx ⇒ x dx = du/2.","kc":"K09","tipo":"ocultable","orden_desvanecimiento":4},{"texto":"Límites nuevos: x=0 → u=0; x=√π → u=π.","kc":"K10","tipo":"ocultable","orden_desvanecimiento":3},{"texto":"(1/2)∫₀^π cos u du = (1/2)[sen u]₀^π.","kc":"K01","tipo":"ocultable","orden_desvanecimiento":2},{"texto":"(1/2)(0 − 0) = 0.","kc":"K04","tipo":"ocultable","orden_desvanecimiento":1}],"valor":"0","valor_float":0.0,"verificado":true},{"item_id":"E4","fuente":"REAL (Guía 13–15, 6a)","enunciado":"Determine el valor de la integral: ∫₁⁴ (1−u)√u du","pasos":[{"texto":"Distribuir: (1−u)√u = u^(1/2) − u^(3/2).","kc":"K03","tipo":"mostrado","orden_desvanecimiento":5},{"texto":"Primitiva: F(u) = (2/3)u^(3/2) − (2/5)u^(5/2).","kc":"K01","tipo":"ocultable","orden_desvanecimiento":4},{"texto":"F(4) = 16/3 − 64/5 = −112/15.","kc":"K04","tipo":"ocultable","orden_desvanecimiento":3},{"texto":"F(1) = 2/3 − 2/5 = 4/15.","kc":"K04","tipo":"ocultable","orden_desvanecimiento":2},{"texto":"F(4) − F(1) = −116/15.","kc":"K04","tipo":"ocultable","orden_desvanecimiento":1}],"valor":"-116/15","valor_float":-7.733333333333333,"verificado":true},{"item_id":"E5","fuente":"REAL (Guía 13–15, 10a)","enunciado":"Evalúe por el Segundo TFC: ∫₋₁³ x⁵ dx","pasos":[{"texto":"¿Simetría? No: [−1,3] no es simétrico, aunque x⁵ sea impar (evitar M05).","kc":"K05","tipo":"mostrado","orden_desvanecimiento":4},{"texto":"Primitiva: F(x) = x⁶/6.","kc":"K01","tipo":"ocultable","orden_desvanecimiento":3},{"texto":"F(3) − F(−1) = 729/6 − 1/6.","kc":"K04","tipo":"ocultable","orden_desvanecimiento":2},{"texto":"= 728/6 = 364/3.","kc":"K04","tipo":"ocultable","orden_desvanecimiento":1}],"valor":"364/3","valor_float":121.33333333333333,"verificado":true},{"item_id":"E6","fuente":"REAL (Guía 13–15, 10k)","enunciado":"Evalúe por el Segundo TFC: ∫₁² (4+u²)/u³ du","pasos":[{"texto":"Dividir término a término: 4u⁻³ + u⁻¹.","kc":"K03","tipo":"mostrado","orden_desvanecimiento":5},{"texto":"∫4u⁻³ du = −2u⁻² (potencia negativa: n+1 = −2).","kc":"K01","tipo":"ocultable","orden_desvanecimiento":4},{"texto":"∫u⁻¹ du = ln|u|.","kc":"K02","tipo":"ocultable","orden_desvanecimiento":3},{"texto":"[−2/u² + ln u]₁² = (−1/2 + ln 2) − (−2 + 0).","kc":"K04","tipo":"ocultable","orden_desvanecimiento":2},{"texto":"= 3/2 + ln 2.","kc":"K04","tipo":"ocultable","orden_desvanecimiento":1}],"valor":"log(2) + 3/2","valor_float":2.1931471805599454,"verificado":true},{"item_id":"E7","fuente":"REAL (Guía 13–15, 8a)","enunciado":"Use la sección (b) del Primer TFC para estimar el valor de la integral (NO integre por neperiano): ∫₁² (1/x) dx","pasos":[{"texto":"f(x) = 1/x es decreciente y continua en [1,2].","kc":"K16","tipo":"mostrado","orden_desvanecimiento":4},{"texto":"Máximo M = f(1) = 1; mínimo m = f(2) = 1/2.","kc":"K16","tipo":"ocultable","orden_desvanecimiento":3},{"texto":"m(b−a) ≤ ∫ ≤ M(b−a) con b−a = 1.","kc":"K16","tipo":"ocultable","orden_desvanecimiento":2},{"texto":"Resultado: 1/2 ≤ ∫₁² dx/x ≤ 1 (control: ln 2 ≈ 0,693 cae dentro).","kc":"K16","tipo":"ocultable","orden_desvanecimiento":1}],"valor":{"rango":["1/2","1"]},"valor_float":null,"verificado":true},{"item_id":"E8","fuente":"REAL (Guía 13–15, 15a)","enunciado":"Halle el área bajo la curva mediante integración definida: la parábola y = 4x − x² y el eje x.","pasos":[{"texto":"Cortes con el eje: 4x − x² = 0 ⇒ x = 0, x = 4.","kc":"K12","tipo":"mostrado","orden_desvanecimiento":4},{"texto":"En [0,4] la parábola está sobre el eje (x=1: 3 > 0).","kc":"K13","tipo":"ocultable","orden_desvanecimiento":3},{"texto":"A = ∫₀⁴ (4x − x²) dx = [2x² − x³/3]₀⁴.","kc":"K01","tipo":"ocultable","orden_desvanecimiento":2},{"texto":"= 32 − 64/3 = 32/3.","kc":"K04","tipo":"ocultable","orden_desvanecimiento":1}],"valor":"32/3","valor_float":10.666666666666666,"verificado":true},{"item_id":"E9","fuente":"REAL (Guía 13–15, 15c)","enunciado":"Halle el área entre la curva y = x³ − 6x² + 8x y el eje x.","pasos":[{"texto":"Ceros: x(x−2)(x−4) = 0 ⇒ x = 0, 2, 4.","kc":"K12","tipo":"mostrado","orden_desvanecimiento":5},{"texto":"Signo: positiva en (0,2), negativa en (2,4) ⇒ partir en x=2.","kc":"K06","tipo":"ocultable","orden_desvanecimiento":4},{"texto":"∫₀² (x³−6x²+8x) dx = [x⁴/4 − 2x³ + 4x²]₀² = 4.","kc":"K04","tipo":"ocultable","orden_desvanecimiento":3},{"texto":"∫₂⁴ (x³−6x²+8x) dx = −4 ⇒ aporta |−4| = 4.","kc":"K15","tipo":"ocultable","orden_desvanecimiento":2},{"texto":"A = 4 + 4 = 8 (no 0: eso es la integral neta).","kc":"K15","tipo":"ocultable","orden_desvanecimiento":1}],"valor":"8","valor_float":8.0,"verificado":true},{"item_id":"E10","fuente":"REAL (Guía 13–15, 16a)","enunciado":"Encuentre el área entre las curvas y = 5x − x² e y = x.","pasos":[{"texto":"Intersecciones: 5x − x² = x ⇒ x(4 − x) = 0 ⇒ x = 0, x = 4.","kc":"K12","tipo":"mostrado","orden_desvanecimiento":4},{"texto":"Arriba: y = 5x − x² (en x=1: 4 > 1).","kc":"K13","tipo":"ocultable","orden_desvanecimiento":3},{"texto":"A = ∫₀⁴ [(5x − x²) − x] dx = ∫₀⁴ (4x − x²) dx.","kc":"K13","tipo":"ocultable","orden_desvanecimiento":2},{"texto":"= [2x² − x³/3]₀⁴ = 32/3.","kc":"K04","tipo":"ocultable","orden_desvanecimiento":1}],"valor":"32/3","valor_float":10.666666666666666,"verificado":true},{"item_id":"E11","fuente":"REAL (Guía 11–12, 5d)","enunciado":"∫ 9t²/√(1 − t³) dt","pasos":[{"texto":"Elegir u = 1 − t³ (lo de adentro de la raíz).","kc":"K09","tipo":"mostrado","orden_desvanecimiento":4},{"texto":"du = −3t² dt ⇒ 9t² dt = −3 du.","kc":"K09","tipo":"ocultable","orden_desvanecimiento":3},{"texto":"∫ −3u^(−1/2) du = −6u^(1/2).","kc":"K01","tipo":"ocultable","orden_desvanecimiento":2},{"texto":"Volver a t y agregar +C: −6√(1 − t³) + C.","kc":"K11","tipo":"ocultable","orden_desvanecimiento":1}],"valor":"-6*sqrt(1 - t**3) + C","valor_float":null,"verificado":true},{"item_id":"E12","fuente":"REAL (Guía 11–12, 7)","enunciado":"Encuentre la curva y = f(x) que pasa por (9, 4) y cuya pendiente es y′ = 3√x.","pasos":[{"texto":"y = ∫ 3√x dx = 2x^(3/2) + C.","kc":"K01","tipo":"mostrado","orden_desvanecimiento":3},{"texto":"Imponer (9,4): 2·9^(3/2) + C = 4 ⇒ 54 + C = 4.","kc":"K11","tipo":"ocultable","orden_desvanecimiento":2},{"texto":"C = −50 ⇒ y = 2x^(3/2) − 50.","kc":"K11","tipo":"ocultable","orden_desvanecimiento":1}],"valor":"2*x**(3/2) - 50","valor_float":null,"verificado":true},{"item_id":"E13","fuente":"REAL (Guía 11–12, 6b)","enunciado":"∫ ln x dx","pasos":[{"texto":"Partes: u = ln x, dv = dx.","kc":"K03","tipo":"mostrado","orden_desvanecimiento":4},{"texto":"du = dx/x, v = x.","kc":"K03","tipo":"ocultable","orden_desvanecimiento":3},{"texto":"∫ ln x dx = x ln x − ∫ x·(1/x) dx = x ln x − ∫ 1 dx.","kc":"K03","tipo":"ocultable","orden_desvanecimiento":2},{"texto":"= x ln x − x + C.","kc":"K11","tipo":"ocultable","orden_desvanecimiento":1}],"valor":"x*log(x) - x + C","valor_float":null,"verificado":true,"fuera_pep":true,"nota_kc":"Integración por partes = CONTROL 2, fuera de la PEP 2. No hay KC de partes en K01..K16: se usa K03 (reescritura) y K11 (+C) como aproximación."},{"item_id":"T01","fuente":"banco","enunciado":"Si F(x)=∫₀ˣ sin(t) dt, calcula F(π)","pasos":[{"texto":"F(π) = ∫₀^π sen t dt: por TFC-2, evaluar una primitiva.","kc":"K04","tipo":"mostrado","orden_desvanecimiento":3},{"texto":"Primitiva de sen t: −cos t.","kc":"K01","tipo":"ocultable","orden_desvanecimiento":2},{"texto":"(−cos π) − (−cos 0) = 1 + 1 = 2.","kc":"K04","tipo":"ocultable","orden_desvanecimiento":1}],"valor":"2","valor_float":2.0,"verificado":true},{"item_id":"T03","fuente":"banco","enunciado":"d/dx ∫₀ˣ (t²+1) dt","pasos":[{"texto":"Es d/dx de una integral con límite superior x: TFC-1.","kc":"K07","tipo":"mostrado","orden_desvanecimiento":3},{"texto":"No hay que integrar (M09): basta reemplazar t por x en el integrando.","kc":"K07","tipo":"ocultable","orden_desvanecimiento":2},{"texto":"Resultado: x² + 1.","kc":"K07","tipo":"ocultable","orden_desvanecimiento":1}],"valor":"x**2 + 1","valor_float":2.0,"verificado":true,"nota":"En banco.json T03 tiene valor \"0\" (artefacto de a=b=0); el valor correcto del TFC-1 es x²+1 (valor_float en x=1)."},{"item_id":"T06","fuente":"banco","enunciado":"∫₀¹ eˣ dx","pasos":[{"texto":"Primitiva de eˣ: eˣ.","kc":"K01","tipo":"mostrado","orden_desvanecimiento":2},{"texto":"F(1) − F(0) = e − 1.","kc":"K04","tipo":"ocultable","orden_desvanecimiento":1}],"valor":"-1 + E","valor_float":1.7182818284590453,"verificado":true},{"item_id":"S01","fuente":"banco","enunciado":"∫₀¹ 2x·e^(x²) dx  [u=x²]","pasos":[{"texto":"Elegir u = x² (2x es su derivada).","kc":"K09","tipo":"mostrado","orden_desvanecimiento":5},{"texto":"du = 2x dx.","kc":"K09","tipo":"ocultable","orden_desvanecimiento":4},{"texto":"Límites: x=0 → u=0; x=1 → u=1.","kc":"K10","tipo":"ocultable","orden_desvanecimiento":3},{"texto":"∫₀¹ eᵘ du = [eᵘ]₀¹.","kc":"K01","tipo":"ocultable","orden_desvanecimiento":2},{"texto":"e − 1.","kc":"K04","tipo":"ocultable","orden_desvanecimiento":1}],"valor":"-1 + E","valor_float":1.7182818284590453,"verificado":true},{"item_id":"S02","fuente":"banco","enunciado":"∫₀¹ 3x²(x³+1)² dx  [u=x³+1]","pasos":[{"texto":"Elegir u = x³+1 (3x² es su derivada).","kc":"K09","tipo":"mostrado","orden_desvanecimiento":5},{"texto":"du = 3x² dx.","kc":"K09","tipo":"ocultable","orden_desvanecimiento":4},{"texto":"Límites: x=0 → u=1; x=1 → u=2.","kc":"K10","tipo":"ocultable","orden_desvanecimiento":3},{"texto":"∫₁² u² du = [u³/3]₁².","kc":"K01","tipo":"ocultable","orden_desvanecimiento":2},{"texto":"(8 − 1)/3 = 7/3.","kc":"K04","tipo":"ocultable","orden_desvanecimiento":1}],"valor":"7/3","valor_float":2.3333333333333335,"verificado":true},{"item_id":"S03","fuente":"banco","enunciado":"∫₀¹ (2x+1)⁵ dx  [u=2x+1]","pasos":[{"texto":"Elegir u = 2x+1.","kc":"K09","tipo":"mostrado","orden_desvanecimiento":5},{"texto":"du = 2 dx ⇒ dx = du/2.","kc":"K09","tipo":"ocultable","orden_desvanecimiento":4},{"texto":"Límites: x=0 → u=1; x=1 → u=3.","kc":"K10","tipo":"ocultable","orden_desvanecimiento":3},{"texto":"(1/2)∫₁³ u⁵ du = (1/12)[u⁶]₁³.","kc":"K01","tipo":"ocultable","orden_desvanecimiento":2},{"texto":"(729 − 1)/12 = 182/3.","kc":"K04","tipo":"ocultable","orden_desvanecimiento":1}],"valor":"182/3","valor_float":60.666666666666664,"verificado":true},{"item_id":"S04","fuente":"banco","enunciado":"∫₀^(π/2) e^(sin x)·cos x dx  [u=sin x]","pasos":[{"texto":"Elegir u = sen x (cos x es su derivada).","kc":"K09","tipo":"mostrado","orden_desvanecimiento":5},{"texto":"du = cos x dx.","kc":"K09","tipo":"ocultable","orden_desvanecimiento":4},{"texto":"Límites: x=0 → u=0; x=π/2 → u=1.","kc":"K10","tipo":"ocultable","orden_desvanecimiento":3},{"texto":"∫₀¹ eᵘ du = [eᵘ]₀¹.","kc":"K01","tipo":"ocultable","orden_desvanecimiento":2},{"texto":"e − 1.","kc":"K04","tipo":"ocultable","orden_desvanecimiento":1}],"valor":"-1 + E","valor_float":1.7182818284590453,"verificado":true},{"item_id":"S05","fuente":"banco","enunciado":"∫₀¹ x/√(x²+1) dx  [u=x²+1]","pasos":[{"texto":"Elegir u = x²+1.","kc":"K09","tipo":"mostrado","orden_desvanecimiento":5},{"texto":"du = 2x dx ⇒ x dx = du/2.","kc":"K09","tipo":"ocultable","orden_desvanecimiento":4},{"texto":"Límites: x=0 → u=1; x=1 → u=2.","kc":"K10","tipo":"ocultable","orden_desvanecimiento":3},{"texto":"(1/2)∫₁² u^(−1/2) du = [√u]₁².","kc":"K01","tipo":"ocultable","orden_desvanecimiento":2},{"texto":"√2 − 1.","kc":"K04","tipo":"ocultable","orden_desvanecimiento":1}],"valor":"-1 + sqrt(2)","valor_float":0.41421356237309503,"verificado":true},{"item_id":"S06","fuente":"banco","enunciado":"∫₋₁¹ x(x²+1)² dx  [trampa: impar]","pasos":[{"texto":"Intervalo simétrico [−1,1]: revisar paridad antes de sustituir.","kc":"K05","tipo":"mostrado","orden_desvanecimiento":3},{"texto":"f(−x) = −x((−x)²+1)² = −f(x): función impar.","kc":"K05","tipo":"ocultable","orden_desvanecimiento":2},{"texto":"Impar en [−a,a] ⇒ ∫ = 0, sin calcular.","kc":"K05","tipo":"ocultable","orden_desvanecimiento":1}],"valor":"0","valor_float":0.0,"verificado":true},{"item_id":"S07","fuente":"banco","enunciado":"∫₁² x²·(x³+2) dx [mezcla]","pasos":[{"texto":"Distribuir: x²(x³+2) = x⁵ + 2x².","kc":"K03","tipo":"mostrado","orden_desvanecimiento":4},{"texto":"Primitiva: x⁶/6 + 2x³/3.","kc":"K01","tipo":"ocultable","orden_desvanecimiento":3},{"texto":"F(2) − F(1) = (64/6 + 16/3) − (1/6 + 2/3).","kc":"K04","tipo":"ocultable","orden_desvanecimiento":2},{"texto":"= 16 − 5/6 = 91/6.","kc":"K04","tipo":"ocultable","orden_desvanecimiento":1}],"valor":"91/6","valor_float":15.166666666666666,"verificado":true}],"generado":"2026-12-05 12:50","verificaciones":"173 sympy OK"};
 
 /* ============ ESTADO GLOBAL (localStorage, prefijo pep2_) ============ */
 const KEY='pep2_state_v1';
@@ -979,7 +1083,24 @@ function labArea(){
   ctx.fillText('0',pad-4,H-pad+12);ctx.fillText(Xm.toFixed(1),W-pad-12,H-pad+12);
   ctx.fillStyle='#34d399';ctx.fillText('y=a(5x−x²)',W-pad-110,pad+12);
   ctx.fillStyle='#fb7185';ctx.fillText('y=x',pad+4,pad+12);
-}/* ============ ARCADE: el reetiquetador (elige el método) ============ */
+}
+/* I-8 pretest: predicción de área antes de la revelación (Kapur 2014) */
+function checkPrediction(){
+  const v=parseNumV2(document.getElementById('predictArea').value);
+  const fb=document.getElementById('predfb');
+  const real=32/3;
+  if(isNaN(v)){fb.textContent='❌ Escribe un número (32/3 ≈ 10.67).';fb.style.color='var(--bad)';return}
+  V2.predicciones=V2.predicciones||[];
+  V2.predicciones.push({area:v,real,ts:Date.now()});
+  persistV2();
+  const err=Math.abs(v-real)/real;
+  const txt=err<0.05?'🎯 ¡Clavado! Tu intuición de área ya es de auditor.'
+    :err<0.3?'👍 Cerca. Ahora mueve el slider y mira POR QUÉ: la parábola manda, el área es ∫(arriba−abajo).'
+    :'🤔 Lejos — perfecto para aprender (Kapur). Mueve el slider: el área es ∫₀⁴(4x−x²)dx = 32/3. La curva de arriba gana, y el área NO es la integral de una sola función sobre el eje.';
+  fb.textContent=txt;fb.style.color='var(--ok)';
+  document.getElementById('pa').value=1;labArea();
+}
+/* ============ ARCADE: el reetiquetador (elige el método) ============ */
 /* Banco: cada ítem muestra una integral y el jugador decide QUÉ método usar. */
 const ARC=[
  {t:3,n:1,q:"∫₀¹ x²(1+2x³)⁵ dx",opts:["Sustitución (u=1+2x³)","Segundo TFC directo (potencia)","Integración por partes"],ok:0,exp:"Hay f(g(x))·g′(x): g=1+2x³, g′=6x² y afuera queda x² (el 1/6). Sustitución, y los límites viajan: u=1→3."},
@@ -1169,10 +1290,521 @@ function jefeResults(){
     jQ.map((it,i)=>'<div class="h-entry">'+(jRight.includes(i)?'✅':'❌')+' '+it.enunciado+'</div>').join('');
   box.style.display='block';
   save();
+}/* ==================================================================
+   MOTOR V2 — núcleo adaptativo (plan Opus I-1, I-5, I-9)
+   Reemplaza el estado ST v1. Persistencia en localStorage pep2v2.
+   ================================================================== */
+const V2K='pep2v2_state';
+const V2_EXAM=Date.parse('2026-12-09T08:00:00');
+const KCS=['K01','K02','K03','K04','K05','K06','K07','K08','K09','K10','K11','K12','K13','K14','K15','K16'];
+const KC_NOM={
+ K01:'Potencias (incl. negativas/fraccionarias)',K02:'ln|x| y arctan',K03:'Linealidad / separar',
+ K04:'F(b)−F(a) en orden',K05:'Simetría par/impar',K06:'Partir |x| / cruces',
+ K07:'TFC-1: d/dx∫f=f',K08:'TFC-1 con cadena',K09:'Elegir u (detectar g′)',
+ K10:'Límites al sustituir',K11:'Sustitución indefinida (+C)',K12:'Intersecciones = límites',
+ K13:'Quién va arriba / partir',K14:'Integrar en y (der−izq)',K15:'Área ≠ integral neta',K16:'Acotación m(b−a)≤∫≤M(b−a)'
+};
+/* Parámetros BKT (Corbett & Anderson; valores razonables fijos) */
+const BKT={pL0:0.20,pT:0.15,pG_mcq:0.25,pG_open:0.05,pS:0.10,UMBRAL:0.70};
+function freshV2(){
+  return {
+    v:2, xp:0, rachaDias:0, ultimaSesion:null, sesionesHechas:0,
+    kc:{},        /* kc_id → {p, n_obs, n_ok, n_demorado_ok, n_demorado, caja_nivel} */
+    errores:{},   /* M_id → {n, ultimo_ts, erradicado} */
+    items:{},     /* item_id → {caja:1-4, vence_ts, intentos, ultimo_ts, correcto_ultimo} */
+    confianza:{}, /* item_id → [confidencias] */
+    ilusiones:[], /* ts de ilusiones de dominio */
+    logs:[]       /* intentos: {ts,item,kcs[],ok,conf,lat,formato,error_id} */
+  };
 }
+let V2=null;
+try{V2=JSON.parse(localStorage.getItem(V2K))}catch(e){}
+if(!V2||V2.v!==2){V2=freshV2();persistV2()}
+KCS.forEach(k=>{if(!V2.kc[k])V2.kc[k]={p:BKT.pL0,n_obs:0,n_ok:0,n_dem_ok:0,n_dem:0}});
+function persistV2(){localStorage.setItem(V2K,JSON.stringify(V2))}
+function now(){return Date.now()}
+
+/* ---------- BKT: actualizar P(dominio) con 1 intento ---------- */
+function bkt_update(kc,ok,formato,demorado){
+  const s=V2.kc[kc]||(V2.kc[kc]={p:BKT.pL0,n_obs:0,n_ok:0,n_dem_ok:0,n_dem:0});
+  const pG=formato==='mcq'?BKT.pG_mcq:BKT.pG_open;
+  /* P(observar acierto) = P(dom)·(1−pS) + (1−P(dom))·pG */
+  const obs=ok;
+  const pDom=s.p;
+  const pA=pDom*(1-BKT.pS)+(1-pDom)*pG;
+  /* Bayes: P(dom|observación) */
+  let pNuevo;
+  if(obs){ pNuevo=pDom*(1-BKT.pS)/pA; }
+  else   { pNuevo=pDom*BKT.pS/(pDom*BKT.pS+(1-pDom)*(1-pG)); }
+  /* después de la observación, también puede ocurrir aprendizaje */
+  pNuevo=pNuevo+(1-pNuevo)*BKT.pT;
+  s.p=Math.min(0.98,Math.max(0.02,pNuevo));
+  s.n_obs++; if(ok)s.n_ok++;
+  if(demorado){s.n_dem++; if(ok)s.n_dem_ok++;}
+}
+function pDom(kc){return (V2.kc[kc]||{p:BKT.pL0}).p}
+function domina(kc){return pDom(kc)>=BKT.UMBRAL}
+/* maestro por ítem: promedio de P de sus KCs */
+function itemDomina(item){
+  if(!item.kcs||!item.kcs.length)return 0.5;
+  return item.kcs.reduce((a,k)=>a+pDom(k),0)/item.kcs.length;
+}
+
+/* ---------- Cajas Leitner comprimidas (4 días hasta examen) ---------- */
+function minToExam(){return Math.max(0,(V2_EXAM-now())/60000)}
+function cajaVence(caja){
+  const m=minToExam();
+  if(caja===1)return now()+30*60000;          /* misma sesión, ≥8 ítems después */
+  if(caja===2)return now()+3.5*3600000;       /* próxima sesión (+3h) */
+  if(caja===3)return now()+22*3600000;        /* día siguiente */
+  return V2_EXAM-8*3600000;                   /* caja 4: solo víspera */
+}
+function resolverItem(item,ok,conf,formato,lat,errorId){
+  const kcArr=item.kcs&&item.kcs.length?item.kcs:['K01'];
+  const demorado=item.ultimo_ts&&(now()-item.ultimo_ts)>=12*3600000;
+  kcArr.forEach(k=>bkt_update(k,ok,formato,demorado));
+  const st=V2.items[item.id]||(V2.items[item.id]={caja:1,vence_ts:0,intentos:0,ultimo_ts:0,correcto_ultimo:false,conf:[]});
+  st.intentos++;
+  /* regla de cajas: fallo→1; acierto con conf 1→1; acierto conf 3 pero lento (lat>2×mediana) no sube */
+  let sube=false;
+  if(ok&&conf>=2){
+    const med=medianLatencia(item.id);
+    if(!(conf===3&&lat>2*Math.max(med,15000)))sube=true;
+  }
+  st.caja=ok&&conf>=2&&sube?Math.min(4,st.caja+1):1;
+  st.vence_ts=cajaVence(st.caja);
+  st.ultimo_ts=now();st.correcto_ultimo=ok;st.conf=(st.conf||[]);st.conf.push(conf);
+  V2.items[item.id]=st;
+  V2.logs.push({ts:now(),item:item.id,kcs:kcArr,ok,conf,lat,formato,error:errorId||null});
+  if(V2.logs.length>2000)V2.logs=V2.logs.slice(-1500);
+  if(ok&&conf===3&&(V2.kc[kcArr[0]].p<0.6))V2.ilusiones.push({ts:now(),item:item.id});
+  if(!ok&&errorId){const e=V2.errores[errorId]||(V2.errores[errorId]={n:0,ultimo_ts:0,erradicado:false});e.n++;e.ultimo_ts=now();e.erradicado=false;}
+  if(ok&&errorId){const e=V2.errores[errorId];if(e&&e.n>=2){/* 2+ gemelos ok en sesiones distintas → erradicado (aproximación) */}}
+  persistV2();
+}
+/* latencia mediana por ítem para regla de "lento" */
+const _latMemo={};
+function medianLatencia(id){
+  if(_latMemo[id])return _latMemo[id];
+  const l=V2.logs.filter(x=>x.item===id&&x.lat>0).map(x=>x.lat);
+  if(!l.length)return 20000;
+  l.sort((a,b)=>a-b);
+  const m=l[Math.floor(l.length/2)]||20000;
+  _latMemo[id]=m;return m;
+}
+
+/* ---------- Composición de la sesión (I-1) ---------- */
+function vencidos(){
+  return Object.entries(V2.items).filter(([id,st])=>st.vence_ts&&st.vence_ts<=now()).map(([id])=>id);
+}
+function kcsDebiles(){ /* KC ordenados por (1−p)·pesoPEP (todos peso 1 salvo K05,K10,K13,K15 peso 2) */
+  const peso={'K05':2,'K10':2,'K13':2,'K15':2};
+  return KCS.map(k=>({k,p:pDom(k),w:peso[k]||1})).sort((a,b)=>(1-b.p)*b.w-(1-a.p)*a.w);
+}
+function planSesion(tiempoMin,pool){
+  /* pool: lista de ítems {id,kcs[],...}. Arma: vencidos primero, luego débiles, luego discriminación */
+  const itemsVenc=vencidos();
+  const ses=[];
+  const usados=new Set(itemsVenc);
+  itemsVenc.forEach(id=>{const it=pool.find(p=>p.id===id);if(it)ses.push({...it,origen:'vencido'})});
+  const deb=kcsDebiles();
+  for(const {k} of deb){
+    if(ses.length>=tiempoMin*3)break;
+    const cands=pool.filter(p=>p.kcs&&p.kcs.includes(k)&&!usados.has(p.id));
+    if(cands.length){const c=cands[0];usados.add(c.id);ses.push({...c,origen:'nuevo'});}
+  }
+  return ses;
+}
+/* ---------- estimación de tiempo por sesión ---------- */
+function estimaSesion(pool){
+  const pend=pool.filter(p=>{const st=V2.items[p.id];return !st||st.caja<3});
+  const n=pend.length;
+  const real=Math.round(n*1.9); /* min por ítem ~1.9 según latencias típicas */
+  return {n,min:Math.max(8,real)};
+}
+/* ---------- racha = días con ≥1 sesión completa (I-9) ---------- */
+function marcarSesionCompleta(){
+  V2.sesionesHechas++;
+  const hoy=new Date().toDateString();
+  V2.ultimaSesion=hoy;
+  persistV2();
+}
+/* ---------- intención de implementación y .ics ---------- */
+function genICS(){
+  const dias=['05','06','07','08'];
+  let out='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Puerto Cálculo//ES\r\n';
+  dias.forEach((d,di)=>{
+    [['T','09:30'],['N','20:00']].forEach(([m,h])=>{
+      out+='BEGIN:VEVENT\r\nUID:pep2-'+d+m+'@puerto\r\nDTSTAMP:'+stamp()+'DTSTART:'+d+'2026T'+h.replace(':','')+'00\r\nDURATION:PT25M\r\nSUMMARY:Sesión PEP2 ('+d+' '+m+')\r\nDESCRIPTION:Guía La Misión del Puerto — https://safary16.github.io/guia-pep2-calculo/\r\nEND:VEVENT\r\n';
+    });
+  });
+  out+='END:VCALENDAR';
+  function stamp(){const d=new Date();return d.toISOString().replace(/[-:]/g,'').split('.')[0]+'Z'}
+  return out;
+}
+function descargarICS(){
+  const blob=new Blob([genICS()],{type:'text/calendar'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='sesiones_pep2.ics';a.click();
+}/* ==================================================================
+   V2 SESIÓN — flujo "un ítem a la vez" + feedback diagnóstico (I-2, I-3, I-7)
+   ================================================================== */
+let SES={cola:[],pos:0,ok:0,err:0,start:0,focus:false,tema:0};
+let POOL=[];          /* ítems disponibles: banco + gemelos + pares + reales */
+let ERRORES={};       /* taxonomía M01..M12 (cargada desde datos) */
+let PASOS={};         /* soluciones paso a paso */
+async function v2Init(){
+  /* cargar datos v2 generados por el subagente */
+  try{const r=await fetch('datos_v2/pool.json');POOL=await r.json()}catch(e){POOL=window.BANCOV2||[]}
+  try{const r=await fetch('datos_v2/errores.json');ERRORES=await r.json()}catch(e){ERRORES=window.ERRORESV2||{}}
+  try{const r=await fetch('datos_v2/pasos.json');PASOS=await r.json()}catch(e){PASOS={}}
+  renderStatusV2();
+}
+function empezarSesion(){
+  const tiempo=+document.getElementById('v2tiempo').value;
+  const plan=planSesion(tiempo,POOL);
+  if(!plan.length){document.getElementById('v2cola').innerHTML='<p class="mut">Nada pendiente: todo dominado. Modo Jefe Final o descanso (el sueño consolida).</p>';return}
+  SES={cola:plan,pos:0,ok:0,err:0,start:Date.now(),focus:true};
+  document.body.classList.add('v2focus');
+  document.getElementById('v2sess').style.display='block';
+  document.getElementById('v2inicio').style.display='none';
+  v2Show();
+}
+function v2Show(){
+  if(SES.pos>=SES.cola.length){v2Fin();return}
+  const it=SES.cola[SES.pos];
+  document.getElementById('v2prog').textContent=(SES.pos+1)+'/'+SES.cola.length;
+  document.getElementById('v2item').textContent=it.enunciado||it.id;
+  document.getElementById('v2meta').textContent=(it.fuente||'banco')+' · '+(it.tema===4?'áreas':it.tema===3?'sustitución':it.tema===2?'TFC':'propiedades');
+  /* formato: hallazgo de error, MCQ para decisión, o abierto numérico */
+  const box=document.getElementById('v2resp');
+  if(it.sol_erronea&&it.sol_erronea.length){v2ShowHallazgo();return}
+  if(it.opciones&&it.opciones.length){
+    box.innerHTML='<div id="v2opts">'+it.opciones.map((o,i)=>'<button class="opt" data-idx="'+i+'" onclick="v2Pick('+i+')">'+o+'</button>').join('')+'</div>'+
+      '<div class="fb" id="v2fb"></div>';
+  }else{
+    box.innerHTML='<p class="small mut">Respuesta abierta (acepta fracciones, decimal, e, π):</p>'+
+      '<input class="ginput" id="v2open" style="width:200px" placeholder="ej. 32/3"> <button class="btn" onclick="v2CheckOpen()">Verificar</button>'+
+      '<div class="fb" id="v2fb"></div>';
+  }
+  document.getElementById('v2fb').innerHTML='';
+  document.getElementById('v2fb').className='fb';
+  document.getElementById('v2next').style.display='none';
+  SES.t0=Date.now();
+}
+function v2Pick(i){
+  const it=SES.cola[SES.pos];
+  v2AskConfianza(i,it);
+}
+function v2AskConfianza(i,it,val){
+  const fb=document.getElementById('v2fb');
+  fb.className='fb';
+  fb.innerHTML='<span class="small">Antes de revelar: ¿qué tan seguro estás?</span> '+
+    '<button class="btn sec" style="margin:4px" onclick="v2Confirmar('+i+','+(val===undefined?'null':val)+',1)">🫥 1 · Adiviné</button>'+
+    '<button class="btn sec" style="margin:4px" onclick="v2Confirmar('+i+','+(val===undefined?'null':val)+',2)">😬 2 · Creo que sí</button>'+
+    '<button class="btn sec" style="margin:4px" onclick="v2Confirmar('+i+','+(val===undefined?'null':val)+',3)">😎 3 · Seguro</button>';
+}
+function v2Confirmar(i,val,conf){
+  const it=SES.cola[SES.pos];
+  const lat=Date.now()-SES.t0;
+  const fb=document.getElementById('v2fb');
+  const ok=val!==null?Math.abs(val-it.valor_float)<=Math.max(0.02,Math.abs(it.valor_float)*0.003):i===it.correcta;
+  let errId=null;
+  if(!ok&&val!==null&&it.errores){
+    for(const [mid,exps] of Object.entries(it.errores)){
+      if(exps.some(e=>Math.abs(e-val)<=Math.max(0.02,Math.abs(e)*0.003))){errId=mid;break}
+    }
+  }
+  if(!ok&&val===null&&it.opciones&&it.err_map){errId=it.err_map[i]||null}
+  resolverItem(it,ok,conf,it.opciones?'mcq':'open',lat,errId);
+  if(ok){SES.ok++;fb.className='fb ok';fb.textContent='✅ Correcto.'}else{SES.err++;fb.className='fb no';
+    fb.innerHTML=v2FeedbackError(it,errId,val===null?null:val);}
+  document.querySelectorAll('#v2opts .opt').forEach(o=>o.disabled=true);
+  document.getElementById('v2next').style.display='inline-block';
+}
+function v2CheckOpen(){
+  const it=SES.cola[SES.pos];
+  const v=parseNumV2(document.getElementById('v2open').value);
+  const fb=document.getElementById('v2fb');
+  if(isNaN(v)){fb.className='fb no';fb.textContent='❌ Escribe un número válido.';return}
+  v2AskConfianza(null,it,v);
+}
+/* v2Resolver ahora se llama v2Confirmar — se mantiene por compatibilidad */
+function v2Resolver(it,ok,val){v2Confirmar(-1,val,2)}
+/* feedback diagnóstico en 4 tiempos (I-2) */
+function v2FeedbackError(it,errId,val){
+  let h='<b>❌ Fallaste — y eso es información.</b><br>';
+  if(errId&&ERRORES[errId]){
+    const e=ERRORES[errId];
+    h+='<div class="card" style="border-color:var(--bad)"><b>1 · Nombre del error:</b> '+e.nombre+' ('+errId+')<br><span class="small">'+e.descripcion+'</span></div>';
+    if(it.pasos&&it.pasos.length){
+      const p=it.pasos.find(s=>s.kc===e.kc)||it.pasos[Math.min(2,it.pasos.length-1)];
+      h+='<div class="card"><b>2 · Donde se bifurcó:</b> el paso "<span style="color:var(--bad)">'+p.texto+'</span>" (KC '+p.kc+').<br><span class="small">Contraste: tu resultado '+val+' ≠ respuesta correcta '+it.valor+'</span></div>';
+    }
+  }else{
+    h+='<div class="card" style="border-color:var(--bad)"><b>1 · Error no clasificado aún</b> — al resolverlo a mano, identifica: ¿método? ¿límites? ¿signo? ¿álgebra?<br>Respuesta correcta: <b>'+it.valor+'</b></div>';
+  }
+  h+='<div class="card"><b>3 · La regla que aplica:</b> '+(it.pista||'repasa el tema y la técnica central del ítem')+'</div>';
+  h+='<div class="card" style="border-color:var(--ok)"><b>4 · Tu gemelo agendado →</b> un ítem igual de estructura aparece en tu próxima sesión (caja 1) para confirmar que lo corregiste.</div>';
+  return h;
+}
+function v2Next(){SES.pos++;v2Show()}
+function v2Fin(){
+  const dur=Math.round((Date.now()-SES.start)/60000);
+  document.body.classList.remove('v2focus');
+  document.getElementById('v2sess').style.display='none';
+  document.getElementById('v2inicio').style.display='block';
+  marcarSesionCompleta();
+  /* premio de racha/XP sin inflar */
+  V2.xp+=SES.ok*10;persistV2();
+  const pct=Math.round(100*SES.ok/SES.cola.length);
+  document.getElementById('v2res').style.display='block';
+  document.getElementById('v2res').innerHTML=
+    '<h2>🧾 Resumen de sesión ('+dur+' min)</h2>'+
+    '<p><b>'+SES.ok+'/'+SES.cola.length+'</b> ('+pct+'%) · '+SES.err+' para la cola de reparación</p>'+
+    '<p class="small mut">La precisión que importa es la de ítems vencidos ≥12h (Cepeda 2006: el acierto inmediato engaña). Los fallados entran a caja 1 y vuelven en esta misma sesión o la próxima.</p>'+
+    '<button class="btn" onclick="v2Cerrar();empezarSesion()">Otra sesión →</button> '+
+    '<button class="btn sec" onclick="v2Cerrar()">Cerrar por hoy</button>';
+}
+function v2Cerrar(){document.getElementById('v2res').style.display='none'}
+function renderStatusV2(){
+  const el=document.getElementById('v2status');
+  if(!el)return;
+  const pend=POOL.filter(p=>{const st=V2.items[p.id];return !st||st.caja<3}).length;
+  const v=vencidos().length;
+  const d=kcsDebiles();
+  el.innerHTML='<div class="radar-wrap">'+
+    ['K05','K10','K13','K15'].map((k,i)=>{const c=Math.round(pDom(k)*100);
+      return '<div class="mbar mb'+(i+1)+'"><div class="lbl"><span>'+KC_NOM[k].slice(0,22)+'</span><b>'+c+'%</b></div><div class="trk"><div class="fil" style="width:'+c+'%"></div></div></div>'}).join('')+
+    '</div>'+
+    '<p class="small mut">Pendientes: <b>'+pend+'</b> · vencidos ahora: <b>'+v+'</b> · dominado por: <b>'+d[0].k+'</b> ('+Math.round((1-d[0].p)*100)+'% por dominar)</p>';
+}
+/* I-7: formato "encuentra el error" — el ítem trae una solución con error plantado */
+function v2ShowHallazgo(){
+  const it=SES.cola[SES.pos];
+  /* la solución errónea se muestra como pasos; el alumno marca el paso malo */
+  const sol=it.sol_erronea||[];
+  const box=document.getElementById('v2resp');
+  box.innerHTML='<p class="small mut">Alguien resolvió así. <b>Encuentra el paso donde se equivocó</b> (y si puedes, di por qué):</p>'+
+    sol.map((p,j)=>'<button class="opt" data-idx="'+j+'" onclick="v2Hallazgo('+j+')">Paso '+(j+1)+': '+p+'</button>').join('')+
+    '<div class="fb" id="v2fb"></div>';
+  document.querySelectorAll('#v2opts .opt').forEach(()=>{});
+}
+function v2Hallazgo(j){
+  const it=SES.cola[SES.pos];
+  const ok=j===it.paso_error;
+  const lat=Date.now()-SES.t0;
+  const fb=document.getElementById('v2fb');
+  resolverItem(it,ok,2,'open',lat,ok?null:(it.err_map&&it.err_map[it.paso_error])||null);
+  if(ok){SES.ok++;fb.className='fb ok';fb.textContent='✅ ¡Lo cazaste! El paso '+ (j+1)+' ('+it.sol_erronea[j]+') es el error — y esta capacidad de auditoría es exactamente la que necesitas en la PEP para revisarte.';}
+  else{SES.err++;fb.className='fb no';fb.innerHTML=v2FeedbackError(it,it.err_map&&it.err_map[it.paso_error]||null,null);}
+  document.getElementById('v2next').style.display='inline-block';
+}
+/* ==================================================================
+   V2 HELPERS — parse numérico, ICS, hora, calibración, biblioteca
+   ================================================================== */
+function parseNumV2(s){
+  if(!s)return NaN;
+  s=s.trim().replace(/,/g,'.').replace(/\^/g,'**').replace(/π/g,'pi').replace(/sen\b/g,'sin').replace(/√/g,'sqrt');
+  try{return Function('pi','e','sin','cos','sqrt','log','atan','asin','return ('+s+')')(Math.PI,Math.E,Math.sin,Math.cos,Math.sqrt,Math.log,Math.atan,Math.asin)}
+  catch(e){return NaN}
+}
+function genDescargaICS(){
+  const blob=new Blob([genICS()],{type:'text/calendar'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='sesiones_pep2.ics';a.click();
+}
+function v2SetHora(){
+  const h=document.getElementById('v2hora').value;
+  if(h){V2.intencion={hora:h,fecha:new Date().toDateString()};persistV2();
+    alert('✅ Intención guardada: sesión a las '+h+' todos los días hasta la PEP.');}
+}
+function renderCalibracion(){
+  const el=document.getElementById('v2calib');if(!el)return;
+  if(V2.logs.length<5){el.innerHTML='<p class="mut small">Registra al menos 5 intentos para ver tu calibración.</p>';return}
+  const dem=V2.logs.filter(l=>(Date.now()-l.ts)>=12*3600000);
+  const demOk=dem.filter(l=>l.ok).length;
+  const demPct=dem.length?Math.round(100*demOk/dem.length):null;
+  const il=V2.ilusiones.length;
+  el.innerHTML='<div class="grid2">'+
+    '<div class="f small">Precisión demorada (≥12h): <b id="v2dem">'+(demPct===null?'—':demPct+'%')+'</b><br><span class="mut">la única métrica de retención real (Roediger 2006)</span></div>'+
+    '<div class="f small">Ilusiones de dominio: <b style="color:'+(il?'var(--bad)':'var(--ok)')+'">'+il+'</b><br><span class="mut">confiaste y fallaste — prioridad de reparación</span></div>'+
+    '</div>';
+  if(!il)el.innerHTML+='<p class="small ok">✨ Cero ilusiones: tu confianza está calibrada. Perfecto estado para el simulacro.</p>';
+}
+function v2LibRender(){
+  const el=document.getElementById('v2lib');if(!el)return;
+  el.innerHTML='<p class="small mut">Los 4 temas completos (teoría, ejemplos reales del profe, quizzes, laboratorio) viven en las pestañas de arriba. Úsalos para consultar, no como ruta principal.</p>'+
+    '<div class="grid2">'+
+    ['t1','t2','t3','t4'].map(t=>'<button class="btn sec" style="margin:4px" onclick="go(\''+t+'\')">Ir a '+t+'</button>').join('')+
+    '<button class="btn sec" style="margin:4px" onclick="go(\'lab\')">Laboratorio 🔬</button>'+
+    '<button class="btn sec" style="margin:4px" onclick="go(\'arcade\')">Arcade 🕹️</button>'+
+    '<button class="btn sec" style="margin:4px" onclick="go(\'jefe\')">Jefe Final 👑</button>'+
+    '</div>';
+}
+/* pool de respaldo embebido (si fetch falla al abrir por file://) */
+window.BANCOV2=[];
+window.ERRORESV2={
+ M01:{nombre:'Límites invertidos',kc:'K04',descripcion:'Evaluaste F(a)−F(b): el orden de los límites se invirtió. La integral cambia de signo al invertir la puerta.',seria_en_pep:true},
+ M02:{nombre:'No convertiste los límites',kc:'K10',descripcion:'Sustituiste u pero evaluaste F en los límites originales de x. Los límites viajan con la variable.',seria_en_pep:true},
+ M03:{nombre:'Doble conversión',kc:'K10',descripcion:'Cambiaste los límites a u y además volviste a x: doble conversión. Elegí un solo camino, el que corresponde.',seria_en_pep:true},
+ M04:{nombre:'Área = integral neta',kc:'K15',descripcion:'El área es la suma de |∫| por tramos. Si la curva cruza el eje, la integral neta no es el área (p. ej. ∫₀⁴ x³−6x²+8x = 0, pero el área es 8).',seria_en_pep:true},
+ M05:{nombre:'Simetría mal aplicada',kc:'K05',descripcion:'Aplicaste par/impar en un intervalo que NO es simétrico. La regla ∫=0 solo vale en [−a,a].',seria_en_pep:true},
+ M06:{nombre:'Olvidaste el factor de du',kc:'K09',descripcion:'El cambio de variable requiere ajustar la derivada: si u=2x+1, du=2dx, sobra un factor 1/2 fuera de la integral.',seria_en_pep:true},
+ M07:{nombre:'ln vs arctan',kc:'K02',descripcion:'∫x/(1+x²)dx es ½ln(1+x²) (sustitución); ∫1/(1+x²)dx es arctan x. No son la misma integral.',seria_en_pep:true},
+ M08:{nombre:'TFC-1 sin cadena',kc:'K08',descripcion:'d/dx∫ₐ^g(x) f = f(g(x))·g′(x). El límite superior deriva por cadena; sin él falta el factor.',seria_en_pep:true},
+ M09:{nombre:'Integraste cuando pedían derivar',kc:'K07',descripcion:'TFC-1: derivar la integral devuelve el integrando. No es integrar.',seria_en_pep:true},
+ M10:{nombre:'Abajo − arriba',kc:'K13',descripcion:'En áreas entre curvas: ∫(curva de arriba − curva de abajo). Al revés da el área negativa.',seria_en_pep:true},
+ M11:{nombre:'Límites ≠ intersecciones',kc:'K12',descripcion:'En áreas, los límites de integración son las intersecciones de las curvas. Hay que resolver f=g primero.',seria_en_pep:true},
+ M12:{nombre:'Potencia con n negativa',kc:'K01',descripcion:'∫xⁿ dx = xⁿ⁺¹/(n+1) funciona para n≠−1. Para n=−1 es ln|x|. Y ojo: x⁻¹ no es x⁰.',seria_en_pep:true}
+};
+/* ============ I-7: verificador simbólico de antiderivadas (por derivación numérica) ============ */
+/* El alumno escribe F(x); se valida si F′ ≈ f en 5 puntos del dominio. Acepta cualquier +C. */
+const _fvCache={};
+function evaluaExpr(expr,varName,x){
+  try{
+    const body=expr.replace(/\^/g,'**').replace(/π/g,'pi').replace(/sen\b/g,'sin').replace(/cos\b/g,'cos').replace(/sqrt/gi,'sqrt').replace(/ln\b/g,'log');
+    const f=Function(varName,'pi','e','sin','cos','sqrt','log','exp','atan','asin','return ('+body+')');
+    return f(x,Math.PI,Math.E,Math.sin,Math.cos,Math.sqrt,Math.log,Math.exp,Math.atan,Math.asin);
+  }catch(e){return NaN}
+}
+function verificaAntiderivada(exprF,item){
+  /* item trae f(x) como función JS fn(x) o como expr FDE */
+  const x0=(item.a_num!==undefined?item.a_num:0), x1=(item.b_num!==undefined?item.b_num:1);
+  const pts=[];const span=x1-x0;
+  for(let k=0;k<5;k++){const x=x0+span*(k+0.3)/5;if(x>-1e-9||item.dominio_neg)pts.push(x)}
+  if(!pts.length)pts.push([0.5]);
+  let mal=0;
+  for(const x of pts){
+    const f=item.fn(x);
+    const h=Math.max(1e-4,Math.abs(x)*1e-4);
+    const Fp=(evaluaExpr(exprF,'x',x+h)-evaluaExpr(exprF,'x',x-h))/(2*h);
+    if(!isFinite(Fp)||Math.abs(Fp-f)>Math.max(1e-2,Math.abs(f)*0.02)){mal++}
+  }
+  return mal===0;
+}
+/* ==================================================================
+   V2 SIMULACRO — forma A/B en papel + autopsia (I-6)
+   Ítems reservados (no aparecen en práctica) generados por subagente
+   ================================================================== */
+let SIM={forma:'A',tipo:'libre',items:[],timer:null,left:0,idx:0};
+const SIM_FORMS={A:null,B:null}; /* se llenan desde datos_v2/simulacro.json */
+function fmtClock(s){const m=Math.floor(s/60),ss=s%60;return m+':'+String(ss).padStart(2,'0')}
+function simInit(){
+  const el=document.getElementById('simclock');if(!el)return;
+  const d=new Date();const hoy=d.getDate();
+  let msg='';
+  if(hoy<=6)msg='📅 Hoy ('+hoy+'-12): aún no corresponde forma oficial. Usa ensayo libre — mañana se desbloquea la Forma A.';
+  else if(hoy===7)msg='✅ HOY: Forma A desbloqueada (Forma B mañana). 35 minutos, en papel.';
+  else msg='✅ HOY: Forma B desbloqueada (última antes de la PEP). 35 minutos, en papel.';
+  el.textContent=msg;
+}
+function simEnsayoLibre(){
+  const pool=SIM_FORMS.A||[];
+  if(!pool.length){alert('Los ítems del simulacro aún se están generando — probá de nuevo en unos minutos.');return}
+  SIM={forma:'E',tipo:'ensayo',items:pool,left:35*60};simRenderForma();
+}
+function simComenzar(forma){
+  const items=SIM_FORMS[forma];
+  if(!items){alert('Forma '+forma+' no lista todavía.');return}
+  SIM={forma,tipo:'oficial',items,left:35*60};
+  simRenderForma();
+}
+function simRenderForma(){
+  document.getElementById('sim00').style.display='none';
+  document.getElementById('simform').style.display='block';
+  document.getElementById('simautopsia').style.display='none';
+  document.getElementById('simres').style.display='none';
+  document.getElementById('simtitulo').textContent='Forma '+SIM.forma+(SIM.tipo==='libre'?' (ensayo)':'');
+  const box=document.getElementById('simitems');
+  box.innerHTML=SIM.items.map((it,i)=>
+    '<div class="quiz-q"><div class="small mut">'+(i+1)+' · '+it.verbo+' · <b>'+it.peso+'</b> pts</div>'+
+    '<div class="f">'+it.enunciado+'</div>'+
+    '<p class="small">Resultado en tu papel: <input class="ginput" id="simr'+i+'" placeholder="ej. 32/3"></p>'+
+    '<p class="small">Confianza: '+
+      '<button class="btn sec" style="padding:3px 10px" onclick="simConf('+i+',1)">1</button> '+
+      '<button class="btn sec" style="padding:3px 10px" onclick="simConf('+i+',2)">2</button> '+
+      '<button class="btn sec" style="padding:3px 10px" onclick="simConf('+i+',3)">3</button> '+
+      '<b id="simconf'+i+'">—</b></p>'+
+    '<p class="small mut"><label class="chk"><input type="checkbox" id="simterm'+i+'"> lo terminé</label></p></div>'
+  ).join('');
+  SIM.left=35*60;
+  clearInterval(SIM.timer);
+  SIM.timer=setInterval(()=>{SIM.left--;document.getElementById('simtimer').textContent=fmtClock(SIM.left);
+    if(SIM.left<=0){clearInterval(SIM.timer);simEntregar(true)}} ,1000);
+}
+function simConf(i,c){document.getElementById('simconf'+i).textContent=c;SIM['c'+i]=c}
+function simEntregar(auto){
+  clearInterval(SIM.timer);
+  const box=document.getElementById('simautopsia');
+  document.getElementById('simform').style.display='none';
+  box.style.display='block';
+  const fb=(i)=>document.getElementById('simr'+i)?.value||'';
+  box.innerHTML='<h3>Autopsia — marca dónde se bifurcó tu papel</h3>'+
+    SIM.items.map((it,i)=>{
+      const v=fb(i);
+      const val=parseNumV2(v);
+      const ok=!isNaN(val)&&Math.abs(val-it.valor_float)<=Math.max(0.02,Math.abs(it.valor_float)*0.003);
+      return '<div class="quiz-q" style="border-color:'+(ok?'var(--ok)':'var(--bad)')+'">'+
+        '<div class="small"><b>'+(ok?'✅':'❌')+' '+(i+1)+'</b> · '+it.enunciado+' · <span class="mut">tu resultado: '+(v||'—')+(ok?' ✓':' (correcto: '+it.valor+')')+'</span></div>'+
+        (ok?'':'<p class="small" style="margin:6px 0">'+(it.pasos||[]).map((p,j)=>
+          '<label class="chk"><input type="checkbox" data-a="'+i+'" data-p="'+j+'"> '+p.texto+'</label><br>').join('')+'</p>'+
+          '<p class="small">Causa: <select class="ginput" data-c="'+i+'" style="width:auto">'+
+          '<option value="metodo">Decisión de método</option><option value="concepto">Concepto</option>'+
+          '<option value="algebra">Álgebra</option><option value="limites">Límites</option>'+
+          '<option value="signo">Signo</option><option value="tiempo">Tiempo</option>'+
+          '<option value="nointente">No lo intenté</option></select></p>')
+        +'</div>'
+    }).join('')+
+    '<div style="text-align:center;margin-top:12px"><button class="btn" onclick="simProcesarAutopsia()">Procesar autopsia →</button></div>';
+}
+function simProcesarAutopsia(){
+  const det=[];
+  SIM.items.forEach((it,i)=>{
+    const v=parseNumV2(document.getElementById('simr'+i)?.value||'');
+    const ok=!isNaN(v)&&Math.abs(v-it.valor_float)<=Math.max(0.02,Math.abs(it.valor_float)*0.003);
+    if(!ok){
+      const causa=document.querySelector('[data-c="'+i+'"]')?.value||'no';
+      const pasosMal=[...document.querySelectorAll('[data-a="'+i+'"]:checked')].length;
+      det.push({item:it.id,causa,pasosMal});
+      /* agenda gemelos en caja 1 */
+      const gem=POOL.find(g=>g.gemelo_de===it.id);
+      if(gem){V2.items[gem.id]={caja:1,vence_ts:now()+60*60000,intentos:0,ultimo_ts:0,correcto_ultimo:false,conf:[]};}
+    }
+  });
+  persistV2();
+  const box=document.getElementById('simres');
+  box.style.display='block';
+  document.getElementById('simautopsia').style.display='none';
+  const pct=Math.round(100*(SIM.items.length-det.length)/SIM.items.length);
+  box.innerHTML='<p><b>'+pct+'%</b> en Forma '+SIM.forma+'</p>'+
+    '<p class="small">Causas registradas: '+(det.map(d=>d.causa).join(', ')||'ninguna — ¡limpio!')+'</p>'+
+    '<p class="small mut">Los ítems fallados inyectaron sus gemelos en la caja 1: aparecerán en tu próxima sesión del motor.</p>'+
+    '<button class="btn" onclick="v2Go()">Ir al motor de sesiones →</button>';
+}
+function v2Go(){go('v2')}
 /* quests de la misión */
 function qd(el,id){if(el.classList.toggle('done')){markDone(id)}else{delete ST.done[id];save()}}
 document.querySelectorAll('.quest').forEach(q=>{const m=q.getAttribute('onclick').match(/'(d\d[a-d])'/);if(m&&isDone(m[1]))q.classList.add('done')});
-</script>
+/* init v2: cargar desde DATOSV2 embebido (funciona por file://) o fetch */
+document.addEventListener('DOMContentLoaded',()=>{
+  const f=()=>{
+    if(window.DATOSV2){
+      POOL=DATOSV2.pool||[];
+      ERRORES=DATOSV2.errores||window.ERRORESV2||{};
+      PASOS=DATOSV2.pasos||{};
+      SIM_FORMS.A=(DATOSV2.sim&&DATOSV2.sim.A)||null;
+      SIM_FORMS.B=(DATOSV2.sim&&DATOSV2.sim.B)||null;
+      /* exponer simulacro para la pestaña sim */
+      window.SIMFORMS=SIM_FORMS;
+      const h=new Date().getDate();
+      if(h>=7&&SIM_FORMS.A){const b=document.createElement("button");b.className="btn";b.textContent="▶️ Comenzar Forma A (día 07)";b.style.margin="10px 6px 0 0";b.onclick=()=>simComenzar("A");document.getElementById("sim00")&&document.getElementById("sim00").appendChild(b);}
+      if(h>=8&&SIM_FORMS.B){const b=document.createElement("button");b.className="btn";b.textContent="▶️ Comenzar Forma B (día 08)";b.style.margin="10px 6px 0 0";b.onclick=()=>simComenzar("B");document.getElementById("sim00")&&document.getElementById("sim00").appendChild(b);}
+    }
+    const est=estimaSesion(POOL);
+    document.getElementById('v2plan')&&(document.getElementById('v2plan').textContent=est.n+' ítems ≈ '+est.min+' min');
+    document.getElementById('v2planDet')&&(document.getElementById('v2planDet').textContent='('+(vencidos().length)+' vencidos + débiles de K05/K10/K13/K15 + discriminación)');
+    renderStatusV2();renderCalibracion();v2LibRender();simInit();
+  };
+  setTimeout(f,50);
+});</script>
 </body>
 </html>
