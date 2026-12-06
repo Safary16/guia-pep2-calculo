@@ -417,10 +417,13 @@ body.v2focus .subtabs{display:none}
     <div class="small" id="saLista" hidden></div>
     <button class="btn warn sa-cta" onclick="empezarSesion()">⚓ ZARPAR AL TURNO <span id="v2duracion2" class="small">(25 min)</span></button>
     <label class="c10toggle small"><input type="checkbox" onchange="c10SetMostrar(this.checked)"> 👁️ Mostrar respuestas siempre <span class="mut">(Biblioteca y taller)</span></label>
+    <div class="v6racha" id="v6racha"></div>
+    <button class="btn sec v6campbtn" onclick="v6Campana()">📊 Mi campaña</button>
   </div>
 
   <div class="puerto-wrap" id="puertoWrap">
     <div class="marea-txt" id="mareaTxt">—</div>
+    <div class="v6faro" id="v6faro" aria-live="polite"></div>
     <div class="pz-stage">
     <div class="pz-scroll" id="pzScroll">
     <svg id="puertoSVG" viewBox="0 0 900 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Puerto Cálculo de noche: muelle, faro, cuatro grúas, bodega y barco. Cada pieza refleja tu dominio.">
@@ -1624,6 +1627,105 @@ body.v2focus .subtabs{display:none}
       </div>
       <div>
         <canvas id="acanvas" width="430" height="260"></canvas>
+      </div>
+    </div>
+  </div>
+  <!-- (la sección continúa en part_lab_v6.html) -->
+<style>
+/* ===== ÚLTIMA VUELTA (06-12) ===== */
+.v6row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.v6sel{background:#0c1322;color:var(--ink);border:1px solid #2c3c66;border-radius:8px;padding:6px;max-width:100%}
+.v6canvas{width:100%;max-width:680px;height:auto;display:block;margin:8px auto;border-radius:12px;background:#0b1322;border:1px solid #1e3a5f;touch-action:pan-y;cursor:ew-resize}
+.v6lect{text-align:center;font-size:.92rem;font-family:inherit;color:var(--ink)}
+.v6svg{width:100%;max-width:360px;display:block;margin:6px auto;background:#0b1322;border:1px solid #1e3a5f;border-radius:12px}
+.v6bg-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.v6bg-col{border:2px solid #2c3c66;border-radius:12px;padding:8px;background:#0a1120}
+.v6bg-col.si{border-color:rgba(52,211,153,.55)}.v6bg-col.no{border-color:rgba(248,113,113,.55)}
+.v6bg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
+.v6mini{width:100%;height:auto;background:#0b1322;border-radius:8px;display:block}
+@media(max-width:640px){.v6bg-cols{grid-template-columns:1fr}.v6bg-grid{grid-template-columns:repeat(3,1fr)}}
+.v6bgop{text-align:left}
+.v6prev{display:block;font-size:.68rem;font-weight:600;color:#9be7ff;margin-top:4px;line-height:1.25;letter-spacing:0}
+.v6est{border:1px dashed var(--acc2);border-radius:12px;padding:12px;margin:10px 0;text-align:center;background:rgba(34,211,238,.06)}
+.v6est-min{padding:6px 10px;font-size:.88rem;border-style:solid;border-color:#1e3a5f}
+.v6skip{opacity:.7;font-size:.8rem}
+.v6estfb{margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(34,211,238,.08);border:1px solid rgba(34,211,238,.3)}
+.v6kb{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px auto 0;max-width:460px}
+.v6kb button{min-width:42px;min-height:40px;font-size:1.05rem;background:#13203a;color:var(--ink);border:1px solid #2c3c66;border-radius:9px;cursor:pointer;font-family:'Cambria Math','STIX Two Math',Georgia,serif}
+.v6kb button:active{background:#1e3a5f;transform:scale(.96)}
+.v6faro{display:flex;gap:10px;align-items:center;margin:4px 6px 8px;padding:8px 12px;border-radius:12px;background:linear-gradient(90deg,rgba(255,224,138,.12),rgba(255,224,138,0));border-left:3px solid #ffe08a;font-size:.9rem;color:#f3e7c4}
+.v6faro-i{font-size:1.4rem;filter:drop-shadow(0 0 6px rgba(255,224,138,.8));animation:v6faroLuz 3.2s ease-in-out infinite}
+@keyframes v6faroLuz{0%,100%{filter:drop-shadow(0 0 3px rgba(255,224,138,.5))}50%{filter:drop-shadow(0 0 12px rgba(255,224,138,1))}}
+.v6racha{margin-top:10px;font-size:.9rem}
+.v6campbtn{margin-top:10px}
+.v6thompson{border-left:3px solid var(--gold);padding:8px 12px;margin:8px 0 12px;color:#ecdfb8;font-size:.92rem;background:rgba(251,191,36,.06);border-radius:0 10px 10px 0}
+.v6wrapped{text-align:center;border-color:var(--acc);background:linear-gradient(160deg,#0b2236,#151d30 60%,#24123a);margin-top:12px}
+.v6w-kick{font-size:.8rem;letter-spacing:.18em;color:var(--acc2);font-weight:800}
+.v6w-grid{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin:14px 0}
+.v6w-cell{min-width:130px;max-width:190px;padding:10px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);animation:v6in .5s both}
+.v6w-cell:nth-child(2){animation-delay:.12s}.v6w-cell:nth-child(3){animation-delay:.24s}.v6w-cell:nth-child(4){animation-delay:.36s}.v6w-cell:nth-child(5){animation-delay:.48s}
+@keyframes v6in{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
+.v6big{font-size:2.3rem;font-weight:900;line-height:1.1}
+.v6huge{font-size:4rem;margin:10px 0 4px;background:linear-gradient(90deg,#fbbf24,#38bdf8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.v6camp{position:fixed;inset:0;z-index:9999;background:rgba(3,7,19,.82);display:flex;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(4px)}
+.v6camp-box{position:relative;width:min(460px,100%);min-height:380px;border-radius:22px;padding:26px 22px 18px;background:linear-gradient(165deg,#0f2b3d,#151d30 55%,#2a1340);border:1px solid rgba(103,232,249,.3);box-shadow:0 20px 60px rgba(0,0,0,.6);display:flex;flex-direction:column}
+.v6camp-box>#v6campSl{flex:1;display:flex}.v6camp-sl{flex:1;text-align:center;animation:v6in .45s both}
+.v6camp-ex{margin-top:16px;line-height:1.5}
+.v6camp-x{position:absolute;top:10px;right:12px;background:none;border:none;color:var(--mut);font-size:1.2rem;cursor:pointer}
+.v6camp-nav{display:flex;align-items:center;justify-content:space-between;margin-top:16px}
+.v6camp-dots{display:flex;gap:6px}.v6camp-dots span{width:8px;height:8px;border-radius:50%;background:#2c3c66}.v6camp-dots span.on{background:var(--gold)}
+.v6pop{animation:v6in .4s both}
+@media (prefers-reduced-motion: reduce){.v6faro-i,.v6w-cell,.v6camp-sl,.v6pop{animation:none}}
+</style>
+  <!-- ===== ÚLTIMA VUELTA (06-12): escoba acumuladora, Bongard Calc, pruebas sin palabras ===== -->
+  <div class="card v6card" id="v6escobaCard">
+    <h2>🧹 Experimento 4: la escoba acumuladora <span class="pill p1">Thompson 1994</span></h2>
+    <p class="mut small">Arrastra la <b>escoba</b> (la línea vertical) con el mouse o el dedo. Arriba barre el área bajo f. Abajo se dibuja <b>EN VIVO</b> lo que lleva acumulado: <b>A(x)</b>. Fíjate dónde A sube rápido y dónde sube lento.</p>
+    <div class="v6row">
+      <label class="small">Función f(t):
+        <select id="v6fsel" class="v6sel" onchange="v6EscobaReset()">
+          <option value="lin">f(t) = 2t  (crece parejo)</option>
+          <option value="cub">f(t) = 3t²  (arranca lento, termina a mil)</option>
+          <option value="lomo">f(t) = 4 − (t−2)²  (sube y baja)</option>
+        </select>
+      </label>
+      <label class="small">Velocidad del barrido: <b id="v6vellab">1×</b>
+        <input type="range" id="v6vel" min="0.25" max="3" step="0.25" value="1" oninput="document.getElementById('v6vellab').textContent=this.value+'×'">
+      </label>
+      <button class="btn sec" id="v6play" onclick="v6EscobaPlay()">▶️ Recorrer solo</button>
+    </div>
+    <canvas id="v6escoba" width="640" height="380" class="v6canvas" aria-label="Escoba acumuladora: arriba f(t) con el área barrida, abajo la curva acumulada A(x)"></canvas>
+    <div class="f v6lect" id="v6lect">x = 0 · f(x) = 0 · A(x) = 0</div>
+    <p class="small" id="v6escmsg" style="margin-top:6px">👉 Arrastra la escoba.</p>
+    <details><summary>🧠 La idea (léela DESPUÉS de jugar)</summary><div class="inner">
+      <p>La altura de f en la escoba es la <b>velocidad</b> a la que crece A. Donde f es alta, cada empujoncito dx agrega una tira gorda (f·dx) y A se dispara. Donde f es baja, A apenas se mueve. <b>Eso es A′(x) = f(x)</b>, el Primer TFC dicho en una frase. La línea naranja tangente a A tiene pendiente exactamente f(x): mírala inclinarse.</p>
+      <p class="small mut">Con f(t)=4−(t−2)²: A sube cada vez más rápido hasta t=2 (donde f es máxima) y después sigue subiendo, pero más lento. A NO baja aunque f baje: <b>mientras f sea positiva, A siempre sube</b>. Esta es la confusión f ↔ f′ más típica de la PEP.</p>
+    </div></details>
+  </div>
+
+  <div class="card v6card" id="v6bongardCard">
+    <h2>🧩 Experimento 5: Bongard Calc <span class="pill p4">descubre la regla</span></h2>
+    <p class="mut small">Los 6 gráficos de la <b>izquierda</b> cumplen una regla y los 6 de la <b>derecha</b> no. Tu trabajo es descubrir cuál es (Bongard, 1967). No hay nada que calcular: es entrenar el ojo para leer gráficos, igual que en la P3 de la PEP.</p>
+    <div class="gamelvl" id="v6bgTabs"></div>
+    <div id="v6bg"></div>
+  </div>
+
+  <div class="card v6card" id="v6pwwCard">
+    <h2>🖼️ Experimento 6: pruebas sin palabras <span class="pill p3">Nelsen, MAA</span></h2>
+    <p class="mut small">Aquí el dibujo es la demostración. Avanza paso a paso y trata de ver el porqué antes de leer la frase.</p>
+    <div class="grid2">
+      <div>
+        <h3 style="margin:4px 0">⭕ El círculo que se desenrolla</h3>
+        <svg id="v6circ" viewBox="0 0 320 230" class="v6svg" role="img" aria-label="Anillos de un círculo que se desenrollan hasta formar un triángulo"></svg>
+        <input type="range" id="v6circT" min="0" max="1" step="0.01" value="0" oninput="v6Circ(+this.value)" aria-label="desenrollar">
+        <div class="v6row"><button class="btn sec" onclick="v6CircPaso()">Siguiente paso ▶</button><button class="btn sec" onclick="v6CircAnim(0)">↺ Reiniciar</button></div>
+        <p class="small" id="v6circTxt">Un círculo de radio r está hecho de anillos delgados. Desenróllalos…</p>
+      </div>
+      <div>
+        <h3 style="margin:4px 0">🟧 Impares que arman cuadrados</h3>
+        <svg id="v6imp" viewBox="0 0 230 230" class="v6svg" role="img" aria-label="Bloques en L que forman cuadrados"></svg>
+        <div class="v6row"><button class="btn sec" onclick="v6ImpPaso(1)">Agregar la siguiente L ▶</button><button class="btn sec" onclick="v6ImpPaso(0)">↺ Reiniciar</button></div>
+        <p class="small" id="v6impTxt">1 = 1²</p>
       </div>
     </div>
   </div>
@@ -4311,6 +4413,561 @@ function c10RegistrarTabla(){
   persistV2();
 }
 document.addEventListener('DOMContentLoaded',()=>setTimeout(c10RevealInit,80));
+
+/* ==================================================================
+   ÚLTIMA VUELTA (Opus, 06-12) — 100 % ADITIVO
+   Envuelve funciones del motor SIN reescribirlas; estado nuevo en la clave
+   localStorage 'pep2v6_extra' (pep2v2_state queda intacto).
+   1 escoba acumuladora · 2 Bongard Calc · 3 estimación acotada · 4 pruebas sin palabras
+   5 preview de consecuencia · 6 racha sin culpa · 7 Wrapped · 8 faro · 9 teclado · 10 tono Thompson
+   ================================================================== */
+const V6K='pep2v6_extra';
+let V6={};
+try{V6=JSON.parse(localStorage.getItem(V6K))||{}}catch(e){V6={}}
+if(!V6.estim)V6.estim={n:0,ok:0};
+if(!V6.bongard)V6.bongard={};
+if(!V6.turnos)V6.turnos=[];
+function v6Save(){try{localStorage.setItem(V6K,JSON.stringify(V6))}catch(e){}}
+const V6_RM=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+function v6Fmt(v,d){if(!isFinite(v))return '—';const r=Math.round(v*Math.pow(10,d||2))/Math.pow(10,d||2);return String(r).replace('.',',')}
+
+/* ------------------------------------------------------------------
+   1) ESCOBA ACUMULADORA (Thompson 1994; Thompson & Silverman 2008)
+   ------------------------------------------------------------------ */
+const V6F={
+  lin:{f:t=>2*t,A:t=>t*t,T:3,fmax:6,Amax:9,nf:'2t',nA:'x²'},
+  cub:{f:t=>3*t*t,A:t=>t*t*t,T:2,fmax:12,Amax:8,nf:'3t²',nA:'x³'},
+  lomo:{f:t=>4-(t-2)*(t-2),A:t=>4*t-Math.pow(t-2,3)/3-8/3,T:4,fmax:4,Amax:32/3,nf:'4−(t−2)²',nA:'4x − (x−2)³/3 − 8/3'}
+};
+const V6E={x:0,play:false,raf:0,last:0,drag:false,init:false};
+function v6EF(){const s=document.getElementById('v6fsel');return V6F[s&&s.value]||V6F.lin}
+function v6EscobaReset(){v6EscobaStop();V6E.x=0;v6EscobaDraw()}
+function v6EscobaDraw(){
+  const cv=document.getElementById('v6escoba');if(!cv||!cv.getContext)return;
+  const ctx=cv.getContext('2d'),F=v6EF();
+  const bw=cv.getBoundingClientRect().width,fk=bw>0?Math.min(1.9,Math.max(1,cv.width/bw)):1,fz=n=>Math.round(n*fk)+'px system-ui';
+  const W=cv.width,H=cv.height,L=50,R=W-18;
+  const top={y0:16,y1:176},bot={y0:210,y1:H-26};
+  const x=Math.max(0,Math.min(F.T,V6E.x));
+  const sx=t=>L+(R-L)*t/F.T;
+  const syT=y=>top.y1-(top.y1-top.y0)*y/(F.fmax*1.08);
+  const syB=y=>bot.y1-(bot.y1-bot.y0)*y/(F.Amax*1.08);
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle='#0b1322';ctx.fillRect(0,0,W,H);
+  /* ejes de ambos paneles */
+  ctx.strokeStyle='#2c3c66';ctx.lineWidth=1;
+  [[top,'f(t)'],[bot,'A(x) = ∫₀ˣ f(t) dt']].forEach(([p,lab])=>{
+    ctx.beginPath();ctx.moveTo(L,p.y0);ctx.lineTo(L,p.y1);ctx.lineTo(R,p.y1);ctx.stroke();
+    ctx.fillStyle='#8b96ad';ctx.font=fz(12);ctx.fillText(lab,L+6,p.y0+12*fk);
+  });
+  ctx.fillStyle='#8b96ad';ctx.font=fz(11);
+  for(let k=0;k<=F.T;k++){ctx.fillText(String(k),sx(k)-3,bot.y1+12+3*fk);ctx.fillText(String(k),sx(k)-3,top.y1+11+3*fk)}
+  /* área barrida bajo f */
+  const N=120;
+  if(x>0){
+    ctx.beginPath();ctx.moveTo(sx(0),syT(0));
+    for(let i=0;i<=N;i++){const t=x*i/N;ctx.lineTo(sx(t),syT(F.f(t)))}
+    ctx.lineTo(sx(x),syT(0));ctx.closePath();ctx.fillStyle='rgba(56,189,248,.32)';ctx.fill();
+    /* la tira f·dx que la escoba agrega AHORA */
+    const dx=F.T/36,x0=Math.max(0,x-dx);
+    ctx.fillStyle='rgba(251,191,36,.55)';ctx.fillRect(sx(x0),syT(F.f(x)),sx(x)-sx(x0),syT(0)-syT(F.f(x)));
+  }
+  /* curva f completa */
+  ctx.strokeStyle='#fbbf24';ctx.lineWidth=2.5;ctx.beginPath();
+  for(let i=0;i<=N*2;i++){const t=F.T*i/(N*2);const X=sx(t),Y=syT(F.f(t));i?ctx.lineTo(X,Y):ctx.moveTo(X,Y)}
+  ctx.stroke();
+  /* A(x) trazada EN VIVO hasta la escoba */
+  ctx.strokeStyle='#34d399';ctx.lineWidth=3;ctx.beginPath();
+  for(let i=0;i<=N;i++){const t=x*i/N;const X=sx(t),Y=syB(F.A(t));i?ctx.lineTo(X,Y):ctx.moveTo(X,Y)}
+  ctx.stroke();
+  /* tangente a A en x: pendiente = f(x) (el TFC a la vista) */
+  const fx=F.f(x),Ax=F.A(x),h=F.T*0.13;
+  ctx.save();ctx.beginPath();ctx.rect(L,bot.y0,R-L,bot.y1-bot.y0);ctx.clip();
+  ctx.strokeStyle='#ff9f43';ctx.lineWidth=2;ctx.setLineDash([6,4]);
+  ctx.beginPath();ctx.moveTo(sx(x-h),syB(Ax-fx*h));ctx.lineTo(sx(x+h),syB(Ax+fx*h));ctx.stroke();
+  ctx.restore();ctx.setLineDash([]);
+  /* la escoba */
+  ctx.strokeStyle='#fff3c4';ctx.lineWidth=2;ctx.setLineDash([5,4]);
+  ctx.beginPath();ctx.moveTo(sx(x),top.y0);ctx.lineTo(sx(x),bot.y1);ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle='#fbbf24';ctx.beginPath();ctx.arc(sx(x),syT(fx),5,0,7);ctx.fill();
+  ctx.fillStyle='#34d399';ctx.beginPath();ctx.arc(sx(x),syB(Ax),6,0,7);ctx.fill();
+  /* asa para arrastrar */
+  ctx.fillStyle='#fff3c4';ctx.beginPath();ctx.arc(sx(x),top.y0+2,9,0,7);ctx.fill();
+  ctx.fillStyle='#0b1322';ctx.font='bold 11px system-ui';ctx.fillText('↔',sx(x)-6,top.y0+6);
+  /* lectura */
+  const le=document.getElementById('v6lect');
+  if(le)le.innerHTML='x = <b>'+v6Fmt(x)+'</b> · altura f(x) = '+F.nf.replace(/t/g,'x')+' = <b style="color:var(--gold)">'+v6Fmt(fx)+'</b> · acumulado A(x) = '+F.nA+' = <b style="color:var(--ok)">'+v6Fmt(Ax)+'</b> · pendiente de A = <b style="color:#ff9f43">'+v6Fmt(fx)+'</b>';
+  const m=document.getElementById('v6escmsg');
+  if(m){
+    const r=fx/F.fmax;let t;
+    if(x<=0.001)t='👉 Arrastra la escoba (o pulsa ▶️) y mira la curva verde nacer.';
+    else if(document.getElementById('v6fsel').value==='lomo'&&x>2.05)t='📉 f va bajando, pero sigue siendo POSITIVA → A <b>sigue subiendo</b>, solo que más lento. A no baja porque f baje: baja solo si f es negativa.';
+    else if(r>0.66)t='🚀 f alta → cada empujón agrega una tira GORDA → A se dispara (tangente empinada).';
+    else if(r<0.25)t='🐢 f baja → las tiras son delgadas → A casi plana.';
+    else t='⚖️ f media → A sube a ritmo medio. La pendiente de la verde ES la altura de la amarilla.';
+    m.innerHTML=t;
+  }
+}
+function v6EscobaStop(){V6E.play=false;cancelAnimationFrame(V6E.raf);const b=document.getElementById('v6play');if(b)b.textContent='▶️ Recorrer solo'}
+function v6EscobaPlay(){
+  if(V6E.play){v6EscobaStop();return}
+  const F=v6EF();
+  if(V6E.x>=F.T-1e-6)V6E.x=0;
+  V6E.play=true;const b=document.getElementById('v6play');if(b)b.textContent='⏸️ Pausar';
+  V6E.last=performance.now();
+  const step=ts=>{
+    if(!V6E.play)return;
+    const dt=Math.min(0.1,(ts-V6E.last)/1000);V6E.last=ts;
+    const vel=+(document.getElementById('v6vel')||{}).value||1;
+    V6E.x=Math.min(F.T,V6E.x+dt*vel*F.T/6);
+    v6EscobaDraw();
+    if(V6E.x>=F.T){v6EscobaStop();return}
+    V6E.raf=requestAnimationFrame(step);
+  };
+  V6E.raf=requestAnimationFrame(step);
+}
+function v6EscobaInit(){
+  const cv=document.getElementById('v6escoba');if(!cv||V6E.init)return;V6E.init=true;
+  const setX=e=>{const r=cv.getBoundingClientRect();const px=(e.clientX-r.left)*cv.width/r.width;const F=v6EF();
+    V6E.x=Math.max(0,Math.min(F.T,(px-50)/(cv.width-68)*F.T));v6EscobaDraw();};
+  cv.addEventListener('pointerdown',e=>{v6EscobaStop();V6E.drag=true;try{cv.setPointerCapture(e.pointerId)}catch(_){}setX(e)});
+  cv.addEventListener('pointermove',e=>{if(V6E.drag)setX(e)});
+  const fin=()=>{V6E.drag=false};
+  cv.addEventListener('pointerup',fin);cv.addEventListener('pointercancel',fin);
+  V6E.x=0;v6EscobaDraw();
+  try{if(window.ResizeObserver)new ResizeObserver(()=>{if(!V6E.play)v6EscobaDraw()}).observe(cv)}catch(_){}   /* redibuja al hacerse visible (fuentes legibles en móvil) */
+}
+
+/* ------------------------------------------------------------------
+   2) BONGARD CALC (Bongard 1967; Habre & Abboud 2006: leer f vs f′)
+   ------------------------------------------------------------------ */
+let V6B={cur:'A',seed:7,resuelto:{}};
+function v6Rng(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function v6Mini(fns,a,b,mark){
+  const W=112,H=76,p=5,n=56;
+  const S=fns.map(o=>{const pts=[];for(let i=0;i<=n;i++){const x=a+(b-a)*i/n;pts.push([x,o.f(x)])}return pts});
+  let lo=0,hi=0;S.forEach(pts=>pts.forEach(([,y])=>{if(y<lo)lo=y;if(y>hi)hi=y}));
+  const pad=(hi-lo)*0.1||1;lo-=pad;hi+=pad;
+  const X=x=>p+(W-2*p)*(x-a)/(b-a),Y=y=>H-p-(H-2*p)*(y-lo)/(hi-lo);
+  let s='<svg viewBox="0 0 '+W+' '+H+'" class="v6mini" aria-hidden="true">';
+  s+='<line x1="'+p+'" y1="'+Y(0).toFixed(1)+'" x2="'+(W-p)+'" y2="'+Y(0).toFixed(1)+'" stroke="#4b5b80" stroke-width="1"/>';
+  if(mark!==undefined)s+='<line x1="'+X(mark).toFixed(1)+'" y1="'+p+'" x2="'+X(mark).toFixed(1)+'" y2="'+(H-p)+'" stroke="#8b96ad" stroke-width="1" stroke-dasharray="3 3"/>';
+  S.forEach((pts,i)=>{s+='<polyline fill="none" stroke="'+fns[i].c+'" stroke-width="2.2" stroke-linejoin="round" points="'+pts.map(([x,y])=>X(x).toFixed(1)+','+Y(y).toFixed(1)).join(' ')+'"/>'});
+  if(mark!==undefined&&fns[0].dot){const y=fns[0].f(mark);s+='<circle cx="'+X(mark).toFixed(1)+'" cy="'+Y(y).toFixed(1)+'" r="3.2" fill="#fff3c4"/>'}
+  return s+'</svg>';
+}
+function v6Pick(r,arr){return arr[Math.floor(r()*arr.length)]}
+function v6BongardGen(key,seed){
+  const r=v6Rng(seed*97+key.charCodeAt(0)),AZ='#38bdf8',NA='#ff9f43';
+  if(key==='A'){
+    const mk=()=>{
+      if(r()<0.4){const k=v6Pick(r,[-1.2,-0.8,0.8,1.2]),c=-1.2+r()*2.4,d=-1+r()*2;return{f:x=>k*(x-c)*(x-c)/2+d,df:x=>k*(x-c)}}
+      const r1=-1.6+r()*1.3,r2=0.2+r()*1.4,k=v6Pick(r,[-0.9,-0.6,0.6,0.9]),d=-1+r()*2;
+      return{f:x=>k*(x*x*x/3-(r1+r2)*x*x/2+r1*r2*x)+d,df:x=>k*(x-r1)*(x-r2)};
+    };
+    const izq=[],der=[];
+    for(let i=0;i<6;i++){const g=mk();izq.push(v6Mini([{f:g.f,c:AZ},{f:g.df,c:NA}],-2,2))}
+    for(let i=0;i<6;i++){const g=mk();der.push(v6Mini([{f:g.df,c:AZ},{f:g.f,c:NA}],-2,2))}
+    return{t:'¿Quién es la derivada de quién?',ley:'Cada cuadro tiene una curva <b style="color:#38bdf8">azul</b> y una <b style="color:#ff9f43">naranja</b>.',izq,der,
+      ops:[
+        {t:'Izquierda: la naranja queda siempre por encima de la azul',fb:'Mira bien: en varios cuadros de la izquierda la naranja pasa por debajo. Esa regla no separa los grupos.'},
+        {t:'Izquierda: la azul es la más curvada de las dos',fb:'La curvatura engaña: en la derecha también hay azules muy curvadas. Pista: busca dónde la azul se pone horizontal y mira qué hace la otra ahí.'},
+        {t:'Izquierda: la naranja vale 0 justo donde la azul tiene cima o valle → la naranja es f′ de la azul',ok:true},
+        {t:'Izquierda: las dos curvas se cortan al menos una vez',fb:'Cortarse no dice nada: f y f′ se pueden cruzar o no. Pista: busca las cimas y los valles de la azul.'}
+      ],
+      idea:'f′ mide la pendiente de f. Donde f se aplana (cima o valle), f′ vale <b>0</b>; donde f sube, f′ es <b>positiva</b>. En la derecha pasa al revés: la <b>azul</b> es la derivada de la naranja. Así se lee el gráfico de f′ en la P3 de la PEP.'};
+  }
+  if(key==='B'){
+    const vS=[1,-1,1,-1,1,-1],qS=[1,1,-1,-1,1,-1],vD=[-1,1,-1,1,1,-1],qD=[-1,1,1,-1,-1,1];
+    const mk=(sg,vs,qs)=>{const v=vs*(0.5+r()*1.5),s=sg*(0.8+r()*1.2),q=qs*(0.4+r()*1.0),c=-0.15+r()*0.3;return x=>v+s*(x-1)+q*(x-1)*(x-1)+c*Math.pow(x-1,3)};
+    const izq=[],der=[];
+    for(let i=0;i<6;i++)izq.push(v6Mini([{f:mk(1,vS[i],qS[i]),c:AZ,dot:true}],0,2.6,1));
+    for(let i=0;i<6;i++)der.push(v6Mini([{f:mk(-1,vD[i],qD[i]),c:AZ,dot:true}],0,2.6,1));
+    return{t:'¿Qué tienen en común en x = 1?',ley:'Todos son gráficos de <b>f</b>. La línea punteada marca <b>x = 1</b>.',izq,der,
+      ops:[
+        {t:'Izquierda: f(1) > 0 (el punto está sobre el eje)',fb:'No: en la izquierda hay puntos bajo el eje y en la derecha hay puntos sobre él. El VALOR de f no es la regla.'},
+        {t:'Izquierda: en x = 1 la curva va SUBIENDO (f′(1) > 0), esté arriba o abajo del eje',ok:true},
+        {t:'Izquierda: f es cóncava hacia arriba (forma de U) en x = 1',fb:'La concavidad está mezclada en ambos lados. Fíjate en la dirección: ¿sube o baja al cruzar la punteada?'},
+        {t:'Izquierda: f tiene un mínimo en x = 1',fb:'En x = 1 ninguna se aplana: ninguna tiene extremo ahí. Mira hacia dónde va la curva.'}
+      ],
+      idea:'Creciente en x=1 significa <b>f′(1) &gt; 0</b>, y eso no tiene que ver con el signo de f(1). Es la confusión «valor de f vs. valor de f′» (Habre & Abboud 2006), la más común en la lectura de gráficos.'};
+  }
+  /* C: extremos de f en x=2 leyendo el gráfico de f′ */
+  const izq=[],der=[];
+  const ks=[1,-1,1,-1,-1,1];
+  for(let i=0;i<6;i++){const k=ks[i]*(0.6+r()*0.9),a=r()*0.4,b=(r()-0.5)*0.6;izq.push(v6Mini([{f:x=>k*(x-2)*(1+a*(x-2)*(x-2)+b*(x-2)),c:'#a78bfa'}],0,4,2))}
+  const derF=[
+    (()=>{const k=0.5+r()*0.6;return x=>k*(x-2)*(x-2)})(),
+    (()=>{const k=-(0.5+r()*0.6);return x=>k*(x-2)*(x-2)})(),
+    (()=>{const k=0.4+r()*0.5,c=0.4+r()*0.8;return x=>c+k*(x-2)*(x-2)})(),
+    (()=>{const k=-(0.4+r()*0.5),c=-(0.4+r()*0.8);return x=>c+k*(x-2)*(x-2)})(),
+    (()=>{const k=0.6+r()*0.5,c=-(0.6+r()*0.6);return x=>c+k*(x-2)*(x-2)})(),
+    (()=>{const k=-(0.6+r()*0.5),c=0.6+r()*0.6;return x=>c+k*(x-2)*(x-2)})()
+  ];
+  const ord=[0,2,4,1,5,3];
+  ord.forEach(j=>der.push(v6Mini([{f:derF[j],c:'#a78bfa'}],0,4,2)));
+  return{t:'¿Dónde tiene f un máximo o mínimo en x = 2?',ley:'¡Ojo! Estos son gráficos de <b style="color:#a78bfa">f′</b> (no de f). En la <b>izquierda</b>, f tiene un extremo en x = 2; en la derecha, no.',izq,der,
+    ops:[
+      {t:'Izquierda: f′ tiene su propia cima o valle en x = 2',fb:'¡Esa es LA trampa! Una cima de f′ es un punto de inflexión de f, no un extremo. Mira la derecha: ahí f′ tiene cima o valle en x = 2 y f no tiene extremo.'},
+      {t:'Izquierda: f′ CRUZA el eje en x = 2 (cambia de signo)',ok:true},
+      {t:'Izquierda: basta con que f′(2) = 0',fb:'Casi. En la derecha hay f′ que TOCAN el 0 en x = 2 sin cruzarlo (como (x−2)²): f se aplana un instante y sigue subiendo, como x³ en 0. Sin cambio de signo no hay extremo.'},
+      {t:'Izquierda: f′ es creciente',fb:'En la izquierda hay f′ crecientes y decrecientes (máximos y mínimos de f). Mira qué pasa justo en la punteada.'}
+    ],
+    idea:'f tiene extremo donde f′ <b>cambia de signo</b>: de + a − es un máximo y de − a + es un mínimo. Que f′ valga 0 no basta, y que f′ tenga una cima no sirve. Este es el criterio de la primera derivada de la P2/P3 del Control 2.'};
+}
+function v6BongardRender(){
+  const tabs=document.getElementById('v6bgTabs'),box=document.getElementById('v6bg');if(!tabs||!box)return;
+  const nom={A:'① f o f′',B:'② crece en x=1',C:'③ extremo en x=2'};
+  tabs.innerHTML=['A','B','C'].map(k=>'<button class="'+(V6B.cur===k?'on':'')+'" onclick="V6B.cur=\''+k+'\';v6BongardRender()">'+nom[k]+(V6.bongard[k]?' ✓':'')+'</button>').join('');
+  const P=v6BongardGen(V6B.cur,V6B.seed);
+  V6B.P=P;
+  box.innerHTML='<h3 style="margin:10px 0 4px">'+P.t+'</h3><p class="small mut">'+P.ley+'</p>'+
+    '<div class="v6bg-cols"><div class="v6bg-col si"><div class="small"><b>✅ Cumplen la regla</b></div><div class="v6bg-grid">'+P.izq.join('')+'</div></div>'+
+    '<div class="v6bg-col no"><div class="small"><b>❌ No la cumplen</b></div><div class="v6bg-grid">'+P.der.join('')+'</div></div></div>'+
+    '<p class="small" style="margin-top:10px"><b>¿Cuál es la regla?</b></p>'+
+    P.ops.map((o,i)=>'<button class="opt v6bgop" onclick="v6BongardResp('+i+',this)">'+o.t+'</button>').join('')+
+    '<div class="fb" id="v6bgfb"></div>'+
+    '<div class="v6row"><button class="btn sec" onclick="V6B.seed++;v6BongardRender()">🔄 Otro set de gráficos</button></div>';
+}
+function v6BongardResp(i,btn){
+  const P=V6B.P,o=P.ops[i],fb=document.getElementById('v6bgfb');if(!o||!fb)return;
+  if(o.ok){
+    fb.className='fb ok';fb.innerHTML='✅ <b>Esa es la regla.</b> '+P.idea;
+    document.querySelectorAll('.v6bgop').forEach(b=>b.disabled=true);btn.classList.add('sel');
+    if(!V6.bongard[V6B.cur]){V6.bongard[V6B.cur]=true;v6Save();const t=document.querySelector('#v6bgTabs button.on');if(t&&!/✓/.test(t.textContent))t.textContent+=' ✓'}
+  }else{fb.className='fb no';fb.innerHTML='❌ '+o.fb+' <span class="mut">Prueba otra.</span>';btn.disabled=true}
+}
+
+/* ------------------------------------------------------------------
+   3) ESTIMACIÓN ACOTADA antes de un ítem de áreas (Estimation 180, Stadel)
+      — 1 toque, NO puntúa, NO toca BKT/cajas/XP.
+   ------------------------------------------------------------------ */
+function v6Nice(v){if(v>=10)return Math.round(v);if(v>=2)return Math.round(v*2)/2;return Math.round(v*10)/10}
+function v6EstN(it){
+  const v=it.valor_float;let h=0;for(const c of String(it.id))h=(h*31+c.charCodeAt(0))>>>0;
+  const fac=[0.5,0.7,1.5,2][h%4];
+  let N=v6Nice(v*fac);
+  if(!(N>0)||Math.abs(N-v)<0.15*v)N=v6Nice(v*2);
+  if(Math.abs(N-v)<0.15*v)N=v6Nice(v*0.5);
+  return N;
+}
+function v6Estimar(){
+  if(typeof SES==='undefined'||!SES.cola||SES.pos>=SES.cola.length)return;
+  const it=SES.cola[SES.pos];
+  if(!it||it.tema!==4||typeof it.valor_float!=='number'||!(it.valor_float>0.05))return;
+  if(it._andamio||it.sol_erronea||SES.modo||(typeof v2EsDecision==='function'&&v2EsDecision(it)))return;
+  const box=document.getElementById('v2resp');
+  if(!box||!(document.getElementById('v2open')||document.getElementById('v2opts')))return;
+  if(SES.v6est&&SES.v6est.pos===SES.pos&&SES.v6est.id===it.id)return;
+  const N=v6EstN(it);
+  SES.v6est={pos:SES.pos,id:it.id,N,apuesta:null,done:false};
+  const hijos=[...box.children];hijos.forEach(c=>{c.dataset.v6h=c.style.display||'';c.style.display='none'});
+  const d=document.createElement('div');d.id='v6est';d.className='v6est';
+  const area=/[áa]rea/i.test(it.enunciado||'');
+  d.innerHTML='<div class="small" style="color:var(--acc2);font-weight:700">🎯 Antes de calcular (1 toque, no cuenta para el puntaje)</div>'+
+    '<div style="font-size:1.15rem;margin:6px 0">¿'+(area?'El área':'El resultado')+' es <b>mayor</b> o <b>menor</b> que <b style="color:var(--gold)">'+String(N).replace('.',',')+'</b>?</div>'+
+    '<div class="v6row" style="justify-content:center"><button class="btn sec" onclick="v6Apostar(\'menor\')">📉 Menor que '+String(N).replace('.',',')+'</button>'+
+    '<button class="btn sec" onclick="v6Apostar(\'mayor\')">📈 Mayor que '+String(N).replace('.',',')+'</button>'+
+    '<button class="btn sec v6skip" onclick="v6Apostar(null)">saltar</button></div>'+
+    '<div class="small mut">Compara con un rectángulo fácil (base × altura máxima): el área real cabe dentro. Estimar primero te salva de respuestas absurdas.</div>';
+  box.insertBefore(d,box.firstChild);
+}
+function v6Apostar(a){
+  const e=SES.v6est,d=document.getElementById('v6est'),box=document.getElementById('v2resp');
+  if(!e||!d||!box)return;
+  e.apuesta=a;
+  const fb0=document.getElementById('v2fb');if(fb0&&/Escribe un número/.test(fb0.textContent)){fb0.className='fb';fb0.textContent=''}
+  [...box.children].forEach(c=>{if(c!==d&&c.dataset.v6h!==undefined){c.style.display=c.dataset.v6h;delete c.dataset.v6h}});
+  d.className='v6est v6est-min';
+  d.innerHTML=a?'🎯 Apostaste: <b>'+a+' que '+String(e.N).replace('.',',')+'</b>. Ahora calcúlalo; al confirmar ves si tu ojo acertó.':'<span class="mut">Estimación saltada.</span>';
+  const inp=document.getElementById('v2open');if(inp&&!inp.disabled)setTimeout(()=>inp.focus(),30);
+}
+function v6EstimacionFeedback(){
+  const e=SES.v6est;if(!e||e.done||!e.apuesta||e.pos!==SES.pos)return;
+  const it=SES.cola[SES.pos];if(!it||it.id!==e.id||!SES.resuelto)return;
+  const fb=document.getElementById('v2fb');if(!fb)return;
+  e.done=true;
+  const real=it.valor_float,ok=(real>e.N)===(e.apuesta==='mayor');
+  V6.estim.n++;if(ok)V6.estim.ok++;v6Save();
+  const div=document.createElement('div');div.className='small v6estfb';
+  div.innerHTML=ok?'🎯 <b>Tu ojo acertó:</b> el valor ≈ '+v6Fmt(real,3)+' sí es '+e.apuesta+' que '+String(e.N).replace('.',',')+'. ('+V6.estim.ok+'/'+V6.estim.n+' estimaciones buenas)'
+    :'🎯 <b>La estimación falló:</b> el valor ≈ '+v6Fmt(real,3)+' es '+(real>e.N?'mayor':'menor')+' que '+String(e.N).replace('.',',')+'. Antes de calcular, compara con un rectángulo (base × altura máxima): el área real siempre cabe dentro. ('+V6.estim.ok+'/'+V6.estim.n+')';
+  fb.appendChild(div);
+}
+
+/* ------------------------------------------------------------------
+   5) PREVIEW DE CONSECUENCIA en las fichas de confianza (FSRS preview)
+      Valores REALES de resolverItem/cajaVence/xpParaConf.
+   ------------------------------------------------------------------ */
+function v6LblCaja(c){return c<=1?'vuelve hoy (~20 min)':c===2?'vuelve en ~3 h':c===3?'vuelve mañana (~20 h)':'vuelve la víspera (mar 18:00)'}
+function v6Preview(it){
+  if(!it||SES.practica)return;
+  const bs=document.querySelectorAll('#v2fb .v2conf');if(bs.length!==3)return;
+  const st=V2.items[it.id],c=st?st.caja:1,sube=Math.min(4,c+1);
+  const txt=[
+    '✓ o ✗: '+v6LblCaja(1)+' · +5 XP',
+    '✓: '+v6LblCaja(sube)+' · +10 XP',
+    '✓: '+v6LblCaja(sube)+' · +15 XP · ✗ = ilusión'
+  ];
+  bs.forEach((b,i)=>{if(b.querySelector('.v6prev'))return;const s=document.createElement('span');s.className='v6prev';s.textContent=txt[i];const k=b.querySelector('kbd');b.insertBefore(s,k||null)});
+  const p=document.querySelector('#v2fb p.small');
+  if(p&&!p.querySelector('.v6why'))p.insertAdjacentHTML('beforeend',' <span class="v6why mut">· cada ficha dice cuándo vuelve el ítem</span>');
+}
+
+/* ------------------------------------------------------------------
+   6) RACHA SIN CULPA: días seguidos con ≥1 acción + 1 escudo automático
+      (se recarga solo 5 días después de usarse). Se calcula de los logs:
+      no se guarda nada nuevo ni se toca V2.rachaDias.
+   ------------------------------------------------------------------ */
+function v6DiaKey(d){d=new Date(d);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function v6DiasActivos(){
+  const s=new Set();
+  (V2.logs||[]).forEach(l=>{if(l&&l.ts)s.add(v6DiaKey(l.ts))});
+  if(V2.ultimaSesion){const t=Date.parse(V2.ultimaSesion);if(!isNaN(t))s.add(v6DiaKey(t))}
+  return s;
+}
+function v6Racha(){
+  const act=v6DiasActivos(),hoy=v6DiaKey(Date.now());
+  const out={racha:0,escudo:1,recargaEn:0,protegido:null,roto:null,hoy:act.has(hoy),dias:act.size,mejor:0};
+  if(!act.size)return out;
+  const first=[...act].sort()[0];
+  let d=new Date(first+'T12:00:00'),racha=0,escudo=1,usado=null,mejor=0;
+  const fin=new Date(hoy+'T12:00:00');
+  while(d<fin){
+    const k=v6DiaKey(d);
+    if(escudo<1&&usado&&(d-usado)/864e5>=5)escudo=1;
+    if(act.has(k))racha++;
+    else if(escudo>0&&racha>0){escudo--;usado=new Date(d);out.protegido=k}
+    else if(racha>0){out.roto=k;racha=0}
+    mejor=Math.max(mejor,racha);
+    d=new Date(d.getTime()+864e5);
+  }
+  if(escudo<1&&usado&&(fin-usado)/864e5>=5)escudo=1;
+  if(out.hoy)racha++;
+  out.racha=racha;out.escudo=escudo;out.mejor=Math.max(mejor,racha);
+  out.recargaEn=escudo<1&&usado?Math.max(1,5-Math.floor((fin-usado)/864e5)):0;
+  return out;
+}
+function v6RenderRacha(){
+  const el=document.getElementById('v6racha');if(!el)return;
+  const R=v6Racha(),ayer=v6DiaKey(Date.now()-864e5);
+  let h='🔥 Racha: <b>'+R.racha+' '+(R.racha===1?'día seguido':'días seguidos')+'</b> · '+(R.escudo?'🛡️ escudo listo':'🛡️ escudo recargándose ('+R.recargaEn+' '+(R.recargaEn===1?'día':'días')+')');
+  if(R.protegido===ayer&&!R.hoy)h+='<br><span class="mut">🛡️ El escudo cuidó tu racha ayer. Hoy basta 1 turno corto.</span>';
+  else if(R.roto&&!R.hoy&&R.racha===0&&R.dias>0)h+='<br><span class="mut">⚓ El barco volvió a atracar. Seguimos: un turno hoy y la racha vuelve a correr.</span>';
+  else if(!R.dias)h+='<br><span class="mut">Cualquier turno, incluso de 5 min, enciende la racha.</span>';
+  el.innerHTML=h;
+}
+/* CTA de identidad: «Zarpar hoy» si aún no hay turno hoy */
+function v6CTA(){
+  const cta=document.querySelector('.sa-cta');if(!cta||!cta.firstChild||cta.firstChild.nodeType!==3)return;
+  const hecho=V2.ultimaSesion===new Date().toDateString();
+  if(cta.firstChild.textContent==='⚓ ZARPAR AL TURNO '&&!hecho)cta.firstChild.textContent='⚓ ZARPAR HOY ';
+}
+
+/* ------------------------------------------------------------------
+   8) FARO MASCOTA (soft accountability, sin culpa)
+   ------------------------------------------------------------------ */
+function v6RenderFaro(){
+  const el=document.getElementById('v6faro');if(!el)return;
+  const h=new Date().getHours(),R=v6Racha(),hecho=V2.ultimaSesion===new Date().toDateString();
+  const exam=typeof V2_EXAM==='number'?V2_EXAM:0,ahora=Date.now();
+  let m;
+  if(exam&&ahora>=exam)m='Zarpaste. Pase lo que pase, el faro queda encendido para la próxima travesía.';
+  else if(typeof esVispera==='function'&&esVispera())m=h<20?'Víspera: solo tus errores y la caja 4. El faro alumbra lo que ya sabes.':'Mañana zarpas. Lo que entrenaste ya está a bordo: ahora toca dormir, capitán.';
+  else if(h<6)m='El faro vela por ti. A esta hora lo que estudiaste se consolida durmiendo.';
+  else if(R.roto&&!R.hoy&&R.racha===0&&R.dias>0)m='El barco puede volver a atracar siempre. Aquí nadie lleva la cuenta de los días perdidos.';
+  else if(h<12)m=hecho?'Turno hecho antes del mediodía. El faro te ve, capitán.':'El faro está encendido, capitán. Un turno temprano y el día ya cuenta.';
+  else if(h<19)m=hecho?'Carga asegurada hoy. Si te sobra energía, un turno corto de vencidos al atardecer.':'El barco puede volver a atracar siempre. 25 minutos bastan (y 5 también cuentan).';
+  else m=hecho?'Buen turno. Ahora a descansar: el sueño ancla lo de hoy.':'Aún hay luz en el faro. Un turno de 5 o 15 minutos también es zarpar.';
+  el.innerHTML='<span class="v6faro-i" aria-hidden="true">🗼</span><span class="v6faro-t"><b>El faro:</b> «'+m+'»</span>';
+}
+
+/* ------------------------------------------------------------------
+   7) WRAPPED: slide del turno al cierre + «📊 Mi campaña» en la Pizarra
+   ------------------------------------------------------------------ */
+function v6CountUp(root){
+  root.querySelectorAll('[data-v6n]').forEach(el=>{
+    const fin=+el.dataset.v6n,suf=el.dataset.v6s||'';
+    if(V6_RM||!isFinite(fin)){el.textContent=fin+suf;return}
+    const t0=performance.now(),dur=900;
+    const st=ts=>{const k=Math.min(1,(ts-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=Math.round(fin*e)+suf;if(k<1)requestAnimationFrame(st)};
+    requestAnimationFrame(st);
+  });
+}
+function v6MinutosCampana(){return Math.round((V2.logs||[]).reduce((a,l)=>a+Math.min(300000,Math.max(0,l.lat||0)),0)/60000)}
+function v6ErroresSuperados(){return Object.values(V2.errores||{}).filter(e=>(e.visto_ok||0)>=1).length}
+function v6WrappedTurno(){
+  const d=document.getElementById('v2res');if(!d||d.querySelector('.v6wrapped'))return;
+  const dur=Math.max(1,Math.round((Date.now()-SES.start)/60000));
+  const R=v6Racha();
+  const pIni=SES.pAntes||{};let top=null,dl=0;
+  KCS.forEach(k=>{const a=(k in pIni)?pIni[k]:0.2,dd=pDom(k)-a;if(dd>dl){dl=dd;top=k}});
+  V6.turnos.push({ts:Date.now(),dur,ok:SES.ok,n:SES.cola.length});if(V6.turnos.length>200)V6.turnos=V6.turnos.slice(-200);v6Save();
+  const box=document.createElement('div');box.className='card v6wrapped';
+  box.innerHTML='<div class="v6w-kick">📼 TU TURNO EN NÚMEROS</div>'+
+    '<div class="v6w-grid">'+
+      '<div class="v6w-cell"><div class="v6big" data-v6n="'+dur+'" data-v6s=" min">0</div><div class="small mut">de turno</div></div>'+
+      '<div class="v6w-cell"><div class="v6big" style="color:var(--gold)" data-v6n="'+R.racha+'">0</div><div class="small mut">🔥 '+(R.racha===1?'día seguido':'días seguidos')+' (mejor: '+R.mejor+')</div></div>'+
+      (top?'<div class="v6w-cell"><div class="v6big" style="color:var(--acc)" data-v6n="'+Math.round(dl*100)+'" data-v6s=" pts">0</div><div class="small mut">'+iconKC(top)+' '+nomKC(top)+' (la que más subió)</div></div>':'')+
+      '<div class="v6w-cell"><div class="v6big" style="color:var(--ok)" data-v6n="'+v6ErroresSuperados()+'">0</div><div class="small mut">🎴 errores superados en total</div></div>'+
+      (v6MinutosCampana()>0?'<div class="v6w-cell"><div class="v6big" data-v6n="'+v6MinutosCampana()+'" data-v6s=" min">0</div><div class="small mut">⏱️ pensando en toda la campaña</div></div>':'')+
+    '</div>'+
+    '<button class="btn sec" onclick="v6Campana()">📊 Ver mi campaña completa</button>';
+  d.appendChild(box);v6CountUp(box);
+}
+function v6Campana(){
+  const old=document.getElementById('v6camp');if(old)old.remove();
+  const logs=V2.logs||[],n=logs.length,ok=logs.filter(l=>l.ok).length,R=v6Racha();
+  let dn=0,dok=0;KCS.forEach(k=>{const s=V2.kc[k]||{};dn+=s.n_dem||0;dok+=s.n_dem_ok||0});
+  const sup=Object.entries(V2.errores||{}).filter(([,e])=>(e.visto_ok||0)>=1);
+  const conErr=Object.entries(V2.errores||{}).filter(([,e])=>e.n>0).length;
+  const dom=typeof habilidadesDominadas==='function'?habilidadesDominadas():0;
+  const rango=typeof rangoV3==='function'?(RANGOS_V3[rangoV3()]||'Grumete'):'Grumete';
+  const slides=[
+    {k:'⚓ TU CAMPAÑA',big:'<span data-v6n="'+(V2.sesionesHechas||0)+'">0</span>',sub:(V2.sesionesHechas===1?'turno completado':'turnos completados'),
+     extra:'🔥 Racha: <b>'+R.racha+'</b> '+(R.racha===1?'día seguido':'días seguidos')+' · mejor: <b>'+R.mejor+'</b> · días con turno: <b>'+R.dias+'</b><br>'+(R.escudo?'🛡️ Escudo listo':'🛡️ Escudo recargándose')},
+    {k:'📦 CONTENEDORES MOVIDOS',big:'<span data-v6n="'+n+'">0</span>',sub:'ítems resueltos',
+     extra:'✅ <b>'+ok+'</b> aciertos · precisión '+(n?Math.round(100*ok/n):0)+' % · ⏱️ '+v6MinutosCampana()+' min pensando'+(V6.estim.n?'<br>🎯 Estimaciones: '+V6.estim.ok+'/'+V6.estim.n:'')},
+    {k:'🎴 ERRORES SUPERADOS',big:'<span data-v6n="'+sup.length+'">0</span>',sub:'de '+conErr+' familias de error que aparecieron',
+     extra:sup.length?sup.slice(0,3).map(([id])=>'✓ '+((ERRORES[id]&&ERRORES[id].nombre)||id)).join('<br>'):'Aún ninguno. Cada error que corrijas con su gemelo queda como carta en la bitácora.'},
+    {k:'🧠 PRECISIÓN DEMORADA',big:dn?'<span data-v6n="'+Math.round(100*dok/dn)+'" data-v6s=" %">0</span>':'—',sub:dn?(dok+' de '+dn+' recuerdos tras ≥12 h'):'aún sin datos',
+     extra:'Es lo que recordaste después de ≥12 horas, <b>la cifra que mejor predice el miércoles</b> (Roediger &amp; Karpicke 2006).'+(dn?'':' Nace mañana, cuando vuelvan tus ítems de hoy.')},
+    {k:'🏗️ TU PUERTO',big:'<span data-v6n="'+dom+'">0</span><span style="font-size:1.4rem">/20</span>',sub:'habilidades dominadas (≥3 aciertos seguidos)',
+     extra:'🎖️ Rango: <b>'+rango+'</b> · ⭐ '+(V2.xp||0)+' XP<br>El puerto crece con cada grúa que enciendes.'}
+  ];
+  const ov=document.createElement('div');ov.id='v6camp';ov.className='v6camp';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','Mi campaña');
+  ov.innerHTML='<div class="v6camp-box"><button class="v6camp-x" aria-label="cerrar" onclick="v6CampCerrar()">✕</button><div id="v6campSl"></div>'+
+    '<div class="v6camp-nav"><button class="btn sec" id="v6campPrev" onclick="v6CampIr(-1)">←</button><div class="v6camp-dots" id="v6campDots"></div><button class="btn" id="v6campNext" onclick="v6CampIr(1)">→</button></div></div>';
+  document.body.appendChild(ov);
+  ov.addEventListener('pointerdown',e=>{if(e.target===ov)v6CampCerrar()});
+  ov._sl=slides;ov._i=0;v6CampPaint();
+  document.addEventListener('keydown',v6CampKey);
+  const nx=document.getElementById('v6campNext');if(nx)nx.focus();
+}
+function v6CampPaint(){
+  const ov=document.getElementById('v6camp');if(!ov)return;const s=ov._sl[ov._i];
+  const sl=document.getElementById('v6campSl');
+  sl.innerHTML='<div class="v6camp-sl"><div class="v6w-kick">'+s.k+'</div><div class="v6big v6huge">'+s.big+'</div><div class="mut">'+s.sub+'</div><div class="small v6camp-ex">'+s.extra+'</div></div>';
+  v6CountUp(sl);
+  document.getElementById('v6campDots').innerHTML=ov._sl.map((_,i)=>'<span class="'+(i===ov._i?'on':'')+'"></span>').join('');
+  document.getElementById('v6campPrev').disabled=ov._i===0;
+  const nx=document.getElementById('v6campNext');nx.textContent=ov._i===ov._sl.length-1?'Cerrar ✓':'→';
+}
+function v6CampIr(d){const ov=document.getElementById('v6camp');if(!ov)return;const j=ov._i+d;if(j>=ov._sl.length){v6CampCerrar();return}if(j<0)return;ov._i=j;v6CampPaint()}
+function v6CampCerrar(){const ov=document.getElementById('v6camp');if(ov)ov.remove();document.removeEventListener('keydown',v6CampKey)}
+function v6CampKey(e){if(e.key==='Escape')v6CampCerrar();else if(e.key==='ArrowRight'){e.preventDefault();v6CampIr(1)}else if(e.key==='ArrowLeft'){e.preventDefault();v6CampIr(-1)}}
+
+/* ------------------------------------------------------------------
+   4) PRUEBAS SIN PALABRAS (Nelsen): círculo que se desenrolla + impares
+   ------------------------------------------------------------------ */
+const V6C={t:0,raf:0};
+function v6Circ(t){
+  V6C.t=t;const svg=document.getElementById('v6circ');if(!svg)return;
+  const R=45,n=9,cx=160,cy=72,base=212,e=t<0.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+  let s='';
+  for(let i=0;i<n;i++){
+    const r=(i+0.5)*R/n,Lr=2*Math.PI*r;
+    const ax=cx,ay=(cy+r)*(1-e)+(base-(R-r))*e;
+    const col='hsl('+(195+i*7)+',85%,'+(48+i*3)+'%)';
+    if(e>0.995){s+='<line x1="'+(ax-Lr/2).toFixed(1)+'" y1="'+ay.toFixed(1)+'" x2="'+(ax+Lr/2).toFixed(1)+'" y2="'+ay.toFixed(1)+'" stroke="'+col+'" stroke-width="'+(R/n*0.92).toFixed(2)+'"/>';continue}
+    const rho=r/(1-e),phi=Math.PI*(1-e),pts=[];
+    for(let k=0;k<=72;k++){const th=-phi+2*phi*k/72;pts.push((ax+rho*Math.sin(th)).toFixed(1)+','+(ay-rho+rho*Math.cos(th)).toFixed(1))}
+    s+='<polyline fill="none" stroke="'+col+'" stroke-width="'+(R/n*0.92).toFixed(2)+'" points="'+pts.join(' ')+'"/>';
+  }
+  if(e>0.05)s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="none" stroke="#4b5b80" stroke-dasharray="4 4"/><text x="'+cx+'" y="'+(cy+4)+'" fill="#8b96ad" font-size="11" text-anchor="middle">el círculo era así</text>';
+  if(e>0.95){
+    const hb=Math.PI*R,yb=base+R/n/2,yt=base-R+R/n/2;
+    s+='<polygon points="'+(cx-hb)+','+yb+' '+(cx+hb)+','+yb+' '+cx+','+yt+'" fill="none" stroke="#fbbf24" stroke-width="1.6" stroke-dasharray="4 3"/>';
+    s+='<text x="'+cx+'" y="'+(yb+14)+'" fill="#fbbf24" font-size="12" text-anchor="middle">base = 2πr</text>';
+    s+='<line x1="'+(cx+hb*0.62)+'" y1="'+yt+'" x2="'+(cx+hb*0.62)+'" y2="'+yb+'" stroke="#fbbf24" stroke-width="1"/><text x="'+(cx+hb*0.62+4)+'" y="'+(yt-4)+'" fill="#fbbf24" font-size="12">altura = r</text>';
+  }else{
+    s+='<text x="'+cx+'" y="16" fill="#8b96ad" font-size="12" text-anchor="middle">círculo de radio r</text>';
+  }
+  svg.innerHTML=s;
+  const sl=document.getElementById('v6circT');if(sl&&+sl.value!==t)sl.value=t;
+  const tx=document.getElementById('v6circTxt');
+  if(tx)tx.innerHTML=e<0.04?'Un círculo de radio r está hecho de <b>anillos delgados</b>. Desenróllalos…'
+    :e<0.95?'Corta cada anillo por abajo y estíralo. Un anillo de radio ρ mide <b>2πρ</b> de largo: los de afuera son más largos.'
+    :'Los anillos estirados forman un <b>triángulo</b> de base 2πr y altura r: Área = ½·2πr·r = <b>πr²</b>. Sumar anillos de largo 2πρ y grosor dρ ES integrar: <b>∫₀ʳ 2πρ dρ = πr²</b>.';
+}
+function v6CircAnim(to){
+  cancelAnimationFrame(V6C.raf);
+  if(V6_RM){v6Circ(to);return}
+  const from=V6C.t,t0=performance.now(),dur=1100;
+  const st=ts=>{const k=Math.min(1,(ts-t0)/dur);v6Circ(from+(to-from)*k);if(k<1)V6C.raf=requestAnimationFrame(st)};
+  V6C.raf=requestAnimationFrame(st);
+}
+function v6CircPaso(){v6CircAnim(V6C.t<0.45?0.5:1)}
+let V6I=1;
+function v6ImpPaso(mas){
+  V6I=mas?Math.min(5,V6I+1):1;if(mas&&V6I===5&&document.getElementById('v6impTxt').dataset.full==='1')V6I=1;
+  const svg=document.getElementById('v6imp');if(!svg)return;
+  const c=40,o=15,cols=['#38bdf8','#34d399','#fbbf24','#ff9f43','#a78bfa'];let s='';
+  for(let L=0;L<V6I;L++)for(let i=0;i<=L;i++)for(let j=0;j<=L;j++){
+    if(Math.max(i,j)!==L)continue;
+    s+='<rect class="'+(L===V6I-1&&mas?'v6pop':'')+'" x="'+(o+j*c+1)+'" y="'+(o+(4-i)*c+1)+'" width="'+(c-2)+'" height="'+(c-2)+'" rx="4" fill="'+cols[L]+'" opacity=".9"/>';
+  }
+  svg.innerHTML=s;
+  const imp=[];for(let k=1;k<=V6I;k++)imp.push(2*k-1);
+  const tx=document.getElementById('v6impTxt');
+  tx.dataset.full=V6I===5?'1':'0';
+  tx.innerHTML=imp.join(' + ')+' = <b>'+(V6I*V6I)+' = '+V6I+'²</b>'+(V6I===5?'<br>Cada L agrega <b>2n − 1</b> bloques: lo que le falta a (n−1)² para llegar a n². Es la versión en bloques de <b>∫₀ⁿ 2x dx = n²</b>: la L es la «tira» que agrega la derivada de n² (que es 2n). <span class="mut">(Pulsa otra vez para reiniciar.)</span>':' <span class="mut">← ¿qué forma tiene lo que agregas?</span>');
+}
+
+/* ------------------------------------------------------------------
+   9) TECLADO MATEMÁTICO MÓVIL (barra de símbolos bajo el input del turno)
+      Inserta texto que el parser YA entiende (π, √(, ^, ln(, e^( ).
+   ------------------------------------------------------------------ */
+const V6KB=[['π','π'],['√','√('],['x²','^2'],['x³','^3'],['xⁿ','^('],['/','/'],['−','-'],['(','('],[')',')'],['ln','ln('],['eˣ','e^('],['⌫','BS']];
+function v6KbHtml(){return '<div class="v6kb" role="toolbar" aria-label="Símbolos matemáticos">'+V6KB.map(([l,v])=>'<button type="button" tabindex="-1" data-ins="'+v+'" onpointerdown="event.preventDefault()" onclick="v6Ins(this.dataset.ins)">'+l+'</button>').join('')+'</div>'}
+function v6Ins(v){
+  const inp=document.getElementById('v2open');if(!inp||inp.disabled)return;
+  const a=inp.selectionStart!=null?inp.selectionStart:inp.value.length,b=inp.selectionEnd!=null?inp.selectionEnd:a;
+  if(v==='BS'){if(a===b&&a>0){inp.value=inp.value.slice(0,a-1)+inp.value.slice(b);inp.setSelectionRange(a-1,a-1)}else{inp.value=inp.value.slice(0,a)+inp.value.slice(b);inp.setSelectionRange(a,a)}}
+  else{inp.value=inp.value.slice(0,a)+v+inp.value.slice(b);const p=a+v.length;inp.setSelectionRange(p,p)}
+  inp.dispatchEvent(new Event('input',{bubbles:true}));
+  inp.focus({preventScroll:true});
+}
+
+/* ------------------------------------------------------------------
+   10) TONO THOMPSON (Calculus Made Easy, 1910): una línea humana por tema
+   ------------------------------------------------------------------ */
+const V6_THOMPSON={
+  t1:'«Lo que un tonto puede hacer, otro también.» El ∫ es solo una S alargada que significa <b>«la suma de»</b>. Nada más que eso. Sin terrores preliminares.',
+  t2:'El TFC suena solemne, pero dice algo de sentido común: si sabes a qué ritmo entra la carga, sabes cuánto se acumuló. Y al revés.',
+  t3:'Thompson llamaba a la sustitución <b>«un truco útil»</b> (a useful dodge). No es elegante, es práctica: renombra lo feo, integra lo fácil y devuelve el nombre.',
+  t4:'Área entre curvas = la de arriba menos la de abajo, sumada en tiras delgadas. Dibuja antes de calcular: el dibujo hace la mitad del trabajo.',
+  t5:'La cadena es derivar de afuera hacia adentro y multiplicar. Si te pierdes, pregúntate solo esto: <b>¿qué está dentro de qué?</b>',
+  t6:'Una cima es el lugar donde dejaste de subir: f′ pasa de + a −. Todo lo demás es llevar bien la cuenta de los signos.'
+};
+function v6Thompson(){
+  Object.entries(V6_THOMPSON).forEach(([t,txt])=>{
+    const sec=document.getElementById('pg-'+t);if(!sec||sec.querySelector('.v6thompson'))return;
+    const d=document.createElement('div');d.className='v6thompson';d.innerHTML='🎩 <b>Thompson dice:</b> '+txt;
+    const st=sec.querySelector('.story');if(st)st.parentNode.insertBefore(d,st.nextSibling);else sec.insertBefore(d,sec.firstChild);
+  });
+}
+
+/* ------------------------------------------------------------------
+   ENVOLTORIOS (wrappers) — llaman SIEMPRE al original primero; cualquier
+   fallo del añadido queda en try/catch y no corta el flujo del turno.
+   ------------------------------------------------------------------ */
+(function v6Wrap(){
+  if(typeof v2Show==='function'){const o=v2Show;v2Show=function(){const r=o.apply(this,arguments);try{v6Estimar()}catch(e){}return r}}
+  if(typeof v2AskConfianza==='function'){const o=v2AskConfianza;v2AskConfianza=function(i,it){const r=o.apply(this,arguments);try{v6Preview(it)}catch(e){}return r}}
+  if(typeof v2Confirmar==='function'){const o=v2Confirmar;v2Confirmar=function(){const r=o.apply(this,arguments);try{v6EstimacionFeedback()}catch(e){}return r}}
+  if(typeof v2Fin==='function'){const o=v2Fin;v2Fin=function(){const r=o.apply(this,arguments);try{v6WrappedTurno()}catch(e){}return r}}
+  if(typeof v2HtmlRespuesta==='function'){const o=v2HtmlRespuesta;v2HtmlRespuesta=function(){const h=o.apply(this,arguments);try{if(typeof h==='string'&&h.indexOf('id="v2open"')>=0)return h+v6KbHtml()}catch(e){}return h}}
+  if(typeof renderSiguienteAccion==='function'){const o=renderSiguienteAccion;renderSiguienteAccion=function(){const r=o.apply(this,arguments);try{v6CTA();v6RenderRacha();v6RenderFaro()}catch(e){}return r}}
+})();
+function v6Init(){
+  try{v6EscobaInit()}catch(e){}
+  try{v6BongardRender()}catch(e){}
+  try{v6Circ(0);v6ImpPaso(0)}catch(e){}
+  try{v6Thompson()}catch(e){}
+  try{v6CTA();v6RenderRacha();v6RenderFaro()}catch(e){}
+}
+document.addEventListener('DOMContentLoaded',()=>setTimeout(v6Init,120));
 
 /* quests de la misión */
 function qd(el,id){if(el.classList.toggle('done')){markDone(id)}else{delete ST.done[id];save()}}
