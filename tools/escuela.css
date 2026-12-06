@@ -1,0 +1,69 @@
+/* ===== MODO ESCUELA 🎓 (v12) — usa las variables de tema de la guía ===== */
+.esc-hero{background:linear-gradient(135deg,#101c36,#14203a);border:1px solid #2c3c66;border-radius:14px;padding:16px;margin:12px 0}
+.esc-hero h2{font-size:1.3rem;margin-bottom:6px}
+.esc-bar,.esc-dom{display:block;height:7px;background:#1a2440;border-radius:6px;overflow:hidden;margin-top:6px}
+.esc-bar i,.esc-dom i{display:block;height:100%;background:linear-gradient(90deg,var(--ok),var(--acc));transition:width .4s}
+.esc-dom{height:5px;margin-top:8px}
+.esc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.esc-card{display:flex;flex-direction:column;gap:4px;text-align:left;background:var(--card2);border:1px solid #2c3c66;border-radius:12px;padding:12px;color:var(--ink);cursor:pointer;font:inherit;transition:transform .1s,border-color .2s}
+.esc-card:hover{transform:translateY(-2px);border-color:var(--acc)}
+.esc-card.pep{border-color:var(--gold);box-shadow:0 0 0 1px rgba(251,191,36,.25)}
+.esc-ci{font-size:1.4rem}
+.esc-badges{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.esc-b{display:inline-block;font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:10px;background:#1e2a4a;color:var(--mut)}
+.esc-b.pep{background:rgba(251,191,36,.15);color:var(--gold);border:1px solid rgba(251,191,36,.4)}
+.esc-b.ok{background:rgba(52,211,153,.12);color:var(--ok)}
+.esc-lec h2{font-size:1.35rem;margin:8px 0 6px}
+.esc-lec h3{font-size:1rem;margin:10px 0 6px;color:var(--acc2)}
+.esc-lec p{margin:6px 0}
+.esc-back{margin:4px 0 8px}
+.esc-head{background:var(--card);border:1px solid #223052;border-radius:14px;padding:14px 16px;margin:8px 0}
+.esc-resumen{font-family:'Cambria Math','STIX Two Math',Georgia,serif;font-size:1.08rem;background:#0c1322;border-left:3px solid var(--gold);padding:8px 12px;border-radius:0 8px 8px 0}
+.esc-regla{font-size:1.12rem}
+.esc-tabla{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px}
+.esc-tabla .f{margin:0}
+.esc-nota{background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.3);border-radius:8px;padding:8px 10px}
+.esc-ej summary{color:var(--ink)}
+.esc-ej[open] summary{color:var(--acc)}
+.esc-enun{font-family:'Cambria Math','STIX Two Math',Georgia,serif;font-size:1.15rem;font-weight:700;margin:6px 0 8px}
+.esc-tutbar{margin:4px 0 6px}
+.esc-tutbtn{padding:6px 12px;font-size:.8rem}
+ol.esc-pasos{list-style:none;margin:6px 0;padding:0;counter-reset:none}
+.esc-paso{border-left:2px solid #2c3c66;margin:0 0 10px 10px;padding:0 0 0 14px;position:relative}
+.esc-r{font-weight:700;font-size:.86rem;color:var(--acc2);display:flex;align-items:center;gap:8px}
+.esc-n{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;border-radius:50%;background:var(--acc);color:#04121f;font-size:.75rem;font-weight:900;margin-left:-26px}
+.esc-m{margin:5px 0 3px}
+.esc-w{font-size:.85rem;color:var(--mut);margin-top:2px}
+.esc-w b{color:var(--ink)}
+.esc-res{background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.35);border-radius:8px;padding:8px 12px;margin-top:6px;font-family:'Cambria Math','STIX Two Math',Georgia,serif}
+.esc-sympy{font-family:system-ui,sans-serif;font-size:.68rem;color:var(--ok);border:1px solid rgba(52,211,153,.4);border-radius:8px;padding:1px 6px;margin-left:6px;white-space:nowrap}
+.esc-ej.tut .oculto{display:none}
+.esc-m-code{display:inline-block;font-size:.72rem;font-weight:800;padding:1px 7px;border-radius:8px;background:rgba(248,113,113,.15);color:var(--bad);border:1px solid rgba(248,113,113,.4)}
+.esc-errs ul{margin:4px 0 0 20px}
+.esc-errs li{margin:6px 0}
+.esc-cta{text-align:center;border-color:var(--warn)}
+.esc-cta .btn{margin:4px}
+/* enseñar al fallar */
+.esc-pq{margin:10px 0}
+.esc-pqbtn{background:linear-gradient(90deg,var(--gold),#f59e0b);color:#221500;width:100%;font-size:.95rem}
+.esc-pqcard{background:var(--bg2);border:1px solid var(--gold);border-radius:12px;padding:12px 14px;margin-top:8px;color:var(--ink);font-size:.92rem}
+.esc-pqsec{margin:4px 0 12px}
+.esc-pqsec p{margin:4px 0}
+.esc-pqerr{background:rgba(248,113,113,.08);border:1px solid rgba(248,113,113,.35);border-radius:8px;padding:8px 10px}
+/* lección flotante (durante un turno) */
+#escModal{display:none;position:fixed;inset:0;z-index:9000;background:rgba(4,8,16,.82);backdrop-filter:blur(3px);padding:18px 10px;overflow:hidden}
+#escModal.on{display:block}
+.esc-mbox{position:relative;max-width:880px;height:100%;margin:0 auto;overflow-y:auto;background:var(--bg);border:1px solid #2c3c66;border-radius:16px;padding:14px 16px 30px}
+.esc-mx{position:sticky;top:0;float:right;z-index:2;background:var(--card2);color:var(--ink);border:1px solid #2c3c66;border-radius:50%;width:36px;height:36px;font-size:1rem;cursor:pointer}
+body.esc-noscroll{overflow:hidden}
+.esc-pizcta{margin-top:8px}
+.esc-link{display:block;background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.35);border-radius:10px;padding:8px 12px;margin:10px 0;font-size:.9rem;cursor:pointer;color:var(--ink);text-align:left;width:100%;font-family:inherit}
+.esc-link:hover{border-color:var(--gold)}
+@media (max-width:600px){
+  .esc-grid{grid-template-columns:1fr}
+  .esc-lec h2{font-size:1.15rem}
+  .esc-paso{margin-left:8px;padding-left:12px}
+  .esc-m{font-size:.98rem}
+  #escModal{padding:6px 4px}
+  .esc-mbox{padding:10px 10px 24px}
+}
