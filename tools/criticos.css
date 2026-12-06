@@ -1,0 +1,46 @@
+/* ===== v13 · Lecciones CÓMO: criterios máx/mín + lectura gráfica de t′ (aditivo) ===== */
+.cm-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 4px}
+.cm-chip{display:inline-block;font-size:.72rem;font-weight:800;padding:3px 9px;border-radius:10px;background:rgba(244,114,182,.14);color:var(--t6);border:1px solid rgba(244,114,182,.4)}
+.cm-chip.pep{background:rgba(251,191,36,.15);color:var(--gold);border-color:rgba(251,191,36,.45)}
+.cm-modelo{background:#0c1322;border:1px dashed var(--gold);border-radius:10px;padding:10px 14px;margin:10px 0;font-size:.95rem}
+.cm-modelo b.t{display:block;color:var(--gold);margin-bottom:4px}
+.cm-why{font-size:.86rem;color:var(--mut);display:block;margin-top:2px}
+.cm-why b{color:var(--ink)}
+.tsig td.cero{color:var(--gold);font-weight:800}
+.tsig td.prueba{color:var(--mut);font-size:.85rem}
+.tsig td.ext{font-weight:800;color:var(--gold)}
+.cm-nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
+.cm-tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.cm-cmp{border-collapse:collapse;width:100%;font-size:.92rem;margin:6px 0}
+.cm-cmp th,.cm-cmp td{border:1px solid #2c3c66;padding:6px 8px;text-align:left;vertical-align:top}
+.cm-cmp th{background:#14203b;color:var(--acc)}
+/* índice de la Escuela */
+.cm-idx{border-left:4px solid var(--t6)}
+.cm-idx h2{font-size:1.1rem;margin-bottom:6px}
+/* gráfico interactivo de t′ */
+.cmg-box{margin:8px 0 4px}
+.cmg-tg{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px}
+.cmg-tg button{font:inherit;font-size:.8rem;font-weight:700;padding:5px 10px;border-radius:9px;border:1px solid #2c3c66;background:var(--card2);color:var(--mut);cursor:pointer}
+.cmg-tg button[aria-pressed="true"]{color:#04121f;background:var(--acc);border-color:var(--acc)}
+.cmg-tg button[data-t="pos"][aria-pressed="true"]{background:var(--ok);border-color:var(--ok)}
+.cmg-tg button[data-t="neg"][aria-pressed="true"]{background:var(--bad);border-color:var(--bad);color:#fff}
+.cmg-tg button[data-t="ext"][aria-pressed="true"]{background:var(--gold);border-color:var(--gold)}
+.cmg-svg{width:100%;max-width:560px;display:block;margin:0 auto;background:#0b1426;border:1px solid #1e3a5f;border-radius:12px;touch-action:pan-y;cursor:crosshair;user-select:none;-webkit-user-select:none}
+.cmg-svg.t{margin-top:6px;border-color:#3b2a52}
+.cmg-svg .cm-pos{fill:#34d399;opacity:0;transition:opacity .25s}
+.cmg-svg .cm-neg{fill:#f87171;opacity:0;transition:opacity .25s}
+.cmg-svg.sh-pos .cm-pos{opacity:.30}
+.cmg-svg.sh-neg .cm-neg{opacity:.30}
+.cmg-svg .cm-ext{opacity:0;transition:opacity .25s}
+.cmg-svg.sh-ext .cm-ext{opacity:1}
+.cmg-read{max-width:560px;margin:6px auto 0;font-size:.92rem;background:var(--bg2);border:1px solid #223052;border-radius:9px;padding:7px 10px;min-height:2.4em}
+.cmg-read .pos{color:var(--ok);font-weight:800}
+.cmg-read .neg{color:var(--bad);font-weight:800}
+.cmg-read .zer{color:var(--gold);font-weight:800}
+.cmg-sl{display:flex;align-items:center;gap:8px;max-width:560px;margin:6px auto 0;font-size:.85rem;color:var(--mut)}
+.cmg-sl input{flex:1}
+@media (max-width:560px){
+  .tsig{font-size:.86rem}
+  .tsig th,.tsig td{padding:5px 5px}
+  .cmg-tg button{font-size:.74rem;padding:5px 8px}
+}
