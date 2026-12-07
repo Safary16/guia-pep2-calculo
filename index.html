@@ -1083,6 +1083,28 @@ const TUTOR_URL = 'https://t.me/SafaryPro_bot';
       <button class="opt" onclick="opt(this,2)">−364/3</button>
       <div class="fb"></div></div>
   </div>
+  <div class="card">
+    <h2>🧰 Repaso Express: POR PARTES y FRACCIONES PARCIALES</h2>
+    <div class="story"><span class="emoji">🎯</span> <b>¡En el temario!</b> En la última clase (26-nov) el PPT abrió con «TEMAS ESTUDIO: <b>Métodos de Integración · Integración por partes · Fracciones parciales</b>». Si el TFC es el motor, estos dos métodos son las grúas que fabrican la primitiva F cuando la tabla no alcanza.</div>
+    <h3>① Por partes — ∫ u dv = u·v − ∫ v du</h3>
+    <div class="story"><span class="emoji">🐄</span> <b>La vaca vestida de uniforme</b> (el truco del profe): «un día vi una <b>u</b> <b>d</b>v <b>=</b> <b>u</b> <b>v</b> <b>−</b> <b>v</b> <b>d</b>u». Y para elegir quién es u, <b>LIATE</b> por orden de prioridad: <b>L</b>ogarítmicas → <b>I</b>nversas trig → <b>A</b>lgebraicas → <b>T</b>rigonométricas → <b>E</b>xponenciales. Lo primero que aparezca en esa lista es tu u.</div>
+    <ol class="pasos">
+      <li>Elige u por LIATE y lo que sobre es dv. Anota du y v POR SEPARADO (en la prueba, los dos renglones se puntúan).</li>
+      <li>Aplica la fórmula: ∫ u dv = u·v − ∫ v du.</li>
+      <li>La integral nueva debe ser MÁS simple. Si no lo es (aparece x² otra vez), partes otra vez.</li>
+    </ol>
+    <p><b>Ejemplo 1:</b> ∫ x·cos x dx → LIATE: x es algebraica, cos x trigonométrica ⇒ u = x, dv = cos x dx → du = dx, v = sen x → x·sen x − ∫ sen x dx = <span class="k">x·sen x + cos x + C</span> ✅</p>
+    <p><b>Ejemplo 2 (partes dos veces):</b> ∫ x²·eˣ dx → u = x², dv = eˣ dx → x²eˣ − 2∫x·eˣ dx → partes OTRA vez en ∫x·eˣ → <span class="k">eˣ·(x² − 2x + 2) + C</span> ✅</p>
+    <p class="small mut">✍️ Así se escribe en la prueba: <b>u = ___ , dv = ___</b> · du = ___ , v = ___ · ∫u dv = uv − ∫v du = … (el profe ve el método aunque la cuenta final tenga un errorcito).</p>
+    <h3>② Fracciones parciales</h3>
+    <div class="story"><span class="emoji">📦</span> Cuando el integrando es un <b>racional</b> con el denominador factorizable, desarmas la fracción grande en pedazos simples (del tipo 1/(x−a), que integran con ln) y encuentras las constantes comparando coeficientes o dando valores cómodos a x.</div>
+    <ol class="pasos">
+      <li>Factoriza el denominador: (x−1)(x+2).</li>
+      <li>Plantea (3x+5)/((x−1)(x+2)) = A/(x−1) + B/(x+2) y despeja A, B comparando coeficientes.</li>
+      <li>Integra cada pedazo: A·ln|x−1| + B·ln|x+2| + C.</li>
+    </ol>
+    <p><b>Ejemplo 3:</b> ∫ (3x+5)/((x−1)(x+2)) dx → A + B = 3, 2A − B = 5 ⇒ A = 8/3, B = 1/3 → <span class="k">(8/3)·ln|x−1| + (1/3)·ln|x+2| + C</span> ✅</p>
+  </div>
 </section>
 <!-- ================= TEMA 3: SUSTITUCIÓN ================= -->
 <section class="pg" id="pg-t3">
