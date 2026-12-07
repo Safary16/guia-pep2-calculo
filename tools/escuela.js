@@ -200,7 +200,7 @@ function escHtmlPorQue(it,errId){
   }else{
     h+='<div class="esc-pqsec"><b>② El método del KC, aplicado a tu problema</b><div class="f esc-m">'+fm(it.enunciado||'')+'</div>'+
        '<ol class="pasos">'+l.receta.map(r=>'<li>'+String(r).replace(/^\d+\s*·\s*/,'')+'</li>').join('')+'</ol>'+
-       (base&&base.pasos&&base.pasos.length?'<p class="small mut">Mismo método resuelto con su ítem hermano «'+fm(base.enunciado)+'» (arriba, en «Cómo se hace»): repite esos pasos con TUS números.</p>':'')+
+       (base&&base.pasos&&base.pasos.length?'<p class="small mut">Mismo método resuelto con su ítem hermano «'+fm(base.enunciado)+'» (abajo, en «Cómo se hace»): repite esos pasos con TUS números.</p>':'')+
        '<p class="small">Respuesta correcta de este ítem: <b>'+resp+'</b></p></div>';
   }
   const ej=escEjParecido(l,it);

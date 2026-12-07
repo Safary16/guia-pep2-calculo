@@ -517,6 +517,7 @@ L.append(dict(
 # ============================================================= TEMA 4 · ÁREAS
 L.append(dict(
     kc='K12', tema=4, titulo='Área entre curvas: los cortes son los límites',
+    nota='¿Quieres VERLO antes de calcular? <a href="#" onclick="escCerrarModal();go(\'lab\');return false">🔬 Ver en el Laboratorio</a>: los canvas de áreas de este tema.',
     resumen='Resuelve f(x) = g(x): esas x son los límites de integración.',
     porque='La región encerrada empieza y termina donde las curvas se tocan: esos cortes son los límites naturales de la integral.',
     intuicion='Dos curvas que se cruzan encierran una «laguna». La laguna empieza donde se tocan y termina donde se vuelven a tocar. Para saber de dónde a dónde integrar, iguala las curvas y resuelve.',
@@ -552,6 +553,7 @@ L.append(dict(
 
 L.append(dict(
     kc='K13', tema=4, titulo='¿Quién va arriba? Partir cuando se cruzan',
+    nota='¿Quieres VERLO antes de calcular? <a href="#" onclick="escCerrarModal();go(\'lab\');return false">🔬 Ver en el Laboratorio</a>: los canvas de áreas de este tema.',
     resumen='Prueba un punto en cada tramo; si las curvas se cruzan adentro, parte y suma.',
     porque='Si las curvas se cruzan, «arriba − abajo» cambia de signo: integrar de corrido resta un pedazo en vez de sumarlo.',
     intuicion='«Arriba − abajo» solo es positivo si de verdad la de arriba está arriba en TODO el tramo. Si a mitad de camino se cruzan, la que iba arriba pasa abajo, y la resta se vuelve negativa: ese pedazo se descontaría del área. Solución: partir en el cruce.',
@@ -586,6 +588,7 @@ L.append(dict(
 
 L.append(dict(
     kc='K14', tema=4, titulo='Integrar en y: derecha menos izquierda',
+    nota='¿Quieres VERLO antes de calcular? <a href="#" onclick="escCerrarModal();go(\'lab\');return false">🔬 Ver en el Laboratorio</a>: los canvas de áreas de este tema.',
     resumen='Si la curva viene como x = g(y), integra en y: A = ∫ (derecha − izquierda) dy.',
     porque='Cuando la curva está despejada como x = g(y), las franjas naturales son horizontales: su largo es derecha − izquierda y se apilan en y.',
     intuicion='Gira la cabeza 90°. Si te dan x = 4 − y², la curva es una parábola acostada. En vez de franjas verticales, usa franjas horizontales: cada una mide «derecha − izquierda» y las vas apilando de abajo hacia arriba en y.',
@@ -621,6 +624,7 @@ L.append(dict(
 
 L.append(dict(
     kc='K15', tema=4, titulo='Área ≠ integral neta',
+    nota='¿Quieres VERLO antes de calcular? <a href="#" onclick="escCerrarModal();go(\'lab\');return false">🔬 Ver en el Laboratorio</a> (báscula de Riemann): mira el área acumularse y por qué la integral neta puede dar 0.',
     resumen='El área nunca es negativa: parte donde la curva cruza el eje y suma los tramos en valor absoluto.',
     porque='La integral cuenta lo que está bajo el eje como negativo; el área lo cuenta como positivo. Si hay cruce, la integral neta subestima (¡puede dar 0!).',
     intuicion='La integral es un balance: lo que está sobre el eje suma, lo que está bajo resta. El área es pintura: toda superficie pintada cuenta positiva. Si una curva tiene una loma de 4 y un valle de 4, el balance es 0 pero gastaste pintura para 8.',

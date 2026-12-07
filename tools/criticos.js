@@ -131,7 +131,7 @@ function cmGraf(box){
   function leer(){
     if(st.cx==null){rd.innerHTML='👆 Pasa el cursor (o el dedo, o el deslizador) por el gráfico: te digo el signo de '+nom+'′ y qué hace '+nom+'. Abajo, la <b>recta tangente</b> a '+nom+' tiene pendiente exactamente '+nom+'′(x).';return}
     const xx=st.cx,v=fp(xx);
-    const zi=ceros.findIndex(r=>Math.abs(r-xx)<0.03);
+    const zi=ceros.findIndex(r=>Math.abs(r-xx)<0.08);
     if(zi>=0){const k=cls[zi];rd.innerHTML='x = '+cmN(ceros[zi])+' · <span class="zer">'+nom+'′(x) = 0</span> ⇒ tangente HORIZONTAL ⇒ punto crítico. '+
       (k==='—'?'El signo NO cambia al cruzar ⇒ <b>no es extremo</b>.':'Cambio de signo '+(k==='mín'?'− → +':'+ → −')+' ⇒ <b>'+(k==='mín'?'MÍNIMO':'MÁXIMO')+' local de '+nom+'</b>'+(zi===abs?' (y además el absoluto)':'')+'.');return}
     rd.innerHTML='x = '+cmN(xx)+' · '+nom+'′(x) = '+cmN(v,2)+' '+(v>0?'<span class="pos">&gt; 0 (sobre el eje) ⇒ '+nom+' CRECE ↗</span>':'<span class="neg">&lt; 0 (bajo el eje) ⇒ '+nom+' DECRECE ↘</span>');
@@ -140,7 +140,7 @@ function cmGraf(box){
     tg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',st[b.dataset.t]?'true':'false'))}
   function setX(xx){
     xx=Math.max(x0,Math.min(x1,xx));
-    const near=ceros.find(r=>Math.abs(r-xx)<0.06);if(near!=null)xx=near; /* imán en los ceros */
+    const near=ceros.find(r=>Math.abs(r-xx)<0.15);if(near!=null)xx=near; /* imán en los ceros */
     st.cx=xx;if(sl&&+sl.value!==xx)sl.value=xx;dibujarD();dibujarT();leer();
   }
   function px(ev,svg){const r=svg.getBoundingClientRect();const vx=(ev.clientX-r.left)*W/r.width;return x0+(vx-L)/kx}
