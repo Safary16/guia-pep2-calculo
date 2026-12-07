@@ -715,12 +715,12 @@ def main():
     bloque = ('<!-- CRITICOS:BEGIN (generado por tools/criticos_build.py — no editar a mano) -->\n<style>\n' + css +
               '\n</style>\n<script>\n' + js + '\n</script>\n<!-- CRITICOS:END -->\n')
     html = html.replace('</body>', bloque + '</body>', 1)
-    old = '· USACH · v12 · integrales + derivadas (pauta Control 2) · 🎯 refuerzo acotación + cadena · 🎓 Modo Escuela: 20 lecciones, 90 ejemplos resueltos</footer>'
-    new = '· USACH · v13 · integrales + derivadas (pauta Control 2) · 🎯 refuerzo acotación + cadena · 🎓 Modo Escuela: 20 lecciones, 90 ejemplos resueltos · 🧭 + criterios máx/mín y lectura gráfica de t′</footer>'
+    old = '· USACH · v13 · integrales + derivadas (pauta Control 2) · 🎯 refuerzo acotación + cadena · 🎓 Modo Escuela: 20 lecciones, 90 ejemplos resueltos · 🧭 + criterios máx/mín y lectura gráfica de t′</footer>'
+    new = '· USACH · v14 · integrales + derivadas (pauta Control 2) · 🎯 refuerzo acotación + cadena · 🎓 Modo Escuela: 20 lecciones, 90 ejemplos resueltos · 🧭 + criterios máx/mín y lectura gráfica de t′ · 🧮 fórmulas en KaTeX · 💡 «En simple»</footer>'
     if new not in html:
-        assert html.count(old) == 1, 'footer v12 no encontrado'
+        assert html.count(old) == 1, 'footer v13 no encontrado'
         html = html.replace(old, new, 1)
-    html = html.replace('tu arma hasta el miércoles 09-12 · v12 🎓</small>', 'tu arma hasta el miércoles 09-12 · v13 🎓🧭</small>', 1)
+    html = html.replace('tu arma hasta el miércoles 09-12 · v13 🎓🧭</small>', 'tu arma hasta el miércoles 09-12 · v14 🎓🧭</small>', 1)
     open(html_path, 'w', encoding='utf-8').write(html)
     print('inyectado en', html_path, len(html), 'bytes')
 

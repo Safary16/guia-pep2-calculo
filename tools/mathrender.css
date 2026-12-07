@@ -1,0 +1,9 @@
+/* MathRender (tools/mathrender.js): KaTeX en lugar de Unicode para fórmulas y prosa con notación */
+.mr{display:inline}
+.mr .katex{font-size:1em}
+.mr-d{display:inline-block;vertical-align:baseline}
+.mr-d .katex{font-size:1.08em}
+.mr-d .katex-display{display:inline-block;margin:0;text-align:left}
+.mr-d .katex-display>.katex{display:inline-block;text-align:left;white-space:nowrap}
+/* palabras dentro de fórmulas (\text de KaTeX): tipografía de la guía, no la serif de KaTeX */
+.mr .katex .text{font-family:"Segoe UI",system-ui,sans-serif}
