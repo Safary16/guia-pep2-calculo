@@ -391,8 +391,8 @@ body.v2focus .subtabs{display:none}
 </header>
 <div class="tutor-wrap" style="text-align:center;margin:0"><button type="button" id="tutorBtn" class="tutor-btn" style="margin:6px auto;padding:6px 14px;border-radius:10px;background:#13203a;color:var(--ink);border:1px solid #2c3c66;cursor:pointer" hidden>🎓 Pregúntale al profe (IA)</button></div>
 <script>
-/* Tutor IA: oculto hasta fijar TUTOR_URL. No publicar enlaces de bot en Pages sin decisión de Seba. */
-const TUTOR_URL = '';
+/* Tutor IA: enlace al bot SafaryPro_bot (cuenta profesional, Flaco). Solo Seba: el bot atiende remitentes aprobados (pairing por defecto; grupos bloqueados). TUTOR_URL vacío = botón oculto. */
+const TUTOR_URL = 'https://t.me/SafaryPro_bot';
 (function(){var b=document.getElementById('tutorBtn');if(!b||!TUTOR_URL)return;b.hidden=false;b.addEventListener('click',function(){window.open(TUTOR_URL,'_blank','noopener')});})();
 </script>
 <nav class="tabs" id="tabs">
