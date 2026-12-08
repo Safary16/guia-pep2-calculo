@@ -58,6 +58,10 @@
   G.renderMisiones = function () {
     if (G.__renderM_ok) return; G.__renderM_ok = true;   // doble-disparo: render UNA vez (P1 auditoría)
     const P = window.PACK || {};
+    Object.keys(window.PACK_PISTAS_V2 || {}).forEach(id => {   // mano del comité: sobrescribe pistas/lección/estrategia
+      window.PACK_PISTAS = window.PACK_PISTAS || {};
+      window.PACK_PISTAS[id] = Object.assign(window.PACK_PISTAS[id] || {}, window.PACK_PISTAS_V2[id] || {});
+    });
     G.problema = {};   // rebuild: incluye ids del addon venga por el camino que venga
     (P.ejercicios || []).forEach(e => G.problema[e.id] = e);
     (P.misiones || []).forEach((m, i) => {
@@ -147,7 +151,8 @@
   };
   G.leccionHTML = function (e) {
     const P = ((window.PACK_PISTAS || {})[e.id]) || {};
-    return P.leccion ? `<p class="pq">🎯 <b>La lección de este ejercicio:</b> ${esc(P.leccion)}${P.patron ? ` <span class="caption">(patrón: ${esc(P.patron)})</span>` : ''}</p>` : '';
+    const estrategia = P.estrategia_para_la_prueba ? `<p class="trampa">🛩️ <b>Para la prueba:</b> ${esc(P.estrategia_para_la_prueba)}</p>` : '';
+    return (P.leccion ? `<p class="pq">🎯 <b>La lección de este ejercicio:</b> ${esc(P.leccion)}${P.patron ? ` <span class="caption">(patrón: ${esc(P.patron)})</span>` : ''}</p>` : '') + estrategia;
   };
 
   const RUTAS = { 'Pasar directo al resultado':'E-PRIM', 'Elegir u y dv':'E-LIATE', 'Hacer la cuenta':'E-ALG', 'Llegué a un resultado distinto':'E-FOND' };
