@@ -113,10 +113,11 @@
     const ps = (enriq && enriq.length) ? enriq : (e.pasos || []).map(p => ({ hizo: p, porque: '' }));
     return `<ol>${ps.map(p => `<li>${esc(p.hizo !== undefined ? p.hizo : p)}${p.porque ? `<small class="pq">…por qué: ${esc(p.porque)}</small>` : ''}</li>`).join('')}</ol>`;
   };
-  G.pasos = id => { const e = G.problema[id]; $('#out-' + id).innerHTML = e ? G.pasosHTML(e) : ''; };
+  const byId = id => document.getElementById(id);   // inmune a ids con punto (PZ.01)
+  G.pasos = id => { const e = G.problema[id]; byId('out-' + id).innerHTML = e ? G.pasosHTML(e) : ''; };
   G.verificar = function (id) {
     const e = G.problema[id]; if (!e) return;
-    const dato = $('#in-' + id).value, out = $('#out-' + id);
+    const dato = byId('in-' + id).value, out = byId('out-' + id);
     const respuestas = e.resp_alt && e.resp_alt.length ? [e.resp].concat(e.resp_alt) : [e.resp];
     if (G.ok(dato, respuestas)) {
       G.xp.add(15); out.innerHTML = '<p>✅ Correcto. +15 XP. Primer intento = retrieval real.</p>';
@@ -128,7 +129,7 @@
   };
   G.diag = function (id, ruta, errBase) {
     const err = (ruta === 'E-PRIM' && (errBase === 'E-LIATE' || errBase === 'E-U')) ? errBase : (errBase || ruta);
-    $('#diag-' + id).innerHTML = G.mini(err) + G.microHTML(err);
+    byId('diag-' + id).innerHTML = G.mini(err) + G.microHTML(err);
     G.xp.add(5); // pagó el error aprendiendo
   };
   G.microHTML = function (err) {

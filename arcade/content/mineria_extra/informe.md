@@ -68,4 +68,10 @@ Cada página Clase N tiene un **embed Vimeo privado** con hash `h=`:
 - Ayudantías 5 y 6: 1249378997 / 1249378996
 - **yt-dlp logra listar formatos HLS** (audio + video hasta 720p) del embed con hash — descarga de audio en curso.
 
-**Pendiente:** transcripción vía Blablador faster-whisper-large-v3 (chunks 4 min, 2 paralelo) buscando menciones de PEP/temario; informe final con citas.
+## 6. Transcripción de videos (en curso)
+
+- Audio bajado vía yt-dlp HLS de Vimeo privado (con hash): `videos/clase11_s12.wav` (1.0 GB, ~90 min), `clase10_s11.wav` (1.2 GB), `ayudantia5.wav` (1.1 GB), `ayudantia6.wav` (300 MB), clase9 en descarga.
+- Transcripción clase 11 (semana 12, la última) con faster-whisper-large-v3 vía Blablador en chunks de 4 min (2 paralelo): **en curso**, log en `videos/transcripciones/`.
+- Objetivo: buscar menciones de PEP/prueba/temario/"qué entra" en la última clase (donde Seba vio el temario en el PPT).
+
+**Pendiente:** resultados de transcripción + cierre del informe con citas.
