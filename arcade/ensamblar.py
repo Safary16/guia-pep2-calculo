@@ -51,7 +51,15 @@ MERGE_ADDON = ("<script>window.PACK=window.PACK||{};"
               "['PACK_ADDON','PACK_BANCO'].forEach(function(srcs){var S=window[srcs]||{};"
               "Object.keys(S).forEach(function(k){var a=window.PACK[k],b=S[k];"
               "window.PACK[k]=(Array.isArray(a)&&Array.isArray(b))?a.concat(b)"
-              ":(a&&b&&typeof a==='object'&&!Array.isArray(a))?Object.assign({},a,b):(b!==undefined?b:a);});});</script>")
+              ":(a&&b&&typeof a==='object'&&!Array.isArray(a))?Object.assign({},a,b):(b!==undefined?b:a);});});"
+              "(window.PACK.ejercicios||[]).forEach(function(e){var t=String(e.tema||'').toLowerCase();"
+              "if(['sustitucion','partes','tfc','definida','areas','cadena','extremos'].indexOf(e.tema)>=0)return;"
+              "if(t.indexOf('sustitu')>=0||t.indexOf('cadena inversa')>=0)e.tema='sustitucion';"
+              "else if(t.indexOf('partes')>=0||t.indexOf('ilate')>=0||t.indexOf('jerarqu')>=0)e.tema='partes';"
+              "else if(t.indexOf('valor inicial')>=0||t.indexOf('separable')>=0||t.indexOf('antideriv')>=0||t.indexOf('directa')>=0||t.indexOf('tabla')>=0||t.indexOf('doble integracion')>=0||t.indexOf('doble integración')>=0)e.tema='tfc';"
+              "else if(t.indexOf('area')>=0||t.indexOf('área')>=0||t.indexOf('entre curvas')>=0)e.tema='areas';"
+              "else if(t.indexOf('derivada')>=0||t.indexOf('criterio')>=0||t.indexOf('extremo')>=0||t.indexOf('máx')>=0||t.indexOf('max')>=0)e.tema='extremos';"
+              "else e.tema='definida';});</script>")
 tags = [FIX_NAV, '<script src="src/pack_data.js"></script>']
 if (SRC / 'pack_addon_derivadas.js').exists():
     tags += ['<script src="src/pack_addon_derivadas.js"></script>']

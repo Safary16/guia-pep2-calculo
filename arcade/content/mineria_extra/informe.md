@@ -68,10 +68,29 @@ Cada página Clase N tiene un **embed Vimeo privado** con hash `h=`:
 - Ayudantías 5 y 6: 1249378997 / 1249378996
 - **yt-dlp logra listar formatos HLS** (audio + video hasta 720p) del embed con hash — descarga de audio en curso.
 
-## 6. Transcripción de videos (en curso)
+## 6. Transcripción de videos (Blablador faster-whisper-large-v3, chunks 4 min, 2 paralelo)
 
-- Audio bajado vía yt-dlp HLS de Vimeo privado (con hash): `videos/clase11_s12.wav` (1.0 GB, ~90 min), `clase10_s11.wav` (1.2 GB), `ayudantia5.wav` (1.1 GB), `ayudantia6.wav` (300 MB), clase9 en descarga.
-- Transcripción clase 11 (semana 12, la última) con faster-whisper-large-v3 vía Blablador en chunks de 4 min (2 paralelo): **en curso**, log en `videos/transcripciones/`.
-- Objetivo: buscar menciones de PEP/prueba/temario/"qué entra" en la última clase (donde Seba vio el temario en el PPT).
+Audios bajados vía yt-dlp HLS de los embeds Vimeo privados (con hash `h=`): `videos/clase11_s12.wav` (90 min), `clase10_s11.wav`, `ayudantia5.wav`, `ayudantia6.wav` (300 MB), `clase9_s10.wav` (85 min). Transcripciones en `videos/transcripciones/`.
 
-**Pendiente:** resultados de transcripción + cierre del informe con citas.
+### Hallazgos clave de la CLASE 11 (semana 12, última clase, vimeo 1250391862):
+- **[00:00]** El profe anuncia: quedan Control 2 y **PEP 2**. Control 2 = la otra semana, entra **regla de la cadena + máximos/mínimos + criterio 1ra/2da derivada** (derivadas). "Lo bueno del Control 2 es que sirve de preparación para la PEP porque **lo que se pregunta en la PEP está muy relacionado a derivadas**".
+- **[00:00]** "la **PEP 2 va a entrar contenido del Control 2**, va a entrar derivadas… regla la cadena, máximos y mínimos, criterio de la primera o segunda derivada" — spoiler explícito del profe.
+- **[60:00]** Sobre el formulario: "podemos incorporar la **fórmula de integración por partes en la prueba** (Proctorio), y el formulario también va a estar en la prueba".
+- **[76:00]** "quizás vamos a preguntar en la prueba [algo] más relacionado al ejercicio [de ecuaciones diferenciales], más que el lado físico".
+- **[88:00] CIERRE**: "con esta clase damos por **cerrada la parte de integrales indefinidas**; la próxima semana (clase express, la última) vamos a ver **integral definida y el Teorema Fundamental del Cálculo**, y con esa clase **cerramos el curso**". + "recuerden que la próxima semana tienen el control que entra derivado".
+
+→ **Conclusión del profe en clase 11: la PEP 2 (09-dic) entra principalmente contenido de derivadas (Control 2) + lo que queda: integral definida/TFC (visto en la clase express siguiente).** El calendario oficial dice "Integral definida, TFC, áreas". La guía s13-15 cubre justo eso.
+
+## 7. Estado final
+
+- ✅ Índice completo del curso relevado (secciones 0–24)
+- ✅ 34 archivos descargados y verificados con `file(1)` (UT4, UT5 AP+PPT, 10 guías, carpetas clase 1–5, formularios)
+- ✅ Guía s13-15 OCR: ejercicios 6–16 (sustitución, TFC 1° y 2°, áreas, entre curvas, ec. diferencial)
+- ✅ Videos: 5 audios bajados de Vimeo privado; clase 11 transcrita completa (23 chunks, 45k chars); ayudantía 6 y clase 10 en transcripción
+- ✅ PEP 2 en Moodle: bloqueada hasta 09-dic 19:15 (términos + disponibilidad); sin link de quiz accesible aún; foros vacíos; sin evento de reposición
+- ✅ Informe en este archivo
+
+**Rutas:**
+- Materiales: `/home/shonores/materiales_usach/calculo_mineria_0812/` (manifest.json + subcarpetas UT4/UT5/guias_ejercicios/carpeta_*/videos/)
+- Transcripciones: `/home/shonores/materiales_usach/calculo_mineria_0812/videos/transcripciones/`
+- Informe: `/home/shonores/Proyectos/guia-pep2-calculo/arcade/content/mineria_extra/informe.md`
