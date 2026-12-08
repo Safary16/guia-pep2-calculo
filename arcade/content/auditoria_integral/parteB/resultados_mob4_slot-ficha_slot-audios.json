@@ -1,0 +1,52 @@
+[
+ {
+  "id": "slot-ficha",
+  "alto": 272,
+  "mala": false,
+  "culpables": [],
+  "nCulpables": 0,
+  "titulo": "📋 Registro de vuelo — errores",
+  "shot": "parteB_mob4_slot-ficha.png",
+  "errores_consola": []
+ },
+ {
+  "id": "slot-vuelo",
+  "alto": 132,
+  "mala": false,
+  "culpables": [],
+  "nCulpables": 0,
+  "titulo": "🛫 Vuelo de Repaso — mié 08:30",
+  "shot": "parteB_mob4_slot-vuelo.png",
+  "errores_consola": []
+ },
+ {
+  "id": "slot-taller",
+  "alto": 8714,
+  "mala": false,
+  "culpables": [],
+  "nCulpables": 0,
+  "titulo": "📚 Taller del Puerto — soluciones completas",
+  "shot": "parteB_mob4_slot-taller.png",
+  "errores_consola": []
+ },
+ {
+  "id": "slot-flashcards",
+  "alto": 241,
+  "mala": false,
+  "culpables": [],
+  "nCulpables": 0,
+  "titulo": "🃏 Flashcards — repaso espaciado",
+  "shot": "parteB_mob4_slot-flashcards.png",
+  "errores_consola": []
+ },
+ {
+  "id": "slot-audios",
+  "alto": 1440,
+  "mala": false,
+  "culpables": [],
+  "nCulpables": 0,
+  "titulo": "🎧 Audios del micro — escucha y repasa",
+  "shot": "parteB_mob4_slot-audios.png",
+  "errores_consola": []
+ }
+]

@@ -7,6 +7,9 @@
 (function () {
   'use strict';
   const SA = (window.SA = window.SA || {});
+  const _escStr = t => String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const s = v => { if(v==null) return ''; if(typeof v==='string') return _escStr(v); if(Array.isArray(v)) return v.map(x=>s(x)).join(' · '); if(typeof v==='object'){ const pk=v.texto??v.valor??v.hizo??v.porque??v.enunciado??v.titulo??null; if(typeof pk==='string') return _escStr(pk); if ('clase' in v || 'archivo' in v || 'tiempo' in v) return ''; try { const j=JSON.stringify(v); return _escStr(j.length > 300 ? j.slice(0,300)+'…' : j); } catch(e){ return _escStr(String(v)); } } return _escStr(String(v)); };
+  const esc = s;
   const LS = {
     get(k, d) { try { return JSON.parse(localStorage.getItem('sa_' + k)) ?? d; } catch (e) { return d; } },
     set(k, v) { try { localStorage.setItem('sa_' + k, JSON.stringify(v)); } catch (e) { /* modo privado */ } }
@@ -37,14 +40,14 @@
       const r = this.resumen(), el = document.querySelector(target);
       if (!el) return;
       const filas = r.grid.filter(g => g.porDia.some(n => n>0)).map(g =>
-        `<tr><td><code>${g.code}</code></td>${g.porDia.map(n => `<td class="${n?'hit':''}">${n||'·'}</td>`).join('')}</tr>`).join('');
+        `<tr><td><code>${s(g.code)}</code></td>${g.porDia.map(n => `<td class="${n?'hit':''}">${n||'·'}</td>`).join('')}</tr>`).join('');
       const incidentes = this.log().slice(-8).reverse().map(f =>
-        `<li class="ficha"><b>${f.err}</b> · ${f.item||''}<br>Mis palabras: <i>${f.palabras||'(en blanco)'}</i><br>Corrección: ${f.correccion||''}</li>`).join('');
+        `<li class="ficha"><b>${s(f.err)}</b> · ${s(f.item||'')}<br>Mis palabras: <i>${s(f.palabras||'(en blanco)')}</i><br>Corrección: ${s(f.correccion||'')}</li>`).join('');
       el.innerHTML = `
         <h3>📋 Registro de vuelo — errores</h3>
         <p class="caption">Escribir el error con TUS palabras es lo que más fija la corrección (efecto de autoexplicación).</p>
-        <p><b>Error dominante de hoy:</b> <code>${r.dominante[0]}</code> (${r.dominante[1]} casos) · total histórico: ${r.total}</p>
-        <table class="grilla"><tr><th>code</th>${r.dias.map(d=>`<th>${d.slice(5)}</th>`).join('')}</tr>${filas}</table>
+        <p><b>Error dominante de hoy:</b> <code>${s(r.dominante[0])}</code> (${s(String(r.dominante[1]))} casos) · total histórico: ${s(String(r.total))}</p>
+        <table class="grilla"><tr><th>code</th>${r.dias.map(d=>`<th>${s(d.slice(5))}</th>`).join('')}</tr>${filas}</table>
         <button class="btn" onclick="window.print()">🖨️ Imprimir ficha</button>
         <ul>${incidentes}</ul>`;
     }
@@ -104,11 +107,11 @@
       const fin = () => { clearInterval(timer); const pm = SA.Aduanero.postMortem(E);
         $('#adn-carta').textContent = '🏁 TURNO TERMINADO'; $('#adn-estado').innerHTML = '';
         $('#adn-out').innerHTML = `<p><b>${pm.puntos} puntos.</b> ${pm.drill}</p>` +
-          (pm.confusiones.map(([k,n])=>`<p>Confusión: <code>${k}</code> ×${n}</p>`).join('') || ''); E = null; };
+          (pm.confusiones.map(([k,n])=>`<p>Confusión: <code>${s(k)}</code> ×${s(String(n))}</p>`).join('') || ''); E = null; };
       el.querySelectorAll('[data-c]').forEach(b => b.onclick = () => {
         if (!E) { E = SA.Aduanero.nuevo(); timer = setInterval(() => { E.seg--; pintar(); if (E.seg<=0 || E.vistos>=E.cola.length) fin(); }, 1000); }
         const r = SA.Aduanero.intentar(E, b.dataset.c);
-        if (r) $('#adn-out').innerHTML = (r.ok ? '✅ ' : `❌ era <b>${r.esperado}</b>. `) + r.explicacion;
+        if (r) $('#adn-out').innerHTML = (r.ok ? '✅ ' : `❌ era <b>${s(r.esperado)}</b>. `) + s(r.explicacion);
         pintar(); });
       pintar();
     }
@@ -142,8 +145,8 @@
         const b = SA.VueloRepaso.brief();
         el.querySelector('#vr-out').innerHTML =
           `<ol class="vuelo">${b.items.map(i => `<li>${i.enunciado || '(ítem del banco)'}</li>`).join('')}</ol>
-           <p><b>Tus 3 puntos calientes:</b> ${b.calientes.map(c=>`<code>${c[0]}</code>`).join(', ') || '(registro limpio)'}</p>
-           <p>📡 ${b.ultimas2h}</p>
+           <p><b>Tus 3 puntos calientes:</b> ${b.calientes.map(c=>`<code>${s(c[0])}</code>`).join(', ') || '(registro limpio)'}</p>
+           <p>📡 ${s(b.ultimas2h)}</p>
            <p class="caption">Decisión de vuelo: cerrar 45 min antes de entrar. 🛬</p>`;
       };
     }
@@ -175,9 +178,9 @@
       const d = this.dictamen();
       el.innerHTML = `<h3>🗼 CONTROL DE APTITUD — La Torre</h3>
         <p class="caption">No te dice lo que quieres oír: te dice si volás. (Calibración honesta.)</p>
-        <p class="veredicto nivel${d.nivel}"><b>${d.veredicto}</b></p>
-        <p>Errores últimas 24 h: ${d.n24} · ${Object.entries(d.porErr).map(([k,n])=>`<code>${k}</code>×${n}`).join(' ') || '—'}</p>
-        ${d.ordenes.map(o => `<p>📡 ${o}</p>`).join('')}
+        <p class="veredicto nivel${s(String(d.nivel))}"><b>${s(d.veredicto)}</b></p>
+        <p>Errores últimas 24 h: ${s(String(d.n24))} · ${Object.entries(d.porErr).map(([k,n])=>`<code>${s(k)}</code>×${s(String(n))}`).join(' ') || '—'}</p>
+        ${d.ordenes.map(o => `<p>📡 ${s(o)}</p>`).join('')}
         <button class="btn" onclick="window.print()">🖨️ Ficha de aptitud</button>`;
     }
   };

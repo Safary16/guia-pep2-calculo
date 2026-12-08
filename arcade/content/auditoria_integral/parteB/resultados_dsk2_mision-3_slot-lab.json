@@ -1,0 +1,52 @@
+[
+ {
+  "id": "mision-3",
+  "alto": 8005,
+  "mala": false,
+  "culpables": [],
+  "nCulpables": 0,
+  "titulo": "Misión 3",
+  "shot": "parteB_dsk2_mision-3.png",
+  "errores_consola": []
+ },
+ {
+  "id": "mision-4",
+  "alto": 8264,
+  "mala": false,
+  "culpables": [],
+  "nCulpables": 0,
+  "titulo": "Misión 4",
+  "shot": "parteB_dsk2_mision-4.png",
+  "errores_consola": []
+ },
+ {
+  "id": "mision-5",
+  "alto": 7434,
+  "mala": false,
+  "culpables": [],
+  "nCulpables": 0,
+  "titulo": "Misión 5",
+  "shot": "parteB_dsk2_mision-5.png",
+  "errores_consola": []
+ },
+ {
+  "id": "slot-aduanero",
+  "alto": 200,
+  "mala": false,
+  "culpables": [],
+  "nCulpables": 0,
+  "titulo": "🛃 El Aduanero",
+  "shot": "parteB_dsk2_slot-aduanero.png",
+  "errores_consola": []
+ },
+ {
+  "id": "slot-lab",
+  "alto": 1513,
+  "mala": false,
+  "culpables": [],
+  "nCulpables": 0,
+  "titulo": "🏗️ Grúa acumuladora",
+  "shot": "parteB_dsk2_slot-lab.png",
+  "errores_consola": []
+ }
+]

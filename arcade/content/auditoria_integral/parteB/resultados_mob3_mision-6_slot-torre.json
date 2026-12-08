@@ -1,0 +1,52 @@
+[
+ {
+  "id": "mision-6",
+  "alto": 9237,
+  "mala": false,
+  "culpables": [],
+  "nCulpables": 0,
+  "titulo": "M6 · ⛓️ La Cadena — sen(G(x))",
+  "shot": "parteB_mob3_mision-6.png",
+  "errores_consola": []
+ },
+ {
+  "id": "mision-7",
+  "alto": 9922,
+  "mala": false,
+  "culpables": [],
+  "nCulpables": 0,
+  "titulo": "M7 · ⛰️ Extremos — tabla de signos, 2.ª derivada y absolutos en [a,b]",
+  "shot": "parteB_mob3_mision-7.png",
+  "errores_consola": []
+ },
+ {
+  "id": "slot-minijefe",
+  "alto": 743,
+  "mala": false,
+  "culpables": [],
+  "nCulpables": 0,
+  "titulo": "🎯 Minijefe — la franja de las parábolas",
+  "shot": "parteB_mob3_slot-minijefe.png",
+  "errores_consola": []
+ },
+ {
+  "id": "slot-jefe",
+  "alto": 155,
+  "mala": false,
+  "culpables": [],
+  "nCulpables": 0,
+  "titulo": "🔥 EL JEFE — ∫x·cos x dx",
+  "shot": "parteB_mob3_slot-jefe.png",
+  "errores_consola": []
+ },
+ {
+  "id": "slot-torre",
+  "alto": 327,
+  "mala": false,
+  "culpables": [],
+  "nCulpables": 0,
+  "titulo": "🗼 CONTROL DE APTITUD — La Torre",
+  "shot": "parteB_mob3_slot-torre.png",
+  "errores_consola": []
+ }
+]

@@ -1,0 +1,12 @@
+id,archivo,campo,tipo,descripcion,severidad,estado
+A-01,engine_core.js,esc() definición L16,P0 vector [object Object],esc(t)=String(t) renderizaba '[object Object]' si t era objeto (ej. fuente con clase/archivo),P0,REPARADO: helper s(v) con pick texto/valor/hizo/... y guard clase/archivo→''
+A-02,engine_extra.js,esc() L9,P0 mismo vector,ídem engine_core,P0,REPARADO: s(v) idem
+A-03,extras_safari.js,esc() L5,P0 mismo vector,Taller/paso podía mostrar [object Object],P0,REPARADO: s(v) idem
+A-04,prueba_blanca.js,esc() L6,P0 mismo vector,Prueba blanca enunciado/respuesta,P0,REPARADO: esc con guard metadata
+A-05,modulos_safari.js,FichaVuelo.render/Aduanero/Torre innerHTML,P1 XSS/[object Object],"Campos f.palabras, f.correccion, r.esperado, b.calientes sin s()",P1,REPARADO: todos los interpolados via s()
+A-06,engine_core.js,F3 relabel L126,P1 UX confusión,F3 presentado sin distinguir variante sin solución vs con solución inline (addon),P1,REPARADO: badge condicional 'sin solución empaquetada' vs 'solución al pie'
+A-07,pack_banco_extra.js,tema largo no canónico (12 ej),P1 invisible en M1-M5,Temas como 'Integración directa (tabla/formulario)' no matcheaban filtro e.tema===t,P1,REPARADO: MERGE_ADDON ya normaliza via t.indexOf('directa'|'tabla'|...)→tfc etc. 12/12 mapeados
+A-08,engine_core.js,hueco esc() doble-escape L137,P2 cosmético,esc(hueco) donde hueco ya es '<li>..' escapado → &lt;li&gt; visible,P2,REPARADO: separado a '<ol>'+hueco+'</ol>' sin re-escapar
+A-09,modulos_safari.js,r.dias header sin esc,P1 fuga potencial,[object] no aplica (fechas ISO) pero principio defensa,P1,REPARADO (ya estaba via s(d.slice(5))—verificado)
+A-10,sa_lab.js,canvas lecturas fmt() numéricas,—,"Solo números, no pack strings; no necesita s()",—,"OK: no aplica, solo .textContent numérico"
+A-11,pack_*.js todos,fuente/pistas/pasos objeto donde string,—,Scan Python exhaustivo: 0 anomalías reales en 7 packs,—,OK: packs limpios; defensa s() blinda futuro

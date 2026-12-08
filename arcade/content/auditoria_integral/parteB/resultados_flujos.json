@@ -1,0 +1,165 @@
+{
+ "flujos": [
+  {
+   "mision": "mision-1",
+   "ejercicio": "sust-01",
+   "pasos": [
+    {
+     "paso": "elegir herramienta (la correcta a propósito)",
+     "obj": {
+      "mala": false
+     },
+     "consola_nueva": []
+    },
+    {
+     "paso": "elegir herramienta (INCORRECTA a propósito)",
+     "obj": {
+      "mala": false
+     },
+     "consola_nueva": []
+    },
+    {
+     "paso": "verificar con FALLO",
+     "obj": {
+      "mala": false
+     },
+     "consola_nueva": []
+    },
+    {
+     "paso": "diagnóstico (ruta)",
+     "obj": {
+      "mala": false
+     },
+     "consola_nueva": []
+    },
+    {
+     "paso": "pista 1",
+     "obj": {
+      "mala": false
+     },
+     "consola_nueva": []
+    },
+    {
+     "paso": "pista 2",
+     "obj": {
+      "mala": false
+     },
+     "consola_nueva": []
+    },
+    {
+     "paso": "pista 3",
+     "obj": {
+      "mala": false
+     },
+     "consola_nueva": []
+    },
+    {
+     "paso": "solución maestra (pasos)",
+     "obj": {
+      "mala": false
+     },
+     "consola_nueva": []
+    },
+    {
+     "paso": "verificar con respuesta CORRECTA",
+     "obj": {
+      "mala": false
+     },
+     "consola_nueva": []
+    }
+   ],
+   "datos": {
+    "enunciado": "∫ (x³ + 5x − 7) dx — halla la familia de primitivas.",
+    "resp": "x^4/4 + 5*x^2/2 - 7*x + C",
+    "err": "E-PRIM",
+    "elige": "directa",
+    "npistas": 3
+   },
+   "veredicto_fallo": "❌ Distinto. Sin drama: ¿dónde te trabaste?\n\nPasar directo al resultado\nElegir u y dv\nHacer la cuenta\nLlegué a un resultado distinto",
+   "veredicto_ok": "✅ Correcto. +15 XP. Primer intento = retrieval real.",
+   "carta_texto": "∫ (x³ + 5x − 7) dx — halla la familia de primitivas. Guía S11-12, ítem 1a\n\n① Antes de calcular: ¿qué herramienta usarías? (elige sin mirar nada más)\n\n🔁 Sustitución\n🧰 Por partes\n📗 Directa/tabla\n📡 TFC\n🚢 Áreas\n⛓️ Cadena\n⛰️ Extremos\n\n🔴 Esa no es para ESTE caso — en la prueba elegir mal = perder minutos. Mira el enunciado otra vez con *ojos de aduana*: ¿hay dos familias multiplicadas (partes)? ¿aparece una expresión junto a SU derivada (sustitución)? ¿es directa del formulario? Y si aprendiste a mirar así, ¡elige de nuevo!\n\n Verificar ✍️ 💡 Pista 1 Pista 2 Pista 3 📖 Ver solución maestra\n\n✅ Correcto. +15 XP. Primer intento = retrieval real.",
+   "shot": "flujo_mision-1_sust-01.png"
+  },
+  {
+   "mision": "mision-3",
+   "ejercicio": "tfc-01",
+   "pasos": [
+    {
+     "paso": "elegir herramienta (la correcta a propósito)",
+     "obj": {
+      "mala": false
+     },
+     "consola_nueva": []
+    },
+    {
+     "paso": "elegir herramienta (INCORRECTA a propósito)",
+     "obj": {
+      "mala": false
+     },
+     "consola_nueva": []
+    },
+    {
+     "paso": "verificar con FALLO",
+     "obj": {
+      "mala": false
+     },
+     "consola_nueva": []
+    },
+    {
+     "paso": "diagnóstico (ruta)",
+     "obj": {
+      "mala": false
+     },
+     "consola_nueva": []
+    },
+    {
+     "paso": "pista 1",
+     "obj": {
+      "mala": false
+     },
+     "consola_nueva": []
+    },
+    {
+     "paso": "pista 2",
+     "obj": {
+      "mala": false
+     },
+     "consola_nueva": []
+    },
+    {
+     "paso": "pista 3",
+     "obj": {
+      "mala": false
+     },
+     "consola_nueva": []
+    },
+    {
+     "paso": "solución maestra (pasos)",
+     "obj": {
+      "mala": false
+     },
+     "consola_nueva": []
+    },
+    {
+     "paso": "verificar con respuesta CORRECTA",
+     "obj": {
+      "mala": false
+     },
+     "consola_nueva": []
+    }
+   ],
+   "datos": {
+    "enunciado": "Sea F(x)=∫₀ˣ cos(√t) dt. Halla F′(1).",
+    "resp": "cos(1)",
+    "err": "E-TFC",
+    "elige": "tfc",
+    "npistas": 3
+   },
+   "veredicto_fallo": "❌ Distinto. Sin drama: ¿dónde te trabaste?\n\nPasar directo al resultado\nElegir u y dv\nHacer la cuenta\nLlegué a un resultado distinto",
+   "veredicto_ok": "✅ Correcto. +15 XP. Primer intento = retrieval real.",
+   "carta_texto": "Sea F(x)=∫₀ˣ cos(√t) dt. Halla F′(1). Guía S13-15, ítem 10c adaptado\n\n① Antes de calcular: ¿qué herramienta usarías? (elige sin mirar nada más)\n\n🔁 Sustitución\n🧰 Por partes\n📗 Directa/tabla\n📡 TFC\n🚢 Áreas\n⛓️ Cadena\n⛰️ Extremos\n\n🔴 Esa no es para ESTE caso — en la prueba elegir mal = perder minutos. Mira el enunciado otra vez con *ojos de aduana*: ¿hay dos familias multiplicadas (partes)? ¿aparece una expresión junto a SU derivada (sustitución)? ¿es directa del formulario? Y si aprendiste a mirar así, ¡elige de nuevo!\n\n Verificar ✍️ 💡 Pista 1 Pista 2 Pista 3 📖 Ver solución maestra\n\n✅ Correcto. +15 XP. Primer intento = retrieval real.",
+   "shot": "flujo_mision-3_tfc-01.png"
+  }
+ ],
+ "errores_totales": []
+}

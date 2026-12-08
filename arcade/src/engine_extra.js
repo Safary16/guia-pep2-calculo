@@ -6,7 +6,15 @@
   'use strict';
   const G = (window.G = window.G || {});
   const $ = (s, r) => (r || document).querySelector(s);
-  const esc = t => String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const _escStr = t => String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const s = v => {
+    if (v == null) return '';
+    if (typeof v === 'string') return _escStr(v);
+    if (Array.isArray(v)) return v.map(x => s(x)).join(' · ');
+    if (typeof v === 'object') { const pick = v.texto ?? v.valor ?? v.hizo ?? v.porque ?? v.enunciado ?? v.titulo ?? null; if (typeof pick === 'string') return _escStr(pick); if ('clase' in v || 'archivo' in v || 'tiempo' in v) return ''; try { const j=JSON.stringify(v); return _escStr(j.length > 300 ? j.slice(0,300)+'…' : j); } catch(e){ return _escStr(String(v)); } }
+    return _escStr(String(v));
+  };
+  const esc = s; G.esc = G.esc || s;
   const LSa = (k, d) => { try { return JSON.parse(localStorage.getItem('sa_' + k)) ?? d; } catch (e) { return d; } };
   const LSs = (k, v) => { try { localStorage.setItem('sa_' + k, JSON.stringify(v)); } catch (e) { /* modo privado */ } };
 

@@ -1,0 +1,285 @@
+{
+  "pantallas": [
+    {
+      "viewport": "mobile",
+      "pantalla": "mapa",
+      "ok": true
+    },
+    {
+      "viewport": "mobile",
+      "pantalla": "slot-prologo",
+      "ok": true
+    },
+    {
+      "viewport": "mobile",
+      "pantalla": "slot-protocolo",
+      "ok": true
+    },
+    {
+      "viewport": "mobile",
+      "pantalla": "mision-1",
+      "ok": true
+    },
+    {
+      "viewport": "mobile",
+      "pantalla": "mision-2",
+      "ok": true
+    },
+    {
+      "viewport": "mobile",
+      "pantalla": "mision-3",
+      "ok": true
+    },
+    {
+      "viewport": "mobile",
+      "pantalla": "mision-4",
+      "ok": true
+    },
+    {
+      "viewport": "mobile",
+      "pantalla": "mision-5",
+      "ok": true
+    },
+    {
+      "viewport": "mobile",
+      "pantalla": "mision-6",
+      "ok": true
+    },
+    {
+      "viewport": "mobile",
+      "pantalla": "mision-7",
+      "ok": true
+    },
+    {
+      "viewport": "mobile",
+      "pantalla": "slot-aduanero",
+      "ok": true
+    },
+    {
+      "viewport": "mobile",
+      "pantalla": "slot-lab",
+      "ok": true
+    },
+    {
+      "viewport": "mobile",
+      "pantalla": "slot-minijefe",
+      "ok": true
+    },
+    {
+      "viewport": "mobile",
+      "pantalla": "slot-jefe",
+      "ok": true
+    },
+    {
+      "viewport": "mobile",
+      "pantalla": "slot-torre",
+      "ok": true
+    },
+    {
+      "viewport": "mobile",
+      "pantalla": "slot-ficha",
+      "ok": true
+    },
+    {
+      "viewport": "mobile",
+      "pantalla": "slot-vuelo",
+      "ok": true
+    },
+    {
+      "viewport": "mobile",
+      "pantalla": "slot-taller",
+      "ok": true
+    },
+    {
+      "viewport": "mobile",
+      "pantalla": "slot-flashcards",
+      "ok": true
+    },
+    {
+      "viewport": "mobile",
+      "pantalla": "slot-audios",
+      "ok": true
+    },
+    {
+      "viewport": "mobile",
+      "pantalla": "slot-prueba",
+      "ok": true
+    },
+    {
+      "viewport": "desktop",
+      "pantalla": "mapa",
+      "ok": true
+    },
+    {
+      "viewport": "desktop",
+      "pantalla": "slot-prologo",
+      "ok": true
+    },
+    {
+      "viewport": "desktop",
+      "pantalla": "slot-protocolo",
+      "ok": true
+    },
+    {
+      "viewport": "desktop",
+      "pantalla": "mision-1",
+      "ok": true
+    },
+    {
+      "viewport": "desktop",
+      "pantalla": "mision-2",
+      "ok": true
+    },
+    {
+      "viewport": "desktop",
+      "pantalla": "mision-3",
+      "ok": true
+    },
+    {
+      "viewport": "desktop",
+      "pantalla": "mision-4",
+      "ok": true
+    },
+    {
+      "viewport": "desktop",
+      "pantalla": "mision-5",
+      "ok": true
+    },
+    {
+      "viewport": "desktop",
+      "pantalla": "mision-6",
+      "ok": true
+    },
+    {
+      "viewport": "desktop",
+      "pantalla": "mision-7",
+      "ok": true
+    },
+    {
+      "viewport": "desktop",
+      "pantalla": "slot-aduanero",
+      "ok": true
+    },
+    {
+      "viewport": "desktop",
+      "pantalla": "slot-lab",
+      "ok": true
+    },
+    {
+      "viewport": "desktop",
+      "pantalla": "slot-minijefe",
+      "ok": true
+    },
+    {
+      "viewport": "desktop",
+      "pantalla": "slot-jefe",
+      "ok": true
+    },
+    {
+      "viewport": "desktop",
+      "pantalla": "slot-torre",
+      "ok": true
+    },
+    {
+      "viewport": "desktop",
+      "pantalla": "slot-ficha",
+      "ok": true
+    },
+    {
+      "viewport": "desktop",
+      "pantalla": "slot-vuelo",
+      "ok": true
+    },
+    {
+      "viewport": "desktop",
+      "pantalla": "slot-taller",
+      "ok": true
+    },
+    {
+      "viewport": "desktop",
+      "pantalla": "slot-flashcards",
+      "ok": true
+    },
+    {
+      "viewport": "desktop",
+      "pantalla": "slot-audios",
+      "ok": true
+    },
+    {
+      "viewport": "desktop",
+      "pantalla": "slot-prueba",
+      "ok": true
+    }
+  ],
+  "flujos": [
+    {
+      "viewport": "mobile",
+      "ejercicio": "sust-01",
+      "herr": true,
+      "fallo_diag": true,
+      "pistas": true,
+      "mini": true,
+      "sol": true,
+      "objectObject": false,
+      "ok": true
+    },
+    {
+      "viewport": "desktop",
+      "ejercicio": "sust-01",
+      "herr": true,
+      "fallo_diag": true,
+      "pistas": true,
+      "mini": true,
+      "sol": true,
+      "objectObject": false,
+      "ok": true
+    }
+  ],
+  "objectObject_hits": [],
+  "json_crudo_hits": [],
+  "console_errors": [],
+  "screenshots": [
+    "Proyectos/guia-pep2-calculo/arcade/content/auditoria_integral/sweep_mobile_mapa.png",
+    "Proyectos/guia-pep2-calculo/arcade/content/auditoria_integral/sweep_mobile_slot-prologo.png",
+    "Proyectos/guia-pep2-calculo/arcade/content/auditoria_integral/sweep_mobile_slot-protocolo.png",
+    "Proyectos/guia-pep2-calculo/arcade/content/auditoria_integral/sweep_mobile_mision-1.png",
+    "Proyectos/guia-pep2-calculo/arcade/content/auditoria_integral/sweep_mobile_mision-2.png",
+    "Proyectos/guia-pep2-calculo/arcade/content/auditoria_integral/sweep_mobile_mision-3.png",
+    "Proyectos/guia-pep2-calculo/arcade/content/auditoria_integral/sweep_mobile_mision-4.png",
+    "Proyectos/guia-pep2-calculo/arcade/content/auditoria_integral/sweep_mobile_mision-5.png",
+    "Proyectos/guia-pep2-calculo/arcade/content/auditoria_integral/sweep_mobile_mision-6.png",
+    "Proyectos/guia-pep2-calculo/arcade/content/auditoria_integral/sweep_mobile_mision-7.png",
+    "Proyectos/guia-pep2-calculo/arcade/content/auditoria_integral/sweep_mobile_slot-aduanero.png",
+    "Proyectos/guia-pep2-calculo/arcade/content/auditoria_integral/sweep_mobile_slot-lab.png",
+    "Proyectos/guia-pep2-calculo/arcade/content/auditoria_integral/sweep_mobile_slot-minijefe.png",
+    "Proyectos/guia-pep2-calculo/arcade/content/auditoria_integral/sweep_mobile_slot-jefe.png",
+    "Proyectos/guia-pep2-calculo/arcade/content/auditoria_integral/sweep_mobile_slot-torre.png",
+    "Proyectos/guia-pep2-calculo/arcade/content/auditoria_integral/sweep_mobile_slot-ficha.png",
+    "Proyectos/guia-pep2-calculo/arcade/content/auditoria_integral/sweep_mobile_slot-vuelo.png",
+    "Proyectos/guia-pep2-calculo/arcade/content/auditoria_integral/sweep_mobile_slot-taller.png",
+    "Proyectos/guia-pep2-calculo/arcade/content/auditoria_integral/sweep_mobile_slot-flashcards.png",
+    "Proyectos/guia-pep2-calculo/arcade/content/auditoria_integral/sweep_mobile_slot-audios.png",
+    "Proyectos/guia-pep2-calculo/arcade/content/auditoria_integral/sweep_mobile_slot-prueba.png",
+    "Proyectos/guia-pep2-calculo/arcade/content/auditoria_integral/sweep_desktop_mapa.png",
+    "Proyectos/guia-pep2-calculo/arcade/content/auditoria_integral/sweep_desktop_slot-prologo.png",
+    "Proyectos/guia-pep2-calculo/arcade/content/auditoria_integral/sweep_desktop_slot-protocolo.png",
+    "Proyectos/guia-pep2-calculo/arcade/content/auditoria_integral/sweep_desktop_mision-1.png",
+    "Proyectos/guia-pep2-calculo/arcade/content/auditoria_integral/sweep_desktop_mision-2.png",
+    "Proyectos/guia-pep2-calculo/arcade/content/auditoria_integral/sweep_desktop_mision-3.png",
+    "Proyectos/guia-pep2-calculo/arcade/content/auditoria_integral/sweep_desktop_mision-4.png",
+    "Proyectos/guia-pep2-calculo/arcade/content/auditoria_integral/sweep_desktop_mision-5.png",
+    "Proyectos/guia-pep2-calculo/arcade/content/auditoria_integral/sweep_desktop_mision-6.png",
+    "Proyectos/guia-pep2-calculo/arcade/content/auditoria_integral/sweep_desktop_mision-7.png",
+    "Proyectos/guia-pep2-calculo/arcade/content/auditoria_integral/sweep_desktop_slot-aduanero.png",
+    "Proyectos/guia-pep2-calculo/arcade/content/auditoria_integral/sweep_desktop_slot-lab.png",
+    "Proyectos/guia-pep2-calculo/arcade/content/auditoria_integral/sweep_desktop_slot-minijefe.png",
+    "Proyectos/guia-pep2-calculo/arcade/content/auditoria_integral/sweep_desktop_slot-jefe.png",
+    "Proyectos/guia-pep2-calculo/arcade/content/auditoria_integral/sweep_desktop_slot-torre.png",
+    "Proyectos/guia-pep2-calculo/arcade/content/auditoria_integral/sweep_desktop_slot-ficha.png",
+    "Proyectos/guia-pep2-calculo/arcade/content/auditoria_integral/sweep_desktop_slot-vuelo.png",
+    "Proyectos/guia-pep2-calculo/arcade/content/auditoria_integral/sweep_desktop_slot-taller.png",
+    "Proyectos/guia-pep2-calculo/arcade/content/auditoria_integral/sweep_desktop_slot-flashcards.png",
+    "Proyectos/guia-pep2-calculo/arcade/content/auditoria_integral/sweep_desktop_slot-audios.png",
+    "Proyectos/guia-pep2-calculo/arcade/content/auditoria_integral/sweep_desktop_slot-prueba.png"
+  ]
+}

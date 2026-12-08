@@ -1,0 +1,48 @@
+[
+ {
+  "cabecera": "Nombre: ______________________ Fecha: __________ Curso: Cálculo · PEP 2",
+  "reloj": "⏱ 74:59",
+  "n_items": 8,
+  "rayas": 16,
+  "items": [
+   "1. ∫₀^{2π} sen(s/2) ds (definida) ________________________________________________________",
+   "2. ∫₀^{π/2} cos x·sen(sen x) dx (definida) _______________________________________________",
+   "3. Área entre x=8+2y−y², eje y, y=−1,y=3 (areas) _________________________________________",
+   "4. Área entre y=6x−x² e y=x²−2x (areas) __________________________________________________",
+   "5. ∫₀² |x−1| dx — partir en 1 (tfc) ______________________________________________________",
+   "6. ∫ x√(x²+4) dx (sustitucion) ___________________________________________________________",
+   "7. Partiendo de la regla del producto d(uv)/dx = u′v + uv′, deduzca la fórmula de integrac",
+   "8. Derive f(x) = sen(e^(2x)). (cadena) ___________________________________________________"
+  ],
+  "n_pautas": 8,
+  "respCount": 8,
+  "obj": false,
+  "alto": 6384,
+  "pauta_ejemplo": "1. ∫₀^{2π} sen(s/2) ds…\n∫sen(s/2)ds=−2cos(s/2)\n…por qué: Argumento lineal s/2 aporta factor 1/k igual 2\nEvalúa [−2cos(s/2)]₀^{2π}=−2cosπ+2cos0\n…por qué: Resta valor superior menos inferior con cuidado de signos\n=2+2=4\n…por qué: cos pi es menos 1, cos cero es 1\nFactor 1/k con k=1/2\n…por qué: Derivada interna 1/2 sale dividiendo al integrar\n\n🎯 La lección de este ejercicio: onda con fase fraccionari",
+  "errores_consola": [],
+  "tag": "mob"
+ },
+ {
+  "cabecera": "Nombre: ______________________ Fecha: __________ Curso: Cálculo · PEP 2",
+  "reloj": "⏱ 74:59",
+  "n_items": 8,
+  "rayas": 16,
+  "items": [
+   "1. ∫_π^{2π} cos δ dδ (definida) __________________________________________________________",
+   "2. ∫₀^{π/2} cos x·sen(sen x) dx (definida) _______________________________________________",
+   "3. Área entre y=6x−x² e y=x²−2x (areas) __________________________________________________",
+   "4. Área entre x=y²−2, x=e^y, y=±1 (areas) ________________________________________________",
+   "5. Un globo de aire caliente asciende a 12 m/s y está a 80 m de altura cuando se suelta. C",
+   "6. ∫ (x³ + 5x − 7) dx — halla la familia de primitivas. (sustitucion) ____________________",
+   "7. Calcule ∫ x·eˣ dx (partes) ____________________________________________________________",
+   "8. Derive f(x) = sen(x²). (cadena) _______________________________________________________"
+  ],
+  "n_pautas": 8,
+  "respCount": 8,
+  "obj": false,
+  "alto": 4259,
+  "pauta_ejemplo": "1. ∫_π^{2π} cos δ dδ…\nPrimitiva sen δ\n…por qué: Coseno integra a seno\nsen2π−senπ=0\n…por qué: Ambos senos valen cero en multiplos de pi\nCero por periodicidad\n…por qué: Area neta de coseno en vuelta completa se cancela\n\n🎯 La lección de este ejercicio: este patrón vuelve como cos en [π,2π]; en prueba se busca periodicidad (patrón: TFC1 trig directo)\n\nRespuesta: 0\n\n2. ∫₀^{π/2} cos x·sen(sen x) dx…\nu=",
+  "errores_consola": [],
+  "tag": "dsk"
+ }
+]

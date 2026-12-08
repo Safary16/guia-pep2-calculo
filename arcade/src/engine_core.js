@@ -13,9 +13,37 @@
   'use strict';
   const G = (window.G = window.G || {});
   const $ = (s, r) => (r || document).querySelector(s);
-  const esc = t => String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+  // s(v): escapa HTML de forma SEGURA ante objetos/arrays crudos del PACK (previene "[object Object]")
+  const _escStr = t => String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
     .replace(/\^\(n\+1\)/g,'ⁿ⁺¹').replace(/\^n\+1/g,'ⁿ⁺¹').replace(/\^n/g,'ⁿ')
     .replace(/\^2/g,'²').replace(/\^3/g,'³').replace(/\^4/g,'⁴');
+  // G.limpio(v): APLANADOR EXCLUSIVO de campos de PACK — definido ANTES de las plantillas.
+  // Contrato = parteA_sanea.py limpio(): si typeof v!=='string' lo aplana a string plano
+  // legible (objeto: prioriza .texto/.valor/.hizo/.porque/.enunciado; array: ' · ' con
+  // recursión simple) y elimina la metadata clase/tiempo/archivo que no debe verse.
+  G.limpio = (function () {
+    const META = { clase: 1, tiempo: 1, archivo: 1 };
+    const PRIO = ['texto', 'valor', 'hizo', 'porque', 'enunciado'];
+    const RE_TAG = /\s*\((?:[^()]*(?:\bclase\s+\d+|\.pdf\b|\.docx?\b|archivo\b|secci[oó]n\s+\w+)[^()]*|\d{1,2}:\d{2}\s*[–—-]\s*\d{1,2}:\d{2}[^()]*)\)/gi;
+    const RE_RELOJ = /\s*\b\d{1,2}:\d{2}\s*[–—-]\s*\d{1,2}:\d{2}\b/g;
+    const limpiaMeta = t => { let p = null; while (p !== t) { p = t; t = t.replace(RE_TAG, '').replace(RE_RELOJ, ''); } return t.trim(); };
+    const fn = v => {
+      if (v == null) return '';
+      if (typeof v === 'string') return limpiaMeta(v);
+      if (typeof v !== 'object') return String(v);
+      if (Array.isArray(v)) return v.map(fn).filter(Boolean).join(' · ');
+      const d = {};
+      Object.keys(v).forEach(k => { if (!META[k] && v[k] != null) d[k] = v[k]; });
+      if (d.hizo !== undefined && d.porque !== undefined) return (fn(d.hizo) + ' …por qué: ' + fn(d.porque)).trim();
+      const presentes = PRIO.filter(k => d[k] !== undefined && fn(d[k]) !== '');
+      if (presentes.length) return presentes.map(k => fn(d[k])).join(' · ');
+      return Object.keys(d).map(k => fn(d[k])).filter(Boolean).join(' · ');
+    };
+    return fn;
+  })();
+  const s = v => (v == null ? '' : (typeof v === 'string' ? _escStr(v) : _escStr(G.limpio(v))));
+  const esc = s; // compat: todo el archivo usa esc(); ahora es seguro
+  G.esc = s; G.s = s;
   const LSa = (k, d) => { try { return JSON.parse(localStorage.getItem('sa_' + k)) ?? d; } catch (e) { return d; } };
   const LSs = (k, v) => { try { localStorage.setItem('sa_' + k, JSON.stringify(v)); } catch (e) { /* modo privado: seguir sin persistir */ } };
 
@@ -108,7 +136,7 @@
     const err = (A.errores || []).map(x => `<p class="trampa">⚠ ${esc(x)}</p>`).join('');
     return `<details class="detalles" open><summary>🎓 CLASE OBLIGATORIA del tema (léela PRIMERO, 5 min) — luego practica abajo</summary>
       <h4>${esc(A.titulo || tema)}</h4>
-      <p><b>🌊 El motivo real:</b> ${esc(A.motivo || '')}</p>
+      <p><b>🌊 El motivo real:</b> ${esc(G.limpio(A.motivo || ''))}</p>
       <p><b>🧠 La idea central (en humano):</b> ${esc(A.idea || '')}</p>
       <div class="recuadro"><b>📐 Fórmula y su traducción:</b> ${esc(A.formal || '')}</div>
       <p><b>🧮 Ejemplo narrao:</b> ${esc(A.ejemplo || '')}</p>
@@ -123,7 +151,7 @@
     return `<details class="detalles" open><summary>🔬 AQUÍ SE APRENDE: intenta tú PRIMERO (no leas la solución todavía…)</summary>
       <p class="caption">Formato CPA: primero piensa/propón, después comparamos. Si pasas directo a la solución, tu cerebro solo practica LEER, no resolver.</p>
       <p><b>① Tu intento (papel/libreta — questo no se guarda en ningún lado, es para pensar):</b><br>
-        ${esc((ex && ex.F3) || 'Resuelve el problema del ejemplo de arriba del inicio a fin, como si fuera tu prueba.')}
+        ${(() => { const f3=(ex && ex.F3)|| ""; const hasSol = /Solución:/i.test(f3); return `<span class="caption">🔀 Variante para resolver solo${hasSol?" (solución al pie del enunciado — úsala solo para verificar)":" (sin solución empaquetada — verifica derivando tu resultado)"}:</span><br>${esc(f3 || "Resuelve el problema del ejemplo de arriba del inicio a fin, como si fuera tu prueba.")}`; })()}
         <textarea id="${uid}-borrador" rows="3" placeholder="escribe aquí tu desarrollo… (opcional si prefieres papel)"></textarea></p>
       <p><b>② ¿Trabado? Dime DÓNDE (esto abre SOLO esa ayuda, sin regalar la cuenta):</b>
         <div class="fila-botones">
@@ -134,7 +162,7 @@
         </div><div id="${uid}-pistas"></div></p>
       <p><b>③ ¿Ya lo intentaste al menos 5 minutos? Recién AHORA la solución completa narrada:</b></p>
       <details class="detalles"><summary>📖 Solución completa del ejemplo (spoiler controlado…)</summary><ol>${solucion}</ol>
-      ${hueco ? `<p class="caption">(Rellena mentalmente los huecos del paso contra tu propio desarrollo: ${esc(hueco)})</p>` : ''}</details>
+      ${hueco ? `<p class="caption">(Rellena mentalmente los huecos del paso contra tu propio desarrollo)</p><ol>${hueco}</ol>` : ''}</details>
       <p class="pq">🎯 <b>La lección (transfer):</b> la técnica de este ejemplo reaparece en los ejercicios de "Práctica" buscando la MISMA estructura — no la solución del ejemplo sino su CAMINO. Ve abajo y aplica el camino a un problema distinto.</p>
     </details>`;
   };
@@ -153,7 +181,7 @@
     const P = ((window.PACK_PISTAS || {})[e.id]) || {};
     const herramientas = ['sustitucion', 'partes', 'directa', 'tfc', 'areas', 'cadena', 'extremos'];
     const nombrar = {sustitucion:'🔁 Sustitución', partes:'🧰 Por partes', directa:'📗 Directa/tabla', tfc:'📡 TFC', areas:'🚢 Áreas', cadena:'⛓️ Cadena', extremos:'⛰️ Extremos'};
-    return `<div class="carta" id="ej-${e.id}"><p><b>${esc(e.enunciado)}</b> <span class="caption">${esc(e.fuente||'')}</span></p>
+    return `<div class="carta" id="ej-${e.id}"><p><b>${esc(G.limpio(e.enunciado))}</b> <span class="caption">${esc(e.fuente||'')}</span></p>
       <p class="caption"><b>① Antes de calcular:</b> ¿qué herramienta usarías? (elige sin mirar nada más)</p>
       <div class="fila-botones">${herramientas.map(hh => `<button class="btn" onclick="G.elegirHerr('${e.id}','${hh}')">${nombrar[hh]}</button>`).join('')}</div>
       <div id="herr-${e.id}"></div>
@@ -178,14 +206,15 @@
   G.pistaMas = function (id, n) {
     const P = ((window.PACK_PISTAS || {})[id]) || {};
     const ob = document.getElementById('out-' + id);
-    const pist = (P.pistas || [])[n - 1] || '(pista en preparación)';
+    const pistas = Array.isArray(P.pistas) ? P.pistas : (P.pistas ? [P.pistas] : []); // tolera plano o legado
+    const pist = G.limpio(pistas[n - 1] || '(pista en preparación)');
     if (ob) ob.innerHTML += `<p class="pq">💡 Pista ${n}: ${esc(pist)}</p>`;
     if (window.G && G.xp) G.xp.add(n >= 3 ? 1 : 2);
   };
   G.leccionHTML = function (e) {
     const P = ((window.PACK_PISTAS || {})[e.id]) || {};
     const estrategia = P.estrategia_para_la_prueba ? `<p class="trampa">🛩️ <b>Para la prueba:</b> ${esc(P.estrategia_para_la_prueba)}</p>` : '';
-    return (P.leccion ? `<p class="pq">🎯 <b>La lección de este ejercicio:</b> ${esc(P.leccion)}${P.patron ? ` <span class="caption">(patrón: ${esc(P.patron)})</span>` : ''}</p>` : '') + estrategia;
+    return (P.leccion ? `<p class="pq">🎯 <b>La lección de este ejercicio:</b> ${esc(G.limpio(P.leccion))}${P.patron ? ` <span class="caption">(patrón: ${esc(G.limpio(P.patron))})</span>` : ''}</p>` : '') + estrategia;
   };
 
   const RUTAS = { 'Pasar directo al resultado':'E-PRIM', 'Elegir u y dv':'E-LIATE', 'Hacer la cuenta':'E-ALG', 'Llegué a un resultado distinto':'E-FOND' };
@@ -193,8 +222,13 @@
   (window.PACK && window.PACK.ejercicios || []).forEach(e => G.problema[e.id] = e);
   G.pasosHTML = function (e) {
     const enriq = ((window.PACK_PASOS || {})[e.id] || {}).pasos;
-    const ps = (enriq && enriq.length) ? enriq : (e.pasos || []).map(p => ({ hizo: p, porque: '' }));
-    return `<ol>${ps.map(p => `<li>${esc(p.hizo !== undefined ? p.hizo : p)}${p.porque ? `<small class="pq">…por qué: ${esc(p.porque)}</small>` : ''}</li>`).join('')}</ol>${G.leccionHTML ? G.leccionHTML(e) : ''}`;
+    const ps = (enriq && enriq.length) ? enriq : (e.pasos || []);
+    return `<ol>${ps.map(p => {
+      const obj = (p && typeof p === 'object' && !Array.isArray(p)) ? p : null;   // legado {hizo,porque}
+      const hizo = G.limpio(obj ? (obj.hizo !== undefined ? obj.hizo : p) : p);   // pasos: campo de pack -> G.limpio
+      const porque = obj ? G.limpio(obj.porque || '') : '';
+      return `<li>${esc(hizo)}${porque ? `<small class="pq">…por qué: ${esc(porque)}</small>` : ''}</li>`;
+    }).join('')}</ol>${G.leccionHTML ? G.leccionHTML(e) : ''}`;
   };
   const byId = id => document.getElementById(id);   // inmune a ids con punto (PZ.01)
   G.pasos = id => { const e = G.problema[id], t = byId('out-' + id); if (t && e) t.innerHTML = G.pasosHTML(e); };
@@ -203,13 +237,13 @@
     const dIn = byId('in-' + id), out = byId('out-' + id);
     if (!dIn || !out) return;
     const dato = dIn.value;
-    const respuestas = e.resp_alt && e.resp_alt.length ? [e.resp].concat(e.resp_alt) : [e.resp];
+    const respuestas = (e.resp_alt && e.resp_alt.length ? [e.resp].concat(e.resp_alt) : [e.resp]).map(v => G.limpio(v)); // resp: campo de pack
     if (G.ok(dato, respuestas)) {
       G.xp.add(15); out.innerHTML = '<p>✅ Correcto. +15 XP. Primer intento = retrieval real.</p>';
     } else {
       out.innerHTML = `<p>❌ Distinto. Sin drama: <b>¿dónde te trabaste?</b></p>
         <div class="fila-botones">${Object.keys(RUTAS).map(r => `<button class="btn" onclick="G.diag('${id}','${RUTAS[r]}','${e.err}')">${r}</button>`).join('')}</div><div id="diag-${id}"></div>`;
-      if (window.SA && SA.FichaVuelo) SA.FichaVuelo.add({ err: e.err, item: e.enunciado.slice(0,60), palabras:'', correccion:'' });
+      if (window.SA && SA.FichaVuelo) SA.FichaVuelo.add({ err: e.err, item: G.limpio(e.enunciado).slice(0,60), palabras:'', correccion:'' });
     }
   };
   G.diag = function (id, ruta, errBase) {
@@ -219,7 +253,7 @@
   };
   G.microHTML = function (err) {
     const m = (window.PACK && window.PACK.micro || []).filter(x => x.err === err)[0];
-    return m ? `<p><b>Micro-drill:</b> ${esc(m.enunciado)} <button class="btn" onclick="this.nextElementSibling.style.display='block'">Solución</button><span style="display:none"> ${esc(m.solucion_corta)} · respuesta: ${esc(m.resp)}</span></p>` : '';
+    return m ? `<p><b>Micro-drill:</b> ${esc(G.limpio(m.enunciado))} <button class="btn" onclick="this.nextElementSibling.style.display='block'">Solución</button><span style="display:none"> ${esc(G.limpio(m.solucion_corta))} · respuesta: ${esc(G.limpio(m.resp))}</span></p>` : '';
   };
 
   /* ---- 🔍 Inspector de Contenedores: caza el error plantado ---- */

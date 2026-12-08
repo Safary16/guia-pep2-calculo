@@ -1,0 +1,75 @@
+id,campo,tipo,muestra
+pack_banco_extra.js#PZ.01,pasos,array-no-plano,Pensó la integral como la operación inversa de la derivada: se pregunta '¿qué función tien
+pack_banco_extra.js#PZ.02,pasos,array-no-plano,Eligió u = x³ + x² − 2x + 1 (la función del denominador) …por qué: El método de sustitució
+pack_banco_extra.js#PZ.03,pasos,array-no-plano,Escribió la regla del producto en forma diferencial: d(uv) = v du + u dv …por qué: La form
+pack_banco_extra.js#PZ.04,pasos,array-no-plano,"Verificó que son dos funciones que se multiplican (x y cos x), condición para aplicar part"
+pack_banco_extra.js#PZ.05,pasos,array-no-plano,Clasificó las funciones: x³ es Algebraica y ln(x) es Logarítmica; en ILATE la L va antes q
+pack_banco_extra.js#PZ.06,pasos,array-no-plano,"Clasificó: x es Algebraica (A), eˣ es Exponencial (E); en ILATE la A va antes que la E …po"
+pack_banco_extra.js#PZ.07,pasos,array-no-plano,"Clasificó: ln(x) es Logarítmica (L) y x² es Algebraica (A); la L va antes, entonces u = ln"
+pack_banco_extra.js#PZ.08,pasos,array-no-plano,"Reescribió ln(x) como 1·ln(x), usando que 1 es una función algebraica …por qué: El profe d"
+pack_banco_extra.js#PZ.09,pasos,array-no-plano,Planteó y″(t) = −g = −10 (segunda derivada de la posición; el signo menos porque cae) …por
+pack_banco_extra.js#PZ.10,pasos,array-no-plano,Escribió df/dx = 2x² + 6x − 4 y separó variables: df = (2x² + 6x − 4) dx …por qué: Separar
+pack_banco_extra.js#PZ.11,pasos,array-no-plano,"Separó variables: y·dy = x·dx (la y pasa abajo a la izquierda, la x a la derecha) …por qué"
+pack_banco_extra.js#PZ.12,pasos,array-no-plano,"Escribió la jerarquía ILATE: I (inversas trig: arcsen, arctan…), L (logarítmicas: ln x), A"
+pack_pasos_patch.js#PACK_PASOS.sust-01.pasos,pasos,array-no-plano,Aplica linealidad: ∫x³dx = x⁴/4 …por qué: Linealidad permite separar sumas y constantes af
+pack_pasos_patch.js#PACK_PASOS.sust-02.pasos,pasos,array-no-plano,∫7t dt = 7t²/2 …por qué: Potencia n=1: suma 1 al exponente y divide · ∫8t^(2/5)dt = 8·t^(7
+pack_pasos_patch.js#PACK_PASOS.sust-03.pasos,pasos,array-no-plano,Plantilla ∫du/(a²+u²)= (1/a)arctan(u/a)+C …por qué: Tabla directa cuando denominador es su
+pack_pasos_patch.js#PACK_PASOS.sust-04.pasos,pasos,array-no-plano,"u=1−t³, du=−3t²dt → 9t²dt=−3du …por qué: Elegiste adentro cubico porque su derivada aparec"
+pack_pasos_patch.js#PACK_PASOS.sust-05.pasos,pasos,array-no-plano,"u=x^(3/2)−1, du=3/2√x dx → √x dx=2/3 du …por qué: Argumento del seno es la u; despeja la r"
+pack_pasos_patch.js#PACK_PASOS.sust-06.pasos,pasos,array-no-plano,Diagnóstico: x²−a² no es x²+a² → no es arctan …por qué: Signo menos cambia la plantilla a 
+pack_pasos_patch.js#PACK_PASOS.part-01.pasos,pasos,array-no-plano,Inventa dv=dx → v=x …por qué: Falta producto: creas dv para aplicar la formula · LIATE: u=
+pack_pasos_patch.js#PACK_PASOS.part-02.pasos,pasos,array-no-plano,"u=1−x (A), dv=eˣdx (E) …por qué: Algebraica sobre exponencial según LIATE · du=−dx, v=eˣ …"
+pack_pasos_patch.js#PACK_PASOS.part-03.pasos,pasos,array-no-plano,"LIATE: L>A → u=ln x, dv=x²dx …por qué: Logaritmo vence a algebraica: se deriva y desaparec"
+pack_pasos_patch.js#PACK_PASOS.part-04.pasos,pasos,array-no-plano,"u=2x, dv=e^(3x)dx …por qué: Polinomio va a u según LIATE · du=2dx, v=e^(3x)/3 …por qué: De"
+pack_pasos_patch.js#PACK_PASOS.part-05.pasos,pasos,array-no-plano,"u=3−2x, dv=e^(−x)dx …por qué: Polinomio a u, exponencial a dv por LIATE · du=−2dx, v=−e^(−"
+pack_pasos_patch.js#PACK_PASOS.part-06.pasos,pasos,array-no-plano,"LIATE T>E → u=sen x, dv=e^(−x)dx → v=−e^(−x) …por qué: Trigonometrica antes que exponencia"
+pack_pasos_patch.js#PACK_PASOS.tfc-01.pasos,pasos,array-no-plano,Reconoce TFC2: d/dx∫ₐˣ f(t)dt = f(x) …por qué: Derivar acumulado quita el sombrero sin int
+pack_pasos_patch.js#PACK_PASOS.tfc-02.pasos,pasos,array-no-plano,"f=1/x decrece en [1,2] …por qué: Monotona decreciente: maximo en izquierda, minimo en dere"
+pack_pasos_patch.js#PACK_PASOS.tfc-03.pasos,pasos,array-no-plano,Límite inferior variable: ∫ₓ³ = −∫₃ˣ …por qué: Invertir limites cambia signo de la integra
+pack_pasos_patch.js#PACK_PASOS.tfc-04.pasos,pasos,array-no-plano,"Límite superior u(x)=x² → cadena …por qué: Limite es funcion compuesta, aplica regla de ca"
+pack_pasos_patch.js#PACK_PASOS.tfc-05.pasos,pasos,array-no-plano,"No es simétrico [−1,3] aunque x⁵ impar …por qué: Simetria exige intervalo centrado en cero"
+pack_pasos_patch.js#PACK_PASOS.tfc-06.pasos,pasos,array-no-plano,"Parte en x=1: [0,1] 1−x, [1,2] x−1 …por qué: Valor absoluto cambia formula en x igual 1 · "
+pack_pasos_patch.js#PACK_PASOS.ocr-01.pasos,pasos,array-no-plano,u=2x+4 du=2dx → ∫u⁵du=u⁶/6+C …por qué: Argumento lineal: derivada constante sale como fact
+pack_pasos_patch.js#PACK_PASOS.ocr-02.pasos,pasos,array-no-plano,u=x²+5 du=2xdx → ∫u^(−4)du=−1/(3u³) …por qué: Exponente polinomico adentro; derivada 2x ya
+pack_pasos_patch.js#PACK_PASOS.ocr-03.pasos,pasos,array-no-plano,u=5x+8 dx=du/5 →1/5∫u^(−1/2)du …por qué: Lineal adentro: factor 1/5 compensa la derivada 5
+pack_pasos_patch.js#PACK_PASOS.ocr-04.pasos,pasos,array-no-plano,"u=x² du=2xdx →1/2∫e^u du …por qué: Derivada de x cuadrado es 2x, falta factor 1/2 · =1/2 e"
+pack_pasos_patch.js#PACK_PASOS.ocr-05.pasos,pasos,array-no-plano,u=cos t du=−sen t dt →−∫e^u du …por qué: Derivada de coseno es menos seno · =−e^(cos t)+C 
+pack_pasos_patch.js#PACK_PASOS.ocr-06.pasos,pasos,array-no-plano,u=x²+4 du=2xdx →1/2∫√u du …por qué: x afuera es mitad de la derivada de x cuadrado · =1/3 
+pack_pasos_patch.js#PACK_PASOS.ocr-18.pasos,pasos,array-no-plano,F=y+3y²/2−y³/3 …por qué: Integra termino a termino por linealidad · F(4)=20/3 F(0)=0 →20/3
+pack_pasos_patch.js#PACK_PASOS.ocr-19.pasos,pasos,array-no-plano,"En [0,1] 1−x, en [1,2] x−1 …por qué: Valor absoluto obliga partir donde se anula · ∫₀¹(1−x"
+pack_pasos_patch.js#PACK_PASOS.def-01.pasos,pasos,array-no-plano,Expande: (1−√x)²=1−2√x+x → x−2x^(3/2)+x² …por qué: Distribuir evita sustitucion innecesari
+pack_pasos_patch.js#PACK_PASOS.def-02.pasos,pasos,array-no-plano,∫sen(s/2)ds=−2cos(s/2) …por qué: Argumento lineal s/2 aporta factor 1/k igual 2 · Evalúa [
+pack_pasos_patch.js#PACK_PASOS.def-03.pasos,pasos,array-no-plano,"u=2x+3→du=2dx, x=3→9 x=11→25 …por qué: Cambia variable y tambien los limites visibles · ∫₉"
+pack_pasos_patch.js#PACK_PASOS.def-04.pasos,pasos,array-no-plano,Expande u^(1/2)−u^(3/2) …por qué: Producto por raiz se vuelve diferencia de potencias · F=
+pack_pasos_patch.js#PACK_PASOS.def-05.pasos,pasos,array-no-plano,"Intervalo simétrico [−π/2,π/2] …por qué: Limites opuestos permiten usar paridad · f(−x)=−f"
+pack_pasos_patch.js#PACK_PASOS.def-06.pasos,pasos,array-no-plano,u=x²+a²→du=2xdx límites a²→2a² …por qué: Sustitucion lineal cuadratica cambia tambien el i
+pack_pasos_patch.js#PACK_PASOS.area-01.pasos,pasos,array-no-plano,"Cortes x(4−x)=0→0,4 …por qué: Corta con eje x para hallar limites de area · Signo x=1→3>0 "
+pack_pasos_patch.js#PACK_PASOS.area-02.pasos,pasos,array-no-plano,Integra en y (curva x(y) y límites en y) …por qué: Expresion dada como x en funcion de y ·
+pack_pasos_patch.js#PACK_PASOS.area-03.pasos,pasos,array-no-plano,"Ceros x=0,2,4 → signo (0,2)+ (2,4)− …por qué: Factoriza x(x-2)(x-4) y prueba signo por tra"
+pack_pasos_patch.js#PACK_PASOS.area-04.pasos,pasos,array-no-plano,"Intersecciones 6x−x²=x²−2x→x=0,4 …por qué: Iguala curvas para hallar limites comunes · Pru"
+pack_pasos_patch.js#PACK_PASOS.area-05.pasos,pasos,array-no-plano,Región 3≤x≤5 altura 2√(25−x²) …por qué: Corte recta x=3 con circulo radio 5; simetria dupl
+pack_pasos_patch.js#PACK_PASOS.area-06.pasos,pasos,array-no-plano,Ambas x(y)→integra en y …por qué: Dos expresiones x en funcion de y piden integrar en y · 
+pack_pasos_patch.js#PACK_PASOS.ocr-07.pasos,pasos,array-no-plano,u=1+2x³ du=6x²dx →1/6∫₁³ u⁵du …por qué: Derivada 6x cuadrado aparece; cambia limites a u ·
+pack_pasos_patch.js#PACK_PASOS.ocr-08.pasos,pasos,array-no-plano,u=x² du=2xdx →1/2∫₀^{π} cos u du …por qué: Sustitucion cuadratica cambia limite raiz de pi
+pack_pasos_patch.js#PACK_PASOS.ocr-09.pasos,pasos,array-no-plano,Primitiva −1/π csc(πt) …por qué: Derivada de cosecante es menos pi por csc por cot; invier
+pack_pasos_patch.js#PACK_PASOS.ocr-10.pasos,pasos,array-no-plano,u=sen x du=cos x dx límites 0→1 …por qué: Coseno afuera es derivada de seno adentro · ∫₀¹ 
+pack_pasos_patch.js#PACK_PASOS.ocr-11.pasos,pasos,array-no-plano,Primitiva sen δ …por qué: Coseno integra a seno · sen2π−senπ=0 …por qué: Ambos senos valen
+pack_pasos_patch.js#PACK_PASOS.ocr-12.pasos,pasos,array-no-plano,∫aˣ = aˣ/ln a → 10ˣ/ln10 …por qué: Tabla exponencial base a lleva division por ln a · Eval
+pack_pasos_patch.js#PACK_PASOS.ocr-13.pasos,pasos,array-no-plano,Cortes y=±2 integra en y …por qué: Parabola x igual 4 menos y cuadrada corta eje y ahi · A
+pack_pasos_patch.js#PACK_PASOS.ocr-14.pasos,pasos,array-no-plano,Dominio |x|≤1 simetría ×4 …por qué: Curva y cuadrada exige x entre menos 1 y 1; usa cuatro
+pack_pasos_patch.js#PACK_PASOS.ocr-15.pasos,pasos,array-no-plano,"Centros (0,0) r2 y (2,0) r2 cortes x=1 y=±√3 …por qué: Dos circulos radio 2 separados 2; i"
+pack_pasos_patch.js#PACK_PASOS.ocr-16.pasos,pasos,array-no-plano,"Cortes 5x−x²=x→x=0,4 …por qué: Iguala parabola con recta para limites · Dif 4x−x² → ∫₀⁴(4x"
+pack_pasos_patch.js#PACK_PASOS.ocr-17.pasos,pasos,array-no-plano,"Ancho e^y−y²+2 integra en y [−1,1] …por qué: Resta x derecha (exponencial) menos x izquier"
+pack_pasos_patch.js#PACK_PASOS.ocr-20.pasos,pasos,array-no-plano,Intervalo no simétrico aunque integrando impar …por qué: Impar solo sirve en intervalos ce
+pack_pasos_patch.js#PACK_PASOS.D01.pasos,pasos,array-no-plano,"Hay algo DENTRO del seno: G(x) = x² (composición, no producto). …por qué: Puerto: seno mir"
+pack_pasos_patch.js#PACK_PASOS.D02.pasos,pasos,array-no-plano,"G(x) = 3x. …por qué: Lineal dentro del seno, facil de ver · Afuera: cos(3x). …por qué: Der"
+pack_pasos_patch.js#PACK_PASOS.D03.pasos,pasos,array-no-plano,G(x) = ln(x²+1); dominio ℝ (x²+1 > 0). …por qué: Logaritmo existe siempre porque x cuadrad
+pack_pasos_patch.js#PACK_PASOS.D04.pasos,pasos,array-no-plano,G(x) = e^(2x). …por qué: Exponencial compuesta con 2x lineal · Afuera: cos(e^(2x)). …por q
+pack_pasos_patch.js#PACK_PASOS.D05.pasos,pasos,array-no-plano,G(x) = cos(3x). …por qué: Seno de un coseno: cadena doble evidente · Afuera: (sen u)′ = co
+pack_pasos_patch.js#PACK_PASOS.D06.pasos,pasos,array-no-plano,G(x) = arctan x. …por qué: Arco tangente dentro del seno · Afuera: cos(arctan x). …por qué
+pack_pasos_patch.js#PACK_PASOS.E01.pasos,pasos,array-no-plano,Dominio ℝ. …por qué: Polinomio sin restricciones · f′(x) = 2x − 4. …por qué: Deriva termin
+pack_pasos_patch.js#PACK_PASOS.E02.pasos,pasos,array-no-plano,f′(x) = 3(x−1)(x+1). …por qué: Deriva cubica y factoriza para leer cortes · Críticos: x = 
+pack_pasos_patch.js#PACK_PASOS.E03.pasos,pasos,array-no-plano,f′(x) = 6x² − 6x − 36 = 6(x−3)(x+2). …por qué: Deriva cubica con coeficiente 2 y factoriza
+pack_pasos_patch.js#PACK_PASOS.E04.pasos,pasos,array-no-plano,f′(3) = 0 (crítico). …por qué: Punto plano ya confirmado · f″(x) = 12x − 6 ⇒ f″(3) = 30. …
+pack_pasos_patch.js#PACK_PASOS.E05.pasos,pasos,array-no-plano,f′(x) = 4x³; crítico x = 0. …por qué: Deriva x cuarta y anula · f″(0) = 0: el criterio de 
+pack_pasos_patch.js#PACK_PASOS.E06.pasos,pasos,array-no-plano,"Críticos dentro de (−2,2): x = −1, 1. …por qué: Solo criticos interiores cuentan para cand"

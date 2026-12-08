@@ -6,7 +6,7 @@
   'use strict';
   const G = (window.G = window.G || {});
   const $ = (s, r) => (r || document).querySelector(s);
-  const esc = t => (window.G && G.esc ? G.esc(t) : String(t));
+  const esc = t => (window.G && G.esc ? G.esc(t) : (t==null?'':typeof t==='string'?String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'):Array.isArray(t)?t.map(x=>String(x)).join(' · '):(function(v){const pk=v.texto??v.valor??v.hizo??v.enunciado??null; if(typeof pk==='string') return pk; if('clase' in v||'archivo' in v||'tiempo' in v) return ''; try{return JSON.stringify(v).slice(0,300);}catch(e){return String(v);}})(t)));
 
   G.Prueba = G.Prueba || {};
   G.Prueba.armar = function () {

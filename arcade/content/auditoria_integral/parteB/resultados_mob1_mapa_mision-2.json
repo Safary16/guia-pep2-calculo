@@ -1,0 +1,52 @@
+[
+ {
+  "id": "mapa",
+  "alto": 775,
+  "mala": false,
+  "culpables": [],
+  "nCulpables": 0,
+  "titulo": "⚓ El Puerto de las Integrales",
+  "shot": "parteB_mob1_mapa.png",
+  "errores_consola": []
+ },
+ {
+  "id": "slot-prologo",
+  "alto": 610,
+  "mala": false,
+  "culpables": [],
+  "nCulpables": 0,
+  "titulo": "📖 Prólogo de Safari",
+  "shot": "parteB_mob1_slot-prologo.png",
+  "errores_consola": []
+ },
+ {
+  "id": "slot-protocolo",
+  "alto": 2058,
+  "mala": false,
+  "culpables": [],
+  "nCulpables": 0,
+  "titulo": "🗓️ Campaña de 3 días",
+  "shot": "parteB_mob1_slot-protocolo.png",
+  "errores_consola": []
+ },
+ {
+  "id": "mision-1",
+  "alto": 14731,
+  "mala": false,
+  "culpables": [],
+  "nCulpables": 0,
+  "titulo": "Misión 1",
+  "shot": "parteB_mob1_mision-1.png",
+  "errores_consola": []
+ },
+ {
+  "id": "mision-2",
+  "alto": 15270,
+  "mala": false,
+  "culpables": [],
+  "nCulpables": 0,
+  "titulo": "Misión 2",
+  "shot": "parteB_mob1_mision-2.png",
+  "errores_consola": []
+ }
+]
