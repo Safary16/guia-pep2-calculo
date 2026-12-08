@@ -1,0 +1,966 @@
+{
+ "portada_prologo": [],
+ "campana": [
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "① Ejemplo completo comentado"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "② El mismo método con un hueco"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "③ Solo el enunciado (tu turno)"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "① Ejemplo completo comentado"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "② El mismo método con un hueco"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "③ Solo el enunciado (tu turno)"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "① Ejemplo completo comentado"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "② El mismo método con un hueco"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "③ Solo el enunciado (tu turno)"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "① Ejemplo completo comentado"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "② El mismo método con un hueco"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "③ Solo el enunciado (tu turno)"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "① Ejemplo completo comentado"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "② El mismo método con un hueco"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "③ Solo el enunciado (tu turno)"
+  }
+ ],
+ "mision1": [
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "① Ejemplo completo comentado"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "② El mismo método con un hueco"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "③ Solo el enunciado (tu turno)"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "① Ejemplo completo comentado"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "② El mismo método con un hueco"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "③ Solo el enunciado (tu turno)"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "① Ejemplo completo comentado"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "② El mismo método con un hueco"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "③ Solo el enunciado (tu turno)"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "① Ejemplo completo comentado"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "② El mismo método con un hueco"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "③ Solo el enunciado (tu turno)"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "① Ejemplo completo comentado"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "② El mismo método con un hueco"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "③ Solo el enunciado (tu turno)"
+  }
+ ],
+ "taller": [
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "① Ejemplo completo comentado"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "② El mismo método con un hueco"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "③ Solo el enunciado (tu turno)"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "① Ejemplo completo comentado"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "② El mismo método con un hueco"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "③ Solo el enunciado (tu turno)"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "① Ejemplo completo comentado"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "② El mismo método con un hueco"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "③ Solo el enunciado (tu turno)"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "① Ejemplo completo comentado"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "② El mismo método con un hueco"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "③ Solo el enunciado (tu turno)"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "① Ejemplo completo comentado"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "② El mismo método con un hueco"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "③ Solo el enunciado (tu turno)"
+  }
+ ],
+ "aduanero": [
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "① Ejemplo completo comentado"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "② El mismo método con un hueco"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "③ Solo el enunciado (tu turno)"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "① Ejemplo completo comentado"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "② El mismo método con un hueco"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "③ Solo el enunciado (tu turno)"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "① Ejemplo completo comentado"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "② El mismo método con un hueco"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "③ Solo el enunciado (tu turno)"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "① Ejemplo completo comentado"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "② El mismo método con un hueco"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "③ Solo el enunciado (tu turno)"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "① Ejemplo completo comentado"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "② El mismo método con un hueco"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "③ Solo el enunciado (tu turno)"
+  }
+ ],
+ "lab": [
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "① Ejemplo completo comentado"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "② El mismo método con un hueco"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "③ Solo el enunciado (tu turno)"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "① Ejemplo completo comentado"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "② El mismo método con un hueco"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "③ Solo el enunciado (tu turno)"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "① Ejemplo completo comentado"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "② El mismo método con un hueco"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "③ Solo el enunciado (tu turno)"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "① Ejemplo completo comentado"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "② El mismo método con un hueco"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "③ Solo el enunciado (tu turno)"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "① Ejemplo completo comentado"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "② El mismo método con un hueco"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "③ Solo el enunciado (tu turno)"
+  }
+ ],
+ "jefe": [
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "① Ejemplo completo comentado"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "② El mismo método con un hueco"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "③ Solo el enunciado (tu turno)"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "① Ejemplo completo comentado"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "② El mismo método con un hueco"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "③ Solo el enunciado (tu turno)"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "① Ejemplo completo comentado"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "② El mismo método con un hueco"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "③ Solo el enunciado (tu turno)"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "① Ejemplo completo comentado"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "② El mismo método con un hueco"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "③ Solo el enunciado (tu turno)"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "① Ejemplo completo comentado"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "② El mismo método con un hueco"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "③ Solo el enunciado (tu turno)"
+  }
+ ],
+ "torre": [
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "① Ejemplo completo comentado"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "② El mismo método con un hueco"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "③ Solo el enunciado (tu turno)"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "① Ejemplo completo comentado"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "② El mismo método con un hueco"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "③ Solo el enunciado (tu turno)"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "① Ejemplo completo comentado"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "② El mismo método con un hueco"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "③ Solo el enunciado (tu turno)"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "① Ejemplo completo comentado"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "② El mismo método con un hueco"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "③ Solo el enunciado (tu turno)"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "① Ejemplo completo comentado"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "② El mismo método con un hueco"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "③ Solo el enunciado (tu turno)"
+  }
+ ],
+ "flashcards": [
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "① Ejemplo completo comentado"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "② El mismo método con un hueco"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "③ Solo el enunciado (tu turno)"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "① Ejemplo completo comentado"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "② El mismo método con un hueco"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "③ Solo el enunciado (tu turno)"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "① Ejemplo completo comentado"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "② El mismo método con un hueco"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "③ Solo el enunciado (tu turno)"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "① Ejemplo completo comentado"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "② El mismo método con un hueco"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "③ Solo el enunciado (tu turno)"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "① Ejemplo completo comentado"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "② El mismo método con un hueco"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "③ Solo el enunciado (tu turno)"
+  }
+ ],
+ "audios": [
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "① Ejemplo completo comentado"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "② El mismo método con un hueco"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "③ Solo el enunciado (tu turno)"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "① Ejemplo completo comentado"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "② El mismo método con un hueco"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "③ Solo el enunciado (tu turno)"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "① Ejemplo completo comentado"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "② El mismo método con un hueco"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "③ Solo el enunciado (tu turno)"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "① Ejemplo completo comentado"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "② El mismo método con un hueco"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "③ Solo el enunciado (tu turno)"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "① Ejemplo completo comentado"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "② El mismo método con un hueco"
+  },
+  {
+   "tag": "SUMMARY",
+   "cls": "",
+   "w": 324,
+   "h": 26,
+   "txt": "③ Solo el enunciado (tu turno)"
+  }
+ ]
+}

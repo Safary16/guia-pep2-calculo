@@ -8,7 +8,7 @@
   const $ = (s, r) => (r || document).querySelector(s);
   const esc = t => String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
   const LSa = (k, d) => { try { return JSON.parse(localStorage.getItem('sa_' + k)) ?? d; } catch (e) { return d; } };
-  const LSs = (k, v) => localStorage.setItem('sa_' + k, JSON.stringify(v));
+  const LSs = (k, v) => { try { localStorage.setItem('sa_' + k, JSON.stringify(v)); } catch (e) { /* modo privado */ } };
 
   /* ---- 🃏 Flashcards SM-2 lite (espaciado real, no decorativo) ---- */
   G.Flash = {

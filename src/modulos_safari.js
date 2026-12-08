@@ -9,7 +9,7 @@
   const SA = (window.SA = window.SA || {});
   const LS = {
     get(k, d) { try { return JSON.parse(localStorage.getItem('sa_' + k)) ?? d; } catch (e) { return d; } },
-    set(k, v) { localStorage.setItem('sa_' + k, JSON.stringify(v)); }
+    set(k, v) { try { localStorage.setItem('sa_' + k, JSON.stringify(v)); } catch (e) { /* modo privado */ } }
   };
 
   /* ---------- 1 · FICHA DE VUELO DE ERRORES (autoexplicación) ---------- */
@@ -100,7 +100,7 @@
       const pintar = () => { $('#adn-estado').innerHTML = E
         ? `⏱ ${E.seg}s · 🎯 ${E.puntos} · 🔥 x${E.combo} · ${E.vistos}/${E.cola.length}` : '';
         const c = E && E.cola[E.vistos];
-        $('#adn-carta').textContent = c ? c.integral : '—'; };
+        $('#adn-carta').textContent = c ? c.integral : (E ? '—' : '▶ Toca una clasificación para empezar la ronda.'); };
       const fin = () => { clearInterval(timer); const pm = SA.Aduanero.postMortem(E);
         $('#adn-carta').textContent = '🏁 TURNO TERMINADO'; $('#adn-estado').innerHTML = '';
         $('#adn-out').innerHTML = `<p><b>${pm.puntos} puntos.</b> ${pm.drill}</p>` +

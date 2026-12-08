@@ -33,7 +33,7 @@
       <p class="caption">Inténtalos en papel ANTES de destapar. La solución paso a paso está para CUANDO te trabes — no antes.</p>` +
       temas.map(t => `<h3>${nombre(t)}</h3>` + (P.ejercicios || []).filter(e => e.tema === t).map(e =>
         `<details class="detalles"><summary>${esc(e.enunciado)} <span class="caption">${esc(e.fuente || '')}</span></summary>
-         <ol>${(e.pasos || []).map(p => `<li>${esc(p)}</li>`).join('')}</ol>
+         ${G.pasosHTML(e)}
          <p><b>Respuesta:</b> ${esc(e.resp)} <span class="caption">(error tipo: ${esc(e.err || '—')})</span></p></details>`).join('')).join('');
   };
 
@@ -64,7 +64,10 @@
     });
   };
 
-  G.Extras.render = function () { this.prologo(); this.taller(); this.minijefe(); this.emblemas(); };
+  G.Extras.render = function () {
+    if (this.__ok) return; this.__ok = true;   // doble-disparo: render UNA vez (P1 auditoría)
+    this.prologo(); this.taller(); this.minijefe(); this.emblemas();
+  };
   document.addEventListener('DOMContentLoaded', () => G.Extras.render());
   if (document.readyState !== 'loading') G.Extras.render();
 })();

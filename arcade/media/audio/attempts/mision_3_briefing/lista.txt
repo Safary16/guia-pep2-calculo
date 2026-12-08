@@ -1,5 +1,7 @@
 file '/home/shonores/Proyectos/guia-pep2-calculo/arcade/media/audio/attempts/mision_3_briefing/p00.mp3'
+file '/home/shonores/Proyectos/guia-pep2-calculo/arcade/media/audio/attempts/_aire_450ms.mp3'
 file '/home/shonores/Proyectos/guia-pep2-calculo/arcade/media/audio/attempts/mision_3_briefing/p01.mp3'
+file '/home/shonores/Proyectos/guia-pep2-calculo/arcade/media/audio/attempts/_aire_450ms.mp3'
 file '/home/shonores/Proyectos/guia-pep2-calculo/arcade/media/audio/attempts/mision_3_briefing/p02.mp3'
+file '/home/shonores/Proyectos/guia-pep2-calculo/arcade/media/audio/attempts/_aire_450ms.mp3'
 file '/home/shonores/Proyectos/guia-pep2-calculo/arcade/media/audio/attempts/mision_3_briefing/p03.mp3'
-file '/home/shonores/Proyectos/guia-pep2-calculo/arcade/media/audio/attempts/mision_3_briefing/p04.mp3'

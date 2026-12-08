@@ -13,12 +13,16 @@
   'use strict';
   const G = (window.G = window.G || {});
   const $ = (s, r) => (r || document).querySelector(s);
-  const esc = t => String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const esc = t => String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/\^\(n\+1\)/g,'ⁿ⁺¹').replace(/\^n\+1/g,'ⁿ⁺¹').replace(/\^n/g,'ⁿ')
+    .replace(/\^2/g,'²').replace(/\^3/g,'³').replace(/\^4/g,'⁴');
   const LSa = (k, d) => { try { return JSON.parse(localStorage.getItem('sa_' + k)) ?? d; } catch (e) { return d; } };
-  const LSs = (k, v) => localStorage.setItem('sa_' + k, JSON.stringify(v));
+  const LSs = (k, v) => { try { localStorage.setItem('sa_' + k, JSON.stringify(v)); } catch (e) { /* modo privado: seguir sin persistir */ } };
 
   /* ---- Normalización de respuestas (Unicode, sin LaTeX) ---- */
   G.norm = s => String(s || '').toLowerCase().trim()
+    .replace(/ⁿ⁺¹/g,'^(n+1)').replace(/ⁿ/g,'^n').replace(/²/g,'^2').replace(/³/g,'^3')
+    .replace(/·/g,'*').replace(/\bsen\b/g,'sin').replace(/\btg\b/g,'tan')
     .replace(/\s+/g,'').replace(/,/g,'.').replace(/½/g,'1/2').replace(/⅓/g,'1/3').replace(/¼/g,'1/4')
     .replace(/π/g,'pi').replace(/√/g,'sqrt').replace(/\^/g,'**').replace(/[−–]/g,'-')
     .replace(/^\+/, '').replace(/\+\+/g,'+');
@@ -52,7 +56,10 @@
 
   /* ---- Misiones: concepto, ejemplos desvanecidos, ejercicios con diagnóstico ---- */
   G.renderMisiones = function () {
+    if (G.__renderM_ok) return; G.__renderM_ok = true;   // doble-disparo: render UNA vez (P1 auditoría)
     const P = window.PACK || {};
+    G.problema = {};   // rebuild: incluye ids del addon venga por el camino que venga
+    (P.ejercicios || []).forEach(e => G.problema[e.id] = e);
     (P.misiones || []).forEach((m, i) => {
       let sec = $('#mision-' + (i + 1));
       if (!sec && i >= 5) { // misiones nuevas (p. ej. derivadas): crear sección completa al vuelo
@@ -94,14 +101,19 @@
 
   G.ejHTML = function (e, tema, k) {
     return `<div class="carta" id="ej-${e.id}"><p><b>${esc(e.enunciado)}</b> <span class="caption">${esc(e.fuente||'')}</span></p>
-      <p><input id="in-${e.id}" placeholder="tu respuesta (Unicode, ej: 1/2, √3, pi/4)…"> <button class="btn" onclick="G.verificar('${e.id}')">Verificar</button>
+      <p><input id="in-${e.id}" placeholder="tu respuesta… (ej: 1/2, √3, pi)"> <button class="btn" onclick="G.verificar('${e.id}')">Verificar</button>
       <button class="btn" onclick="G.pasos('${e.id}')">Ver pasos</button></p><div id="out-${e.id}"></div></div>`;
   };
 
   const RUTAS = { 'Pasar directo al resultado':'E-PRIM', 'Elegir u y dv':'E-LIATE', 'Hacer la cuenta':'E-ALG', 'Llegué a un resultado distinto':'E-FOND' };
   G.problema = {}; // id -> ejercicio
   (window.PACK && window.PACK.ejercicios || []).forEach(e => G.problema[e.id] = e);
-  G.pasos = id => { const e = G.problema[id]; $('#out-' + id).innerHTML = e ? `<ol>${(e.pasos||[]).map(p=>`<li>${esc(p)}</li>`).join('')}</ol>` : ''; };
+  G.pasosHTML = function (e) {
+    const enriq = ((window.PACK_PASOS || {})[e.id] || {}).pasos;
+    const ps = (enriq && enriq.length) ? enriq : (e.pasos || []).map(p => ({ hizo: p, porque: '' }));
+    return `<ol>${ps.map(p => `<li>${esc(p.hizo !== undefined ? p.hizo : p)}${p.porque ? `<small class="pq">…por qué: ${esc(p.porque)}</small>` : ''}</li>`).join('')}</ol>`;
+  };
+  G.pasos = id => { const e = G.problema[id]; $('#out-' + id).innerHTML = e ? G.pasosHTML(e) : ''; };
   G.verificar = function (id) {
     const e = G.problema[id]; if (!e) return;
     const dato = $('#in-' + id).value, out = $('#out-' + id);
@@ -126,14 +138,14 @@
 
   /* ---- 🔍 Inspector de Contenedores: caza el error plantado ---- */
   G.plantadoHTML = function (tema, P) {
-    const p = (P.plantados||[]).filter(x => x.tema === tema)[0]; if (!p) return '';
-    return `<h4>🔍 Inspector de contenedores — ¿dónde está el error?</h4>
+    const ps = (P.plantados||[]).filter(x => x.tema === tema);
+    return ps.map((p, pi) => `<h4>🔍 Inspector de contenedores — ¿dónde está el error? ${ps.length>1?`· caso ${pi+1}/${ps.length}`:''}</h4>
       <p class="caption">${esc(p.pista||'Solución ya hecha. Un paso tiene un defecto. Tócalo.')}</p>
-      <ol>${(p.solucion||[]).map((s,i) => `<li><button class="btn" onclick="G.cazar('${tema}',${i})">${esc(s)}</button></li>`).join('')}</ol><div id="insp-${tema}"></div>`;
+      <ol>${(p.solucion||[]).map((s,i) => `<li><button class="btn" onclick="G.cazar('${tema}',${pi},${i})">${esc(s)}</button></li>`).join('')}</ol><div id="insp-${tema}-${pi}"></div>`).join('');
   };
-  G.cazar = function (tema, idx) {
-    const p = ((window.PACK||{}).plantados||[]).filter(x => x.tema === tema)[0]; if (!p) return;
-    const out = $('#insp-' + tema);
+  G.cazar = function (tema, pi, idx) {
+    const p = ((window.PACK||{}).plantados||[]).filter(x => x.tema === tema)[pi]; if (!p) return;
+    const out = $('#insp-' + tema + '-' + pi); if (!out) return;
     if (idx === p.paso_error_idx) {
       G.xp.add(20);
       out.innerHTML = `<p>🎯 ¡Cazado! Era <code>${esc(p.error_code)}</code>. Así se corrige:</p><ol>${(p.corregido||[]).map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`;

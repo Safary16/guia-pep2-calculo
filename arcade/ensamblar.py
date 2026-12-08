@@ -60,6 +60,8 @@ tags += [
     '<script src="src/modulos_safari.js"></script>',
     '<script src="src/sa_lab.js"></script>',
     '<script src="src/extras_safari.js"></script>',
+    '<script src="src/modo_puerto.js"></script>',
+    '<script src="src/pack_pasos_patch.js"></script>',
 ]
 scripts = "\n".join(tags)
 
