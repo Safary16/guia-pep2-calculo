@@ -21,10 +21,16 @@
 
   /* ---- Normalización de respuestas (Unicode, sin LaTeX) ---- */
   G.norm = s => String(s || '').toLowerCase().trim()
-    .replace(/ⁿ⁺¹/g,'^(n+1)').replace(/ⁿ/g,'^n').replace(/²/g,'^2').replace(/³/g,'^3')
+    .replace(/ⁿ⁺¹/g,'^(n+1)').replace(/ⁿ/g,'^n').replace(/⁻¹/g,'^(-1)')
+    .replace(/([a-z0-9)])([⁰¹²³⁴⁵⁶⁷⁸⁹])/gi, (m0,a,d)=>a+'^'+({'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9'}[d]))
+    .replace(/²/g,'^2').replace(/³/g,'^3')
+    .replace(/\^/g,'**')
+    .replace(/\*\*/g,'\u0001')          // proteger potencia del barrido de multiplicación
+    .replace(/[*·∙]/g,'')               // multiplicación implícita ≡ explícita (5x ≡ 5*x)
+    .replace(/\u0001/g,'**')
     .replace(/·/g,'*').replace(/\bsen\b/g,'sin').replace(/\btg\b/g,'tan')
     .replace(/\s+/g,'').replace(/,/g,'.').replace(/½/g,'1/2').replace(/⅓/g,'1/3').replace(/¼/g,'1/4')
-    .replace(/π/g,'pi').replace(/√/g,'sqrt').replace(/\^/g,'**').replace(/[−–]/g,'-')
+    .replace(/π/g,'pi').replace(/√/g,'sqrt').replace(/[−–]/g,'-')
     .replace(/^\+/, '').replace(/\+\+/g,'+');
   G.ok = (dato, respuestas) => {
     const n = G.norm(dato);
