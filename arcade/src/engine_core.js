@@ -106,7 +106,7 @@
   G.aulaHTML = function (tema) {
     const A = ((window.PACK_AULA || {})[tema]); if (!A) return '';
     const err = (A.errores || []).map(x => `<p class="trampa">⚠ ${esc(x)}</p>`).join('');
-    return `<details class="detalles"><summary>🎓 Ver la CLASE del tema (5 min, antes de los ejercicios)</summary>
+    return `<details class="detalles" open><summary>🎓 CLASE OBLIGATORIA del tema (léela PRIMERO, 5 min) — luego practica abajo</summary>
       <h4>${esc(A.titulo || tema)}</h4>
       <p><b>🌊 El motivo real:</b> ${esc(A.motivo || '')}</p>
       <p><b>🧠 La idea central (en humano):</b> ${esc(A.idea || '')}</p>

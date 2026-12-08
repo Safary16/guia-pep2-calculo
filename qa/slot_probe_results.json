@@ -1,0 +1,1269 @@
+{
+ "results": {
+  "mapa": {
+   "id": "mapa",
+   "exists": true,
+   "activa": true,
+   "display": "block",
+   "rect": {
+    "x": 0,
+    "y": 58,
+    "width": 390,
+    "height": 775.25,
+    "top": 58,
+    "right": 390,
+    "bottom": 833.25,
+    "left": 0
+   },
+   "textLen": 455,
+   "htmlLen": 6066,
+   "anomalias": [],
+   "vacios": [],
+   "slotsEmpty": [],
+   "imgsRotas": [],
+   "canvas": [],
+   "activa_real": "mapa",
+   "shot": "/home/shonores/Proyectos/guia-pep2-calculo/qa/slot_01_mapa.png"
+  },
+  "slot-prueba": {
+   "id": "slot-prueba",
+   "exists": true,
+   "activa": true,
+   "display": "block",
+   "rect": {
+    "x": 0,
+    "y": 671.734375,
+    "width": 390,
+    "height": 2104.828125,
+    "top": 671.734375,
+    "right": 390,
+    "bottom": 2776.5625,
+    "left": 0
+   },
+   "textLen": 7196,
+   "htmlLen": 11164,
+   "anomalias": [],
+   "vacios": [],
+   "slotsEmpty": [],
+   "imgsRotas": [],
+   "canvas": [],
+   "activa_real": "slot-prueba",
+   "shot": "/home/shonores/Proyectos/guia-pep2-calculo/qa/slot_02_prueba_blanca.png"
+  },
+  "slot-prologo": {
+   "id": "slot-prologo",
+   "exists": true,
+   "activa": true,
+   "display": "block",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "width": 0,
+    "height": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0,
+    "left": 0
+   },
+   "textLen": 800,
+   "htmlLen": 872,
+   "anomalias": [],
+   "vacios": [],
+   "slotsEmpty": [],
+   "imgsRotas": [],
+   "canvas": [],
+   "activa_real": "slot-prologo",
+   "shot": "/home/shonores/Proyectos/guia-pep2-calculo/qa/slot_03_prologo.png"
+  },
+  "slot-protocolo": {
+   "id": "slot-protocolo",
+   "exists": true,
+   "activa": true,
+   "display": "block",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "width": 0,
+    "height": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0,
+    "left": 0
+   },
+   "textLen": 2801,
+   "htmlLen": 6112,
+   "anomalias": [],
+   "vacios": [],
+   "slotsEmpty": [],
+   "imgsRotas": [],
+   "canvas": [],
+   "activa_real": "slot-protocolo",
+   "shot": "/home/shonores/Proyectos/guia-pep2-calculo/qa/slot_04_campana.png"
+  },
+  "mision-1": {
+   "id": "mision-1",
+   "exists": true,
+   "activa": true,
+   "display": "block",
+   "rect": {
+    "x": 16,
+    "y": 627.34375,
+    "width": 358,
+    "height": 12437.296875,
+    "top": 627.34375,
+    "right": 374,
+    "bottom": 13064.640625,
+    "left": 16
+   },
+   "textLen": 8014,
+   "htmlLen": 24979,
+   "anomalias": [],
+   "vacios": [
+    {
+     "tag": "IMG",
+     "id": null,
+     "cls": "emblema",
+     "w": 72,
+     "h": 72,
+     "bg": false,
+     "border": true,
+     "txt": "Misión 1\n    M1 — El Contenedor CamufladoEl ETA del barco es"
+    },
+    {
+     "tag": "INPUT",
+     "id": "in-sust-01",
+     "cls": null,
+     "w": 210,
+     "h": 32,
+     "bg": true,
+     "border": true,
+     "txt": "Verificar ✍️\n      💡 Pista 1\n      Pista 2\n      Pista 3\n  "
+    },
+    {
+     "tag": "INPUT",
+     "id": "in-sust-02",
+     "cls": null,
+     "w": 210,
+     "h": 32,
+     "bg": true,
+     "border": true,
+     "txt": "Verificar ✍️\n      💡 Pista 1\n      Pista 2\n      Pista 3\n  "
+    },
+    {
+     "tag": "INPUT",
+     "id": "in-sust-03",
+     "cls": null,
+     "w": 210,
+     "h": 32,
+     "bg": true,
+     "border": true,
+     "txt": "Verificar ✍️\n      💡 Pista 1\n      Pista 2\n      Pista 3\n  "
+    },
+    {
+     "tag": "INPUT",
+     "id": "in-sust-04",
+     "cls": null,
+     "w": 210,
+     "h": 32,
+     "bg": true,
+     "border": true,
+     "txt": "Verificar ✍️\n      💡 Pista 1\n      Pista 2\n      Pista 3\n  "
+    },
+    {
+     "tag": "INPUT",
+     "id": "in-sust-05",
+     "cls": null,
+     "w": 210,
+     "h": 32,
+     "bg": true,
+     "border": true,
+     "txt": "Verificar ✍️\n      💡 Pista 1\n      Pista 2\n      Pista 3\n  "
+    },
+    {
+     "tag": "INPUT",
+     "id": "in-sust-06",
+     "cls": null,
+     "w": 210,
+     "h": 32,
+     "bg": true,
+     "border": true,
+     "txt": "Verificar ✍️\n      💡 Pista 1\n      Pista 2\n      Pista 3\n  "
+    },
+    {
+     "tag": "INPUT",
+     "id": "in-ocr-01",
+     "cls": null,
+     "w": 210,
+     "h": 32,
+     "bg": true,
+     "border": true,
+     "txt": "Verificar ✍️\n      💡 Pista 1\n      Pista 2\n      Pista 3\n  "
+    },
+    {
+     "tag": "INPUT",
+     "id": "in-ocr-02",
+     "cls": null,
+     "w": 210,
+     "h": 32,
+     "bg": true,
+     "border": true,
+     "txt": "Verificar ✍️\n      💡 Pista 1\n      Pista 2\n      Pista 3\n  "
+    },
+    {
+     "tag": "INPUT",
+     "id": "in-ocr-03",
+     "cls": null,
+     "w": 210,
+     "h": 32,
+     "bg": true,
+     "border": true,
+     "txt": "Verificar ✍️\n      💡 Pista 1\n      Pista 2\n      Pista 3\n  "
+    },
+    {
+     "tag": "INPUT",
+     "id": "in-ocr-04",
+     "cls": null,
+     "w": 210,
+     "h": 32,
+     "bg": true,
+     "border": true,
+     "txt": "Verificar ✍️\n      💡 Pista 1\n      Pista 2\n      Pista 3\n  "
+    },
+    {
+     "tag": "INPUT",
+     "id": "in-ocr-05",
+     "cls": null,
+     "w": 210,
+     "h": 32,
+     "bg": true,
+     "border": true,
+     "txt": "Verificar ✍️\n      💡 Pista 1\n      Pista 2\n      Pista 3\n  "
+    },
+    {
+     "tag": "INPUT",
+     "id": "in-ocr-06",
+     "cls": null,
+     "w": 210,
+     "h": 32,
+     "bg": true,
+     "border": true,
+     "txt": "Verificar ✍️\n      💡 Pista 1\n      Pista 2\n      Pista 3\n  "
+    },
+    {
+     "tag": "INPUT",
+     "id": "in-PZ.02",
+     "cls": null,
+     "w": 210,
+     "h": 32,
+     "bg": true,
+     "border": true,
+     "txt": "Verificar ✍️\n      💡 Pista 1\n      Pista 2\n      Pista 3\n  "
+    }
+   ],
+   "slotsEmpty": [],
+   "imgsRotas": [],
+   "canvas": [],
+   "activa_real": "mision-1",
+   "shot": "/home/shonores/Proyectos/guia-pep2-calculo/qa/slot_05_mision1.png"
+  },
+  "mision-2": {
+   "id": "mision-2",
+   "exists": true,
+   "activa": true,
+   "display": "block",
+   "rect": {
+    "x": 16,
+    "y": 627.34375,
+    "width": 358,
+    "height": 12654.828125,
+    "top": 627.34375,
+    "right": 374,
+    "bottom": 13282.171875,
+    "left": 16
+   },
+   "textLen": 8608,
+   "htmlLen": 25509,
+   "anomalias": [],
+   "vacios": [
+    {
+     "tag": "IMG",
+     "id": null,
+     "cls": "emblema",
+     "w": 72,
+     "h": 72,
+     "bg": false,
+     "border": true,
+     "txt": "Misión 2\n    M2 — Dos Grúas y una Factura IncómodaHay dos gr"
+    },
+    {
+     "tag": "INPUT",
+     "id": "in-part-01",
+     "cls": null,
+     "w": 210,
+     "h": 32,
+     "bg": true,
+     "border": true,
+     "txt": "Verificar ✍️\n      💡 Pista 1\n      Pista 2\n      Pista 3\n  "
+    },
+    {
+     "tag": "INPUT",
+     "id": "in-part-02",
+     "cls": null,
+     "w": 210,
+     "h": 32,
+     "bg": true,
+     "border": true,
+     "txt": "Verificar ✍️\n      💡 Pista 1\n      Pista 2\n      Pista 3\n  "
+    },
+    {
+     "tag": "INPUT",
+     "id": "in-part-03",
+     "cls": null,
+     "w": 210,
+     "h": 32,
+     "bg": true,
+     "border": true,
+     "txt": "Verificar ✍️\n      💡 Pista 1\n      Pista 2\n      Pista 3\n  "
+    },
+    {
+     "tag": "INPUT",
+     "id": "in-part-04",
+     "cls": null,
+     "w": 210,
+     "h": 32,
+     "bg": true,
+     "border": true,
+     "txt": "Verificar ✍️\n      💡 Pista 1\n      Pista 2\n      Pista 3\n  "
+    },
+    {
+     "tag": "INPUT",
+     "id": "in-part-05",
+     "cls": null,
+     "w": 210,
+     "h": 32,
+     "bg": true,
+     "border": true,
+     "txt": "Verificar ✍️\n      💡 Pista 1\n      Pista 2\n      Pista 3\n  "
+    },
+    {
+     "tag": "INPUT",
+     "id": "in-part-06",
+     "cls": null,
+     "w": 210,
+     "h": 32,
+     "bg": true,
+     "border": true,
+     "txt": "Verificar ✍️\n      💡 Pista 1\n      Pista 2\n      Pista 3\n  "
+    },
+    {
+     "tag": "INPUT",
+     "id": "in-PZ.03",
+     "cls": null,
+     "w": 210,
+     "h": 32,
+     "bg": true,
+     "border": true,
+     "txt": "Verificar ✍️\n      💡 Pista 1\n      Pista 2\n      Pista 3\n  "
+    },
+    {
+     "tag": "INPUT",
+     "id": "in-PZ.04",
+     "cls": null,
+     "w": 210,
+     "h": 32,
+     "bg": true,
+     "border": true,
+     "txt": "Verificar ✍️\n      💡 Pista 1\n      Pista 2\n      Pista 3\n  "
+    },
+    {
+     "tag": "INPUT",
+     "id": "in-PZ.05",
+     "cls": null,
+     "w": 210,
+     "h": 32,
+     "bg": true,
+     "border": true,
+     "txt": "Verificar ✍️\n      💡 Pista 1\n      Pista 2\n      Pista 3\n  "
+    },
+    {
+     "tag": "INPUT",
+     "id": "in-PZ.06",
+     "cls": null,
+     "w": 210,
+     "h": 32,
+     "bg": true,
+     "border": true,
+     "txt": "Verificar ✍️\n      💡 Pista 1\n      Pista 2\n      Pista 3\n  "
+    },
+    {
+     "tag": "INPUT",
+     "id": "in-PZ.07",
+     "cls": null,
+     "w": 210,
+     "h": 32,
+     "bg": true,
+     "border": true,
+     "txt": "Verificar ✍️\n      💡 Pista 1\n      Pista 2\n      Pista 3\n  "
+    },
+    {
+     "tag": "INPUT",
+     "id": "in-PZ.08",
+     "cls": null,
+     "w": 210,
+     "h": 32,
+     "bg": true,
+     "border": true,
+     "txt": "Verificar ✍️\n      💡 Pista 1\n      Pista 2\n      Pista 3\n  "
+    },
+    {
+     "tag": "INPUT",
+     "id": "in-PZ.12",
+     "cls": null,
+     "w": 210,
+     "h": 32,
+     "bg": true,
+     "border": true,
+     "txt": "Verificar ✍️\n      💡 Pista 1\n      Pista 2\n      Pista 3\n  "
+    }
+   ],
+   "slotsEmpty": [],
+   "imgsRotas": [],
+   "canvas": [],
+   "activa_real": "mision-2",
+   "shot": "/home/shonores/Proyectos/guia-pep2-calculo/qa/slot_06_mision2.png"
+  },
+  "mision-3": {
+   "id": "mision-3",
+   "exists": true,
+   "activa": true,
+   "display": "block",
+   "rect": {
+    "x": 16,
+    "y": 627.34375,
+    "width": 358,
+    "height": 11952.8125,
+    "top": 627.34375,
+    "right": 374,
+    "bottom": 12580.15625,
+    "left": 16
+   },
+   "textLen": 8544,
+   "htmlLen": 24079,
+   "anomalias": [],
+   "vacios": [
+    {
+     "tag": "IMG",
+     "id": null,
+     "cls": "emblema",
+     "w": 72,
+     "h": 72,
+     "bg": false,
+     "border": true,
+     "txt": "Misión 3\n    M3 — El Sensor que Sabía lo que EntrabaEl senso"
+    },
+    {
+     "tag": "INPUT",
+     "id": "in-tfc-01",
+     "cls": null,
+     "w": 210,
+     "h": 32,
+     "bg": true,
+     "border": true,
+     "txt": "Verificar ✍️\n      💡 Pista 1\n      Pista 2\n      Pista 3\n  "
+    },
+    {
+     "tag": "INPUT",
+     "id": "in-tfc-02",
+     "cls": null,
+     "w": 210,
+     "h": 32,
+     "bg": true,
+     "border": true,
+     "txt": "Verificar ✍️\n      💡 Pista 1\n      Pista 2\n      Pista 3\n  "
+    },
+    {
+     "tag": "INPUT",
+     "id": "in-tfc-03",
+     "cls": null,
+     "w": 210,
+     "h": 32,
+     "bg": true,
+     "border": true,
+     "txt": "Verificar ✍️\n      💡 Pista 1\n      Pista 2\n      Pista 3\n  "
+    },
+    {
+     "tag": "INPUT",
+     "id": "in-tfc-04",
+     "cls": null,
+     "w": 210,
+     "h": 32,
+     "bg": true,
+     "border": true,
+     "txt": "Verificar ✍️\n      💡 Pista 1\n      Pista 2\n      Pista 3\n  "
+    },
+    {
+     "tag": "INPUT",
+     "id": "in-tfc-05",
+     "cls": null,
+     "w": 210,
+     "h": 32,
+     "bg": true,
+     "border": true,
+     "txt": "Verificar ✍️\n      💡 Pista 1\n      Pista 2\n      Pista 3\n  "
+    },
+    {
+     "tag": "INPUT",
+     "id": "in-tfc-06",
+     "cls": null,
+     "w": 210,
+     "h": 32,
+     "bg": true,
+     "border": true,
+     "txt": "Verificar ✍️\n      💡 Pista 1\n      Pista 2\n      Pista 3\n  "
+    },
+    {
+     "tag": "INPUT",
+     "id": "in-ocr-18",
+     "cls": null,
+     "w": 210,
+     "h": 32,
+     "bg": true,
+     "border": true,
+     "txt": "Verificar ✍️\n      💡 Pista 1\n      Pista 2\n      Pista 3\n  "
+    },
+    {
+     "tag": "INPUT",
+     "id": "in-ocr-19",
+     "cls": null,
+     "w": 210,
+     "h": 32,
+     "bg": true,
+     "border": true,
+     "txt": "Verificar ✍️\n      💡 Pista 1\n      Pista 2\n      Pista 3\n  "
+    },
+    {
+     "tag": "INPUT",
+     "id": "in-PZ.01",
+     "cls": null,
+     "w": 210,
+     "h": 32,
+     "bg": true,
+     "border": true,
+     "txt": "Verificar ✍️\n      💡 Pista 1\n      Pista 2\n      Pista 3\n  "
+    },
+    {
+     "tag": "INPUT",
+     "id": "in-PZ.09",
+     "cls": null,
+     "w": 210,
+     "h": 32,
+     "bg": true,
+     "border": true,
+     "txt": "Verificar ✍️\n      💡 Pista 1\n      Pista 2\n      Pista 3\n  "
+    },
+    {
+     "tag": "INPUT",
+     "id": "in-PZ.10",
+     "cls": null,
+     "w": 210,
+     "h": 32,
+     "bg": true,
+     "border": true,
+     "txt": "Verificar ✍️\n      💡 Pista 1\n      Pista 2\n      Pista 3\n  "
+    },
+    {
+     "tag": "INPUT",
+     "id": "in-PZ.11",
+     "cls": null,
+     "w": 210,
+     "h": 32,
+     "bg": true,
+     "border": true,
+     "txt": "Verificar ✍️\n      💡 Pista 1\n      Pista 2\n      Pista 3\n  "
+    }
+   ],
+   "slotsEmpty": [],
+   "imgsRotas": [],
+   "canvas": [],
+   "activa_real": "mision-3",
+   "shot": "/home/shonores/Proyectos/guia-pep2-calculo/qa/slot_07_mision3.png"
+  },
+  "mision-4": {
+   "id": "mision-4",
+   "exists": true,
+   "activa": true,
+   "display": "block",
+   "rect": {
+    "x": 16,
+    "y": 627.34375,
+    "width": 358,
+    "height": 12414.5,
+    "top": 627.34375,
+    "right": 374,
+    "bottom": 13041.84375,
+    "left": 16
+   },
+   "textLen": 8042,
+   "htmlLen": 24875,
+   "anomalias": [],
+   "vacios": [
+    {
+     "tag": "IMG",
+     "id": null,
+     "cls": "emblema",
+     "w": 72,
+     "h": 72,
+     "bg": false,
+     "border": true,
+     "txt": "Misión 4\n    M4 — Aduana entre Dos LímitesAduana solo inspec"
+    },
+    {
+     "tag": "INPUT",
+     "id": "in-def-01",
+     "cls": null,
+     "w": 210,
+     "h": 32,
+     "bg": true,
+     "border": true,
+     "txt": "Verificar ✍️\n      💡 Pista 1\n      Pista 2\n      Pista 3\n  "
+    },
+    {
+     "tag": "INPUT",
+     "id": "in-def-02",
+     "cls": null,
+     "w": 210,
+     "h": 32,
+     "bg": true,
+     "border": true,
+     "txt": "Verificar ✍️\n      💡 Pista 1\n      Pista 2\n      Pista 3\n  "
+    },
+    {
+     "tag": "INPUT",
+     "id": "in-def-03",
+     "cls": null,
+     "w": 210,
+     "h": 32,
+     "bg": true,
+     "border": true,
+     "txt": "Verificar ✍️\n      💡 Pista 1\n      Pista 2\n      Pista 3\n  "
+    },
+    {
+     "tag": "INPUT",
+     "id": "in-def-04",
+     "cls": null,
+     "w": 210,
+     "h": 32,
+     "bg": true,
+     "border": true,
+     "txt": "Verificar ✍️\n      💡 Pista 1\n      Pista 2\n      Pista 3\n  "
+    },
+    {
+     "tag": "INPUT",
+     "id": "in-def-05",
+     "cls": null,
+     "w": 210,
+     "h": 32,
+     "bg": true,
+     "border": true,
+     "txt": "Verificar ✍️\n      💡 Pista 1\n      Pista 2\n      Pista 3\n  "
+    },
+    {
+     "tag": "INPUT",
+     "id": "in-def-06",
+     "cls": null,
+     "w": 210,
+     "h": 32,
+     "bg": true,
+     "border": true,
+     "txt": "Verificar ✍️\n      💡 Pista 1\n      Pista 2\n      Pista 3\n  "
+    },
+    {
+     "tag": "INPUT",
+     "id": "in-ocr-07",
+     "cls": null,
+     "w": 210,
+     "h": 32,
+     "bg": true,
+     "border": true,
+     "txt": "Verificar ✍️\n      💡 Pista 1\n      Pista 2\n      Pista 3\n  "
+    },
+    {
+     "tag": "INPUT",
+     "id": "in-ocr-08",
+     "cls": null,
+     "w": 210,
+     "h": 32,
+     "bg": true,
+     "border": true,
+     "txt": "Verificar ✍️\n      💡 Pista 1\n      Pista 2\n      Pista 3\n  "
+    },
+    {
+     "tag": "INPUT",
+     "id": "in-ocr-09",
+     "cls": null,
+     "w": 210,
+     "h": 32,
+     "bg": true,
+     "border": true,
+     "txt": "Verificar ✍️\n      💡 Pista 1\n      Pista 2\n      Pista 3\n  "
+    },
+    {
+     "tag": "INPUT",
+     "id": "in-ocr-10",
+     "cls": null,
+     "w": 210,
+     "h": 32,
+     "bg": true,
+     "border": true,
+     "txt": "Verificar ✍️\n      💡 Pista 1\n      Pista 2\n      Pista 3\n  "
+    },
+    {
+     "tag": "INPUT",
+     "id": "in-ocr-11",
+     "cls": null,
+     "w": 210,
+     "h": 32,
+     "bg": true,
+     "border": true,
+     "txt": "Verificar ✍️\n      💡 Pista 1\n      Pista 2\n      Pista 3\n  "
+    },
+    {
+     "tag": "INPUT",
+     "id": "in-ocr-12",
+     "cls": null,
+     "w": 210,
+     "h": 32,
+     "bg": true,
+     "border": true,
+     "txt": "Verificar ✍️\n      💡 Pista 1\n      Pista 2\n      Pista 3\n  "
+    },
+    {
+     "tag": "INPUT",
+     "id": "in-ocr-20",
+     "cls": null,
+     "w": 210,
+     "h": 32,
+     "bg": true,
+     "border": true,
+     "txt": "Verificar ✍️\n      💡 Pista 1\n      Pista 2\n      Pista 3\n  "
+    }
+   ],
+   "slotsEmpty": [],
+   "imgsRotas": [],
+   "canvas": [],
+   "activa_real": "mision-4",
+   "shot": "/home/shonores/Proyectos/guia-pep2-calculo/qa/slot_08_mision4.png"
+  },
+  "mision-5": {
+   "id": "mision-5",
+   "exists": true,
+   "activa": true,
+   "display": "block",
+   "rect": {
+    "x": 16,
+    "y": 627.34375,
+    "width": 358,
+    "height": 10886.96875,
+    "top": 627.34375,
+    "right": 374,
+    "bottom": 11514.3125,
+    "left": 16
+   },
+   "textLen": 7614,
+   "htmlLen": 22210,
+   "anomalias": [],
+   "vacios": [
+    {
+     "tag": "IMG",
+     "id": null,
+     "cls": "emblema",
+     "w": 72,
+     "h": 72,
+     "bg": false,
+     "border": true,
+     "txt": "Misión 5\n    M5 — El Patio no se Mide con OptimismoEl patio "
+    },
+    {
+     "tag": "INPUT",
+     "id": "in-area-01",
+     "cls": null,
+     "w": 210,
+     "h": 32,
+     "bg": true,
+     "border": true,
+     "txt": "Verificar ✍️\n      💡 Pista 1\n      Pista 2\n      Pista 3\n  "
+    },
+    {
+     "tag": "INPUT",
+     "id": "in-area-02",
+     "cls": null,
+     "w": 210,
+     "h": 32,
+     "bg": true,
+     "border": true,
+     "txt": "Verificar ✍️\n      💡 Pista 1\n      Pista 2\n      Pista 3\n  "
+    },
+    {
+     "tag": "INPUT",
+     "id": "in-area-03",
+     "cls": null,
+     "w": 210,
+     "h": 32,
+     "bg": true,
+     "border": true,
+     "txt": "Verificar ✍️\n      💡 Pista 1\n      Pista 2\n      Pista 3\n  "
+    },
+    {
+     "tag": "INPUT",
+     "id": "in-area-04",
+     "cls": null,
+     "w": 210,
+     "h": 32,
+     "bg": true,
+     "border": true,
+     "txt": "Verificar ✍️\n      💡 Pista 1\n      Pista 2\n      Pista 3\n  "
+    },
+    {
+     "tag": "INPUT",
+     "id": "in-area-05",
+     "cls": null,
+     "w": 210,
+     "h": 32,
+     "bg": true,
+     "border": true,
+     "txt": "Verificar ✍️\n      💡 Pista 1\n      Pista 2\n      Pista 3\n  "
+    },
+    {
+     "tag": "INPUT",
+     "id": "in-area-06",
+     "cls": null,
+     "w": 210,
+     "h": 32,
+     "bg": true,
+     "border": true,
+     "txt": "Verificar ✍️\n      💡 Pista 1\n      Pista 2\n      Pista 3\n  "
+    },
+    {
+     "tag": "INPUT",
+     "id": "in-ocr-13",
+     "cls": null,
+     "w": 210,
+     "h": 32,
+     "bg": true,
+     "border": true,
+     "txt": "Verificar ✍️\n      💡 Pista 1\n      Pista 2\n      Pista 3\n  "
+    },
+    {
+     "tag": "INPUT",
+     "id": "in-ocr-14",
+     "cls": null,
+     "w": 210,
+     "h": 32,
+     "bg": true,
+     "border": true,
+     "txt": "Verificar ✍️\n      💡 Pista 1\n      Pista 2\n      Pista 3\n  "
+    },
+    {
+     "tag": "INPUT",
+     "id": "in-ocr-15",
+     "cls": null,
+     "w": 210,
+     "h": 32,
+     "bg": true,
+     "border": true,
+     "txt": "Verificar ✍️\n      💡 Pista 1\n      Pista 2\n      Pista 3\n  "
+    },
+    {
+     "tag": "INPUT",
+     "id": "in-ocr-16",
+     "cls": null,
+     "w": 210,
+     "h": 32,
+     "bg": true,
+     "border": true,
+     "txt": "Verificar ✍️\n      💡 Pista 1\n      Pista 2\n      Pista 3\n  "
+    },
+    {
+     "tag": "INPUT",
+     "id": "in-ocr-17",
+     "cls": null,
+     "w": 210,
+     "h": 32,
+     "bg": true,
+     "border": true,
+     "txt": "Verificar ✍️\n      💡 Pista 1\n      Pista 2\n      Pista 3\n  "
+    }
+   ],
+   "slotsEmpty": [],
+   "imgsRotas": [],
+   "canvas": [],
+   "activa_real": "mision-5",
+   "shot": "/home/shonores/Proyectos/guia-pep2-calculo/qa/slot_09_mision5.png"
+  },
+  "mision-6": {
+   "id": "mision-6",
+   "exists": true,
+   "activa": true,
+   "display": "block",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "width": 0,
+    "height": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0,
+    "left": 0
+   },
+   "textLen": 5803,
+   "htmlLen": 14399,
+   "anomalias": [],
+   "vacios": [],
+   "slotsEmpty": [],
+   "imgsRotas": [],
+   "canvas": [],
+   "activa_real": "mision-6",
+   "shot": "/home/shonores/Proyectos/guia-pep2-calculo/qa/slot_10_mision6.png"
+  },
+  "mision-7": {
+   "id": "mision-7",
+   "exists": true,
+   "activa": true,
+   "display": "block",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "width": 0,
+    "height": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0,
+    "left": 0
+   },
+   "textLen": 6996,
+   "htmlLen": 15688,
+   "anomalias": [],
+   "vacios": [],
+   "slotsEmpty": [],
+   "imgsRotas": [],
+   "canvas": [],
+   "activa_real": "mision-7",
+   "shot": "/home/shonores/Proyectos/guia-pep2-calculo/qa/slot_11_mision7.png"
+  },
+  "slot-lab": {
+   "id": "slot-lab",
+   "exists": true,
+   "activa": true,
+   "display": "block",
+   "rect": {
+    "x": 16,
+    "y": 625.34375,
+    "width": 358,
+    "height": 2054.421875,
+    "top": 625.34375,
+    "right": 374,
+    "bottom": 2679.765625,
+    "left": 16
+   },
+   "textLen": 1053,
+   "htmlLen": 3278,
+   "anomalias": [],
+   "vacios": [
+    {
+     "tag": "CANVAS",
+     "id": "sa-grua-gauge",
+     "cls": null,
+     "w": 324,
+     "h": 150,
+     "bg": true,
+     "border": true,
+     "txt": "🏗️ Grúa acumuladorav(t) → ∫v = h(t)La grúa jala contenedore"
+    },
+    {
+     "tag": "INPUT",
+     "id": "sa-grua-t",
+     "cls": null,
+     "w": 324,
+     "h": 38,
+     "bg": true,
+     "border": false,
+     "txt": "t (s)0,0 s"
+    },
+    {
+     "tag": "CANVAS",
+     "id": "sa-grua-stack",
+     "cls": null,
+     "w": 324,
+     "h": 230,
+     "bg": true,
+     "border": true,
+     "txt": "🏗️ Grúa acumuladorav(t) → ∫v = h(t)La grúa jala contenedore"
+    },
+    {
+     "tag": "CANVAS",
+     "id": "sa-canal-curve",
+     "cls": null,
+     "w": 324,
+     "h": 210,
+     "bg": true,
+     "border": true,
+     "txt": "🌊 Canal del contadorf(x) → ∫f = A(x)El canal vierte al pati"
+    },
+    {
+     "tag": "INPUT",
+     "id": "sa-canal-x",
+     "cls": null,
+     "w": 324,
+     "h": 38,
+     "bg": true,
+     "border": false,
+     "txt": "x (s)1,57 s"
+    }
+   ],
+   "slotsEmpty": [],
+   "imgsRotas": [],
+   "canvas": [
+    {
+     "w": 644,
+     "h": 300
+    },
+    {
+     "w": 644,
+     "h": 460
+    },
+    {
+     "w": 644,
+     "h": 420
+    }
+   ],
+   "activa_real": "slot-lab",
+   "shot": "/home/shonores/Proyectos/guia-pep2-calculo/qa/slot_12_lab.png"
+  },
+  "slot-aduanero": {
+   "id": "slot-aduanero",
+   "exists": true,
+   "activa": true,
+   "display": "block",
+   "rect": {
+    "x": 16,
+    "y": 597.34375,
+    "width": 358,
+    "height": 333.34375,
+    "top": 597.34375,
+    "right": 374,
+    "bottom": 930.6875,
+    "left": 16
+   },
+   "textLen": 229,
+   "htmlLen": 604,
+   "anomalias": [],
+   "vacios": [],
+   "slotsEmpty": [],
+   "imgsRotas": [],
+   "canvas": [],
+   "activa_real": "slot-aduanero",
+   "shot": "/home/shonores/Proyectos/guia-pep2-calculo/qa/slot_13_aduanero.png"
+  },
+  "slot-minijefe": {
+   "id": "slot-minijefe",
+   "exists": true,
+   "activa": true,
+   "display": "block",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "width": 0,
+    "height": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0,
+    "left": 0
+   },
+   "textLen": 676,
+   "htmlLen": 919,
+   "anomalias": [],
+   "vacios": [],
+   "slotsEmpty": [],
+   "imgsRotas": [],
+   "canvas": [],
+   "activa_real": "slot-minijefe",
+   "shot": "/home/shonores/Proyectos/guia-pep2-calculo/qa/slot_14_minijefe.png"
+  },
+  "slot-jefe": {
+   "id": "slot-jefe",
+   "exists": true,
+   "activa": true,
+   "display": "block",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "width": 0,
+    "height": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0,
+    "left": 0
+   },
+   "textLen": 192,
+   "htmlLen": 307,
+   "anomalias": [],
+   "vacios": [],
+   "slotsEmpty": [],
+   "imgsRotas": [],
+   "canvas": [],
+   "activa_real": "slot-jefe",
+   "shot": "/home/shonores/Proyectos/guia-pep2-calculo/qa/slot_15_jefe.png"
+  },
+  "slot-torre": {
+   "id": "slot-torre",
+   "exists": true,
+   "activa": true,
+   "display": "block",
+   "rect": {
+    "x": 16,
+    "y": 597.34375,
+    "width": 358,
+    "height": 327.34375,
+    "top": 597.34375,
+    "right": 374,
+    "bottom": 924.6875,
+    "left": 16
+   },
+   "textLen": 238,
+   "htmlLen": 417,
+   "anomalias": [],
+   "vacios": [],
+   "slotsEmpty": [],
+   "imgsRotas": [],
+   "canvas": [],
+   "activa_real": "slot-torre",
+   "shot": "/home/shonores/Proyectos/guia-pep2-calculo/qa/slot_16_torre.png"
+  },
+  "slot-taller": {
+   "id": "slot-taller",
+   "exists": true,
+   "activa": true,
+   "display": "block",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "width": 0,
+    "height": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0,
+    "left": 0
+   },
+   "textLen": 44355,
+   "htmlLen": 69239,
+   "anomalias": [],
+   "vacios": [],
+   "slotsEmpty": [],
+   "imgsRotas": [],
+   "canvas": [],
+   "activa_real": "slot-taller",
+   "shot": "/home/shonores/Proyectos/guia-pep2-calculo/qa/slot_17_taller.png"
+  },
+  "slot-audios": {
+   "id": "slot-audios",
+   "exists": true,
+   "activa": true,
+   "display": "block",
+   "rect": {
+    "x": 0,
+    "y": 605.34375,
+    "width": 390,
+    "height": 1439.609375,
+    "top": 605.34375,
+    "right": 390,
+    "bottom": 2044.953125,
+    "left": 0
+   },
+   "textLen": 426,
+   "htmlLen": 2089,
+   "anomalias": [],
+   "vacios": [],
+   "slotsEmpty": [],
+   "imgsRotas": [],
+   "canvas": [],
+   "activa_real": "slot-audios",
+   "shot": "/home/shonores/Proyectos/guia-pep2-calculo/qa/slot_18_audios.png"
+  },
+  "slot-flashcards": {
+   "id": "slot-flashcards",
+   "exists": true,
+   "activa": true,
+   "display": "block",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "width": 0,
+    "height": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0,
+    "left": 0
+   },
+   "textLen": 146,
+   "htmlLen": 330,
+   "anomalias": [],
+   "vacios": [],
+   "slotsEmpty": [],
+   "imgsRotas": [],
+   "canvas": [],
+   "activa_real": "slot-flashcards",
+   "shot": "/home/shonores/Proyectos/guia-pep2-calculo/qa/slot_19_flashcards.png"
+  },
+  "slot-ficha": {
+   "id": "slot-ficha",
+   "exists": true,
+   "activa": true,
+   "display": "block",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "width": 0,
+    "height": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0,
+    "left": 0
+   },
+   "textLen": 208,
+   "htmlLen": 443,
+   "anomalias": [],
+   "vacios": [],
+   "slotsEmpty": [],
+   "imgsRotas": [],
+   "canvas": [],
+   "activa_real": "slot-ficha",
+   "shot": "/home/shonores/Proyectos/guia-pep2-calculo/qa/slot_20_ficha.png"
+  },
+  "slot-vuelo": {
+   "id": "slot-vuelo",
+   "exists": true,
+   "activa": true,
+   "display": "block",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "width": 0,
+    "height": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0,
+    "left": 0
+   },
+   "textLen": 155,
+   "htmlLen": 266,
+   "anomalias": [],
+   "vacios": [],
+   "slotsEmpty": [],
+   "imgsRotas": [],
+   "canvas": [],
+   "activa_real": "slot-vuelo",
+   "shot": "/home/shonores/Proyectos/guia-pep2-calculo/qa/slot_21_vuelo.png"
+  }
+ },
+ "errs": []
+}
