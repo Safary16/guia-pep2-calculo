@@ -80,6 +80,7 @@
         `<h3>${esc(m.titulo || m.title)}</h3><p>${esc(m.briefing)}</p>
          <details><summary>🧠 Recuperación a ciegas (hazlo ANTES de seguir)</summary>
          <ol>${(m.recuperacion||[]).map(p=>`<li>${esc(p)}</li>`).join('')}</ol></details>`;
+      slot('slot-aula').innerHTML = G.aulaHTML(t);
       slot('slot-concepto').innerHTML = m.concepto || '';
       slot('slot-ejemplos').innerHTML = G.ejemplosHTML(t, P);
       slot('slot-ejercicios').innerHTML = '<h4>🎯 Ejercicios con diagnóstico</h4>' +
@@ -92,6 +93,18 @@
     G.xp.pintar();
   };
 
+  G.aulaHTML = function (tema) {
+    const A = ((window.PACK_AULA || {})[tema]); if (!A) return '';
+    const err = (A.errores || []).map(x => `<p class="trampa">⚠ ${esc(x)}</p>`).join('');
+    return `<details class="detalles"><summary>🎓 Ver la CLASE del tema (5 min, antes de los ejercicios)</summary>
+      <h4>${esc(A.titulo || tema)}</h4>
+      <p><b>🌊 El motivo real:</b> ${esc(A.motivo || '')}</p>
+      <p><b>🧠 La idea central (en humano):</b> ${esc(A.idea || '')}</p>
+      <div class="recuadro"><b>📐 Fórmula y su traducción:</b> ${esc(A.formal || '')}</div>
+      <p><b>🧮 Ejemplo narrao:</b> ${esc(A.ejemplo || '')}</p>
+      <p><b>⚠️ Lo que arruina exámenes:</b></p>${err}
+      <p class="pq">🛃 <b>Señal para El Aduanero:</b> ${esc(A.senal || '')}</p></details>`;
+  };
   G.ejemplosHTML = function (tema, P) {
     const ex = (P.ejemplos_fase||[]).filter(e => e.tema === tema)[0]; if (!ex) return '';
     return `<details open><summary>① Ejemplo completo comentado</summary><ol>${(ex.F1||[]).map(p=>`<li>${esc(p)}</li>`).join('')}</ol></details>

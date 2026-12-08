@@ -76,6 +76,7 @@ tags += [
     '<script src="src/prueba_blanca.js"></script>',
     '<script src="src/pack_pasos_patch.js"></script>',
     '<script src="src/pack_pistas_patch.js"></script>',
+    '<script src="src/pack_aula.js"></script>',
 ]
 scripts = "\n".join(tags)
 
