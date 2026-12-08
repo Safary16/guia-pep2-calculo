@@ -116,10 +116,37 @@
       <p class="pq">🛃 <b>Señal para El Aduanero:</b> ${esc(A.senal || '')}</p></details>`;
   };
   G.ejemplosHTML = function (tema, P) {
-    const ex = (P.ejemplos_fase||[]).filter(e => e.tema === tema)[0]; if (!ex) return '';
-    return `<details open><summary>① Ejemplo completo comentado</summary><ol>${(ex.F1||[]).map(p=>`<li>${esc(p)}</li>`).join('')}</ol></details>
-      <details><summary>② El mismo método con un hueco</summary><ol>${(ex.F2||[]).map(p=>`<li>${esc(p)}</li>`).join('')}</ol></details>
-      <details><summary>③ Solo el enunciado (tu turno)</summary><p>${esc(ex.F3||'')}</p></details>`;
+    const ex = (P.ejemplos_fase||[]).filter(e => e.tema === tema)[0];
+    const uid = 'ex-' + tema;
+    const solucion = ((ex && ex.F1) || []).map(p => `<li>${esc(p)}</li>`).join('') || '<li>(ejemplo del curso en la cápsula de arriba)</li>';
+    const hueco = ((ex && ex.F2) || []).map(p => `<li>${esc(p)}</li>`).join('');
+    return `<details class="detalles" open><summary>🔬 AQUÍ SE APRENDE: intenta tú PRIMERO (no leas la solución todavía…)</summary>
+      <p class="caption">Formato CPA: primero piensa/propón, después comparamos. Si pasas directo a la solución, tu cerebro solo practica LEER, no resolver.</p>
+      <p><b>① Tu intento (papel/libreta — questo no se guarda en ningún lado, es para pensar):</b><br>
+        ${esc((ex && ex.F3) || 'Resuelve el problema del ejemplo de arriba del inicio a fin, como si fuera tu prueba.')}
+        <textarea id="${uid}-borrador" rows="3" placeholder="escribe aquí tu desarrollo… (opcional si prefieres papel)"></textarea></p>
+      <p><b>② ¿Trabado? Dime DÓNDE (esto abre SOLO esa ayuda, sin regalar la cuenta):</b>
+        <div class="fila-botones">
+          <button class="btn" onclick="G.pistaEjemplo('${uid}','u')">¿Qué pongo en u?</button>
+          <button class="btn" onclick="G.pistaEjemplo('${uid}','du')">¿Cómo sale du / el dt?</button>
+          <button class="btn" onclick="G.pistaEjemplo('${uid}','todo')">No cambié TODO (¿qué se me quedó?)</button>
+          <button class="btn" onclick="G.pistaEjemplo('${uid}','resolver')">Ya armé la nueva integral, ¿la resuelvo cómo?</button>
+        </div><div id="${uid}-pistas"></div></p>
+      <p><b>③ ¿Ya lo intentaste al menos 5 minutos? Recién AHORA la solución completa narrada:</b></p>
+      <details class="detalles"><summary>📖 Solución completa del ejemplo (spoiler controlado…)</summary><ol>${solucion}</ol>
+      ${hueco ? `<p class="caption">(Rellena mentalmente los huecos del paso contra tu propio desarrollo: ${esc(hueco)})</p>` : ''}</details>
+      <p class="pq">🎯 <b>La lección (transfer):</b> la técnica de este ejemplo reaparece en los ejercicios de "Práctica" buscando la MISMA estructura — no la solución del ejemplo sino su CAMINO. Ve abajo y aplica el camino a un problema distinto.</p>
+    </details>`;
+  };
+  G.pistaEjemplo = function (uid, cual) {
+    const guias = {
+      u: 'elige u = la expresión interior cuya derivada (con signo) aparezca multiplicando. Ej.: dentro de una raíz, u = lo que está DENTRO de la raíz.',
+      du: 'deriva u respecto a la variable original: du = (derivada de u)·dt (o dx). NO asumas el diferencial viene igual — siempre se transforma.',
+      todo: 'revisa letra por letra el integrando original: cada suelta que quede con la variable vieja NO se transformó. Esa es la que se te escapó.',
+      resolver: 'tras cambiar TODO, debe quedar una integral elemental del formulario (potencias, exp, 1/u, etc.). Intégrala y, si es indefinida, agrega + C ahora.'
+    };
+    const t = document.getElementById(uid + '-pistas'); if (!t) return;
+    t.innerHTML += `<p class="pq">🧭 ${esc(guias[cual] || '')}</p>`;
   };
 
   G.ejHTML = function (e, tema, k) {
