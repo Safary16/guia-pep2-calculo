@@ -33,4 +33,5 @@ echo "== 5 · git =="
 git add -A
 git commit -m "v2: Misión Final — El Puerto de las Integrales (motor de diagnóstico, aduanero, lab, media Blablador)" || echo "   (nada que commitear)"
 git push origin HEAD
+git push origin HEAD:main   # Pages sirve desde main
 echo "== LISTO: publica en ~1-3 min en safary16.github.io/guia-pep2-calculo =="

@@ -59,6 +59,7 @@ tags += [
     '<script src="src/engine_extra.js"></script>',
     '<script src="src/modulos_safari.js"></script>',
     '<script src="src/sa_lab.js"></script>',
+    '<script src="src/extras_safari.js"></script>',
 ]
 scripts = "\n".join(tags)
 
