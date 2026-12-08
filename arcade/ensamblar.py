@@ -47,13 +47,17 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 </script>
 """
-MERGE_ADDON = ("<script>window.PACK=window.PACK||{};window.PACK_ADDON=window.PACK_ADDON||{};"
-              "Object.keys(window.PACK_ADDON).forEach(function(k){var a=window.PACK[k],b=window.PACK_ADDON[k];"
+MERGE_ADDON = ("<script>window.PACK=window.PACK||{};"
+              "['PACK_ADDON','PACK_BANCO'].forEach(function(srcs){var S=window[srcs]||{};"
+              "Object.keys(S).forEach(function(k){var a=window.PACK[k],b=S[k];"
               "window.PACK[k]=(Array.isArray(a)&&Array.isArray(b))?a.concat(b)"
-              ":(a&&b&&typeof a==='object'&&!Array.isArray(a))?Object.assign({},a,b):(b!==undefined?b:a);});</script>")
+              ":(a&&b&&typeof a==='object'&&!Array.isArray(a))?Object.assign({},a,b):(b!==undefined?b:a);});});</script>")
 tags = [FIX_NAV, '<script src="src/pack_data.js"></script>']
 if (SRC / 'pack_addon_derivadas.js').exists():
-    tags += ['<script src="src/pack_addon_derivadas.js"></script>', MERGE_ADDON]
+    tags += ['<script src="src/pack_addon_derivadas.js"></script>']
+if (SRC / 'pack_banco_extra.js').exists():
+    tags += ['<script src="src/pack_banco_extra.js"></script>']
+tags += [MERGE_ADDON]
 tags += [
     '<script src="src/engine_core.js"></script>',
     '<script src="src/engine_extra.js"></script>',
