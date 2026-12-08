@@ -22,8 +22,10 @@ Escribe en la Ficha de Vuelo con tus palabras lo que te confundió. Eso fija má
 - 🔥 **El Jefe** (∫x·cos x dx): úsalo 1 vez mañana tarde como simulacro cronometrado.
 
 ## Datos duros del examen (intel de la transcripción)
-- ✅ Entra: por partes + ILATE (la fórmula de partes la DAN, el formulario lo DAN — ¡ILATE lo sabes TÚ!),
-  sustitución, cadena, máx/mín (1ª y 2ª derivada), definida/TFC/áreas (lista oficial).
+- 🗓️ **PEP 2 en LÍNEA con Proctorio, se DESBLOQUEA mié 09-dic 19:15** (Moodle estaba bloqueado hasta esa hora).
+- ⚠️ **CONTRADICIÓN OFICIAL DETECTADA (Minería 08-12, clase 10):** un alumno preguntó si “aplicación de integral definida” entraba a PEP 2 y el profe respondió “**eso NO entra en la PEP 2, entra en la POR**”… pero el CALENDARIO oficial manda ese bloque a la PEP 2. Tu plan:**cubrir AMBOS** — estudia integral definida + áreas igual (la guía ya los trae), y confía en M6/M7 (derivadas) que la misma clase 11 confirmó con sus palabras que entran al PEP 2. Precaución no es nervio: es tener cubierta la ambigüedad del profe.
+- 🧊 La 'clase express' prometida (definida + TFC) podría llegar antes de la prueba: si aún la das esta tarde, trata de asistir aunque sea los minutos del TFC.
+- ✅ Entra: por partes + ILATE (la fórmula de partes la DAN, el formulario lo DAN — ¡ILATE lo sabes TÚ!), sustitución, cadena, máx/mín (1ª y 2ª derivada).
 - 🎯 Estilo: ejercicio matemático directo (más cuenta que disertación física).
 
 ## Trampas top (las de siempre, las caras)

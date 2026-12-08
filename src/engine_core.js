@@ -100,9 +100,41 @@
   };
 
   G.ejHTML = function (e, tema, k) {
+    const P = ((window.PACK_PISTAS || {})[e.id]) || {};
+    const herramientas = ['sustitucion', 'partes', 'directa', 'tfc', 'areas', 'cadena', 'extremos'];
+    const nombrar = {sustitucion:'🔁 Sustitución', partes:'🧰 Por partes', directa:'📗 Directa/tabla', tfc:'📡 TFC', areas:'🚢 Áreas', cadena:'⛓️ Cadena', extremos:'⛰️ Extremos'};
     return `<div class="carta" id="ej-${e.id}"><p><b>${esc(e.enunciado)}</b> <span class="caption">${esc(e.fuente||'')}</span></p>
-      <p><input id="in-${e.id}" placeholder="tu respuesta… (ej: 1/2, √3, pi)"> <button class="btn" onclick="G.verificar('${e.id}')">Verificar</button>
-      <button class="btn" onclick="G.pasos('${e.id}')">Ver pasos</button></p><div id="out-${e.id}"></div></div>`;
+      <p class="caption"><b>① Antes de calcular:</b> ¿qué herramienta usarías? (elige sin mirar nada más)</p>
+      <div class="fila-botones">${herramientas.map(hh => `<button class="btn" onclick="G.elegirHerr('${e.id}','${hh}')">${nombrar[hh]}</button>`).join('')}</div>
+      <div id="herr-${e.id}"></div>
+      <p><input id="in-${e.id}" placeholder="tu respuesta… (ej: 1/2, √3, pi)"> <button class="btn" onclick="G.verificar('${e.id}')">Verificar ✍️</button>
+      <button class="btn" onclick="G.pistaMas('${e.id}',1)">💡 Pista 1</button>
+      <button class="btn" onclick="G.pistaMas('${e.id}',2)">Pista 2</button>
+      <button class="btn" onclick="G.pistaMas('${e.id}',3)">Pista 3</button>
+      <button class="btn" onclick="G.pasos('${e.id}')">📖 Ver solución maestra</button></p><div id="out-${e.id}"></div></div>`;
+  };
+  G.elegirHerr = function (id, escogida) {
+    const e = G.problema[id], P = ((window.PACK_PISTAS || {})[id]) || {};
+    const ob = document.getElementById('herr-' + id); if (!ob) return;
+    const real = P.elige || e.err_map || '';
+    if (real && escogida === real) {
+      ob.innerHTML = '<p>✅ ¡Bien captado el patrón! Esa es la herramienta. Ahora CÚMPLALA: parte al primer paso.</p>';
+      if (window.G && G.xp) G.xp.add(5);
+    } else if (real) {
+      ob.innerHTML = '<p>🔴 Esa no es para ESTE caso — en la prueba elegir mal = perder minutos. Mira el enunciado otra vez con *ojos de aduana*: ¿hay dos familias multiplicadas (partes)? ¿aparece una expresión junto a SU derivada (sustitución)? ¿es directa del formulario? Y si aprendiste a mirar así, ¡elige de nuevo!</p>';
+      if (window.SA && SA.FichaVuelo) SA.FichaVuelo.add({ err:'E-PRIM', item:'elección: '+id, palabras:'Elegí '+escogida+' pero era '+real, correccion:P.patron||'' });
+    } else { ob.innerHTML = '<p>Sigue la intuición y comprobemos con la solución maestra ~</p>'; }
+  };
+  G.pistaMas = function (id, n) {
+    const P = ((window.PACK_PISTAS || {})[id]) || {};
+    const ob = document.getElementById('out-' + id);
+    const pist = (P.pistas || [])[n - 1] || '(pista en preparación)';
+    if (ob) ob.innerHTML += `<p class="pq">💡 Pista ${n}: ${esc(pist)}</p>`;
+    if (window.G && G.xp) G.xp.add(n >= 3 ? 1 : 2);
+  };
+  G.leccionHTML = function (e) {
+    const P = ((window.PACK_PISTAS || {})[e.id]) || {};
+    return P.leccion ? `<p class="pq">🎯 <b>La lección de este ejercicio:</b> ${esc(P.leccion)}${P.patron ? ` <span class="caption">(patrón: ${esc(P.patron)})</span>` : ''}</p>` : '';
   };
 
   const RUTAS = { 'Pasar directo al resultado':'E-PRIM', 'Elegir u y dv':'E-LIATE', 'Hacer la cuenta':'E-ALG', 'Llegué a un resultado distinto':'E-FOND' };
@@ -111,7 +143,7 @@
   G.pasosHTML = function (e) {
     const enriq = ((window.PACK_PASOS || {})[e.id] || {}).pasos;
     const ps = (enriq && enriq.length) ? enriq : (e.pasos || []).map(p => ({ hizo: p, porque: '' }));
-    return `<ol>${ps.map(p => `<li>${esc(p.hizo !== undefined ? p.hizo : p)}${p.porque ? `<small class="pq">…por qué: ${esc(p.porque)}</small>` : ''}</li>`).join('')}</ol>`;
+    return `<ol>${ps.map(p => `<li>${esc(p.hizo !== undefined ? p.hizo : p)}${p.porque ? `<small class="pq">…por qué: ${esc(p.porque)}</small>` : ''}</li>`).join('')}</ol>${G.leccionHTML ? G.leccionHTML(e) : ''}`;
   };
   const byId = id => document.getElementById(id);   // inmune a ids con punto (PZ.01)
   G.pasos = id => { const e = G.problema[id], t = byId('out-' + id); if (t && e) t.innerHTML = G.pasosHTML(e); };

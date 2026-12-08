@@ -79,14 +79,23 @@ Audios bajados vía yt-dlp HLS de los embeds Vimeo privados (con hash `h=`): `vi
 - **[76:00]** "quizás vamos a preguntar en la prueba [algo] más relacionado al ejercicio [de ecuaciones diferenciales], más que el lado físico".
 - **[88:00] CIERRE**: "con esta clase damos por **cerrada la parte de integrales indefinidas**; la próxima semana (clase express, la última) vamos a ver **integral definida y el Teorema Fundamental del Cálculo**, y con esa clase **cerramos el curso**". + "recuerden que la próxima semana tienen el control que entra derivado".
 
-→ **Conclusión del profe en clase 11: la PEP 2 (09-dic) entra principalmente contenido de derivadas (Control 2) + lo que queda: integral definida/TFC (visto en la clase express siguiente).** El calendario oficial dice "Integral definida, TFC, áreas". La guía s13-15 cubre justo eso.
+### Hallazgos clave de la CLASE 10 (semana 11, vimeo 1250390457) — MUY relevante para el temario:
+- El profe aclara fechas: **Control 2 = semana del 2 de diciembre**, **PEP 2 = muy probablemente 9 de diciembre** (misma semana de PEP de todos los ramos).
+- **Pregunta de un alumno (transcrita textualmente):** "¿Va a quedar la aplicación? Es que en el calendario, en la sección 4, sale que primero viene la PEP 2 y después sale **aplicación integral definida**. ¿Eso no va a entrar en la PEP 2 entonces?" → **Respuesta del profe: "Eso NO va a entrar en la PEP 2, obviamente. Va a entrar en la POR"** (Prueba de Oportunidad/Recuperación).
+- "Generalmente terminamos el curso con esta última parte que es **integral definida / TFC**… los que vayan a la POR les va a entrar esta materia también".
+
+### Ayudantía 6 (vimeo 1249378996, 26 min): repaso de sustitución y derivadas trigonométricas — sin anuncios de temario nuevo.
+
+⚠️ **CONTRADICCIÓN IMPORTANTE:** el calendario oficial dice PEP2 = "Integral definida, TFC, áreas", pero el profe en clase 10 dijo que la aplicación de integral definida entra en la **POR**, no en la PEP 2; y en clase 11 dijo que la PEP 2 entra contenido del Control 2 (derivadas). Seba vio "el temario en el PPT de la última clase" — para cubrir todas las bases, estudiar **ambos bloques**: derivadas (regla cadena, máx/mín, criterio 1ra/2da) + integral indefinida (sustitución, por partes) + integral definida/TFC/áreas (guía s13-15).
+
+→ **Recomendación de estudio para la PEP 2:** guía s13-15 (definida/TFC/áreas, ejercicios 6–16) + repaso de derivadas (cadena, máx/mín) + métodos de integración. El formulario y la fórmula de integración por partes estarán disponibles en la prueba (Proctorio).
 
 ## 7. Estado final
 
 - ✅ Índice completo del curso relevado (secciones 0–24)
 - ✅ 34 archivos descargados y verificados con `file(1)` (UT4, UT5 AP+PPT, 10 guías, carpetas clase 1–5, formularios)
 - ✅ Guía s13-15 OCR: ejercicios 6–16 (sustitución, TFC 1° y 2°, áreas, entre curvas, ec. diferencial)
-- ✅ Videos: 5 audios bajados de Vimeo privado; clase 11 transcrita completa (23 chunks, 45k chars); ayudantía 6 y clase 10 en transcripción
+- ✅ Videos: 5 audios bajados de Vimeo privado; **clase 11 (90 min) y clase 10 (102 min) transcritas completas**, ayudantía 6 (26 min) transcrita; transcripciones en `videos/transcripciones/`
 - ✅ PEP 2 en Moodle: bloqueada hasta 09-dic 19:15 (términos + disponibilidad); sin link de quiz accesible aún; foros vacíos; sin evento de reposición
 - ✅ Informe en este archivo
 
