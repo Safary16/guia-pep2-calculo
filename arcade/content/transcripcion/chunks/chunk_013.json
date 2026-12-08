@@ -1,0 +1,60 @@
+{
+  "chunk": 13,
+  "source_file": "chunk_013.wav",
+  "global_start_seconds": 3120,
+  "global_end_seconds": 3360,
+  "model": "faster-whisper-large-v3",
+  "language": "es",
+  "text": "Bien chicos, vamos a ver la resolución de los ejercicios, espero que hayan avanzado lo más que puedan, y si no, lo pueden comprobar acá, así que vamos a ver, entonces, en estos dos ejercicios, los primeros que están acá, tenemos que el u y el dv, el u es x porque va a ser algebraica, y dv va a ser e1 elevado a x, ¿cierto? Entonces, en la jerarquía y la t, el e está en la última, ¿cierto? Y el a está antes que ella, por lo tanto, esa es la elección, entonces, el du va a ser nuestro dx, y dv es el más sencillo, e1 elevado a x es la integral, la función original es la misma, por lo tanto, un día vi una vaca sin cola, vestida de uniforme, entonces, la integral nos queda 10. U por d. Dx e1 elevado a x menos integral de e1 elevado a x por dv, y la segunda integral es sencillísima, por lo tanto, sería e1 elevado a x menos, la integral de e1 elevado a x sería la misma, como es integral, sería la constante, eso fue rápido. Vamos con la segunda. Pero es que hay otro color para que se entienda que es la resolución. Vamos a ver si está ahí. Entonces, acá, que es muy parecido al ejemplo anterior, de hecho, es calcado, ¿verdad? Aquí, el u sería logaritmo natural, porque está logarítmico antes que la exponencial, y late, por lo tanto, sería logaritmo natural de x, y dv sería x cuadrado.",
+  "segments": [
+    {
+      "start": 126.96,
+      "end": 154.4,
+      "text": " Bien chicos, vamos a ver la resolución de los ejercicios, espero que hayan avanzado lo más que puedan, y si no, lo pueden comprobar acá, así que vamos a ver, entonces, en estos dos ejercicios, los primeros que están acá, tenemos que el u y el dv, el u es x porque va a ser algebraica, y dv va a ser e1 elevado a x, ¿cierto?"
+    },
+    {
+      "start": 154.4,
+      "end": 182.16,
+      "text": " Entonces, en la jerarquía y la t, el e está en la última, ¿cierto? Y el a está antes que ella, por lo tanto, esa es la elección, entonces, el du va a ser nuestro dx, y dv es el más sencillo, e1 elevado a x es la integral, la función original es la misma, por lo tanto, un día vi una vaca sin cola, vestida de uniforme, entonces, la integral nos queda 10."
+    },
+    {
+      "start": 183.62,
+      "end": 184.38,
+      "text": " U por d."
+    },
+    {
+      "start": 184.4,
+      "end": 211.27,
+      "text": " Dx e1 elevado a x menos integral de e1 elevado a x por dv, y la segunda integral es sencillísima, por lo tanto, sería e1 elevado a x menos, la integral de e1 elevado a x sería la misma, como es integral, sería la constante, eso fue rápido."
+    },
+    {
+      "start": 212.41,
+      "end": 214.35,
+      "text": " Vamos con la segunda."
+    },
+    {
+      "start": 216.13,
+      "end": 218.43,
+      "text": " Pero es que hay otro color para que se entienda que es la resolución."
+    },
+    {
+      "start": 219.45,
+      "end": 220.07,
+      "text": " Vamos a ver si está ahí."
+    },
+    {
+      "start": 223.15,
+      "end": 227.63,
+      "text": " Entonces, acá, que es muy parecido al ejemplo anterior, de hecho, es calcado, ¿verdad?"
+    },
+    {
+      "start": 228.81,
+      "end": 239.65,
+      "text": " Aquí, el u sería logaritmo natural, porque está logarítmico antes que la exponencial, y late, por lo tanto, sería logaritmo natural de x, y dv sería x cuadrado."
+    }
+  ],
+  "api_duration": 240.0,
+  "elapsed_seconds": 7.29,
+  "attempts": 1,
+  "completed_utc": "2026-12-08T04:43:11.277244+00:00"
+}

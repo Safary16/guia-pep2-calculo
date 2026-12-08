@@ -1,0 +1,150 @@
+{
+  "chunk": 6,
+  "source_file": "chunk_006.wav",
+  "global_start_seconds": 1440,
+  "global_end_seconds": 1680,
+  "model": "faster-whisper-large-v3",
+  "language": "es",
+  "text": "Entonces, hay una mnemotecnia muy fácil, utilizamos la mnemotecnia ILATE, que significa I-L-A-T-E, que es la jerarquía y lo escribí en ese orden, porque ILATE son las iniciales de los tipos de funciones que nos vamos a enfrentar, cuando es I va a ser de las funciones inversas, es decir, estas funciones inversas que no hemos trabajado mucho, pero son como arco tangente, arco seno, arco, arco coseno, así hay funciones que son inversas trigonométricas, que no estamos muy familiarizados, pero son esas, generalmente no se trabaja mucho en este curso, pero está. Cuando es de L, viene de logarítmica, ¿qué significa? Logarítmica, logaritmo de X, logaritmo natural de X, y así, ¿cierto? A de algebraica, viene de ahí, de la naturaleza algebraica, braica. Es decir, ¿cuáles son ellas? X cuadrados, 1 partido de X, por ejemplo, un número también, como si solo, un número, por ejemplo, el A, un 2, todas esas que son algebraicas, un X elevado va a ser de la naturaleza algebraica, ¿ya? La letra T va a ser trigonométrica, ¿ya? Y esa, por su nombre, queda clarísimo que puede ser coseno de X, seno de X, argente de X, todas esas, todas las que son funciones trigonométricas, aquí vemos suaveza. Y la E, cae en la teoría de exponencial, por ejemplo, el E1 elevado a X, el 2 elevado a X, todas las que sean con exponente, o sea, con la variable exponente, ¿cierto? Entonces, esto nos dice la jerarquía en cual podemos elegir el 1. Veamos un ejemplo, que en el ejemplo obviamente queda mucho más claro. Ejemplo. Integral. La función, X, coseno de X. Quiero que se den primero cuenta que, ¿qué es método de integración por parte? ¿Por qué? Porque, si se dan cuenta, y vemos la primera característica, es que son funciones que se están multiplicando. X por coseno. Coseno de X por X. Son funciones que se multiplican. Entonces, perfecto. Vamos a intentar hacer esto por método de integración por parte. Entonces, lo segundo es elegir el 1. Entonces, ¿cuál sería mi 1? Me doy cuenta que X, ¿qué categoría cae? Es una función algebraica. Y coseno de X es una función trigonométrica. Entonces, en la jerarquía de la T, ¿cuál está antes? ¿Está antes la T, trigonométrica, o está antes la algebraica? La algebraica sería 1. Exacto, ¿cierto?",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 34.32,
+      "text": " Entonces, hay una mnemotecnia muy fácil, utilizamos la mnemotecnia ILATE, que significa I-L-A-T-E, que es la jerarquía y lo escribí en ese orden, porque ILATE son las iniciales de los tipos de funciones que nos vamos a enfrentar, cuando es I va a ser de las funciones inversas, es decir, estas funciones inversas que no hemos trabajado mucho, pero son como arco tangente, arco seno,"
+    },
+    {
+      "start": 36.94,
+      "end": 47.98,
+      "text": " arco, arco coseno, así hay funciones que son inversas trigonométricas, que no estamos muy familiarizados, pero son esas, generalmente no se trabaja mucho en este curso, pero está."
+    },
+    {
+      "start": 48.96,
+      "end": 72.39,
+      "text": " Cuando es de L, viene de logarítmica, ¿qué significa? Logarítmica, logaritmo de X, logaritmo natural de X, y así, ¿cierto? A de algebraica, viene de ahí, de la naturaleza algebraica, braica."
+    },
+    {
+      "start": 73.57,
+      "end": 87.46,
+      "text": " Es decir, ¿cuáles son ellas? X cuadrados, 1 partido de X, por ejemplo, un número también, como si solo, un número, por ejemplo, el A, un 2,"
+    },
+    {
+      "start": 87.84,
+      "end": 110.03,
+      "text": " todas esas que son algebraicas, un X elevado va a ser de la naturaleza algebraica, ¿ya? La letra T va a ser trigonométrica, ¿ya? Y esa, por su nombre, queda clarísimo que puede ser coseno de X, seno de X,"
+    },
+    {
+      "start": 110.67,
+      "end": 114.59,
+      "text": " argente de X, todas esas, todas las que son funciones trigonométricas, aquí vemos suaveza."
+    },
+    {
+      "start": 115.73,
+      "end": 130.78,
+      "text": " Y la E, cae en la teoría de exponencial, por ejemplo, el E1 elevado a X, el 2 elevado a X, todas las que sean con exponente, o sea, con la variable exponente, ¿cierto?"
+    },
+    {
+      "start": 131.34,
+      "end": 140.12,
+      "text": " Entonces, esto nos dice la jerarquía en cual podemos elegir el 1. Veamos un ejemplo, que en el ejemplo obviamente queda mucho más claro."
+    },
+    {
+      "start": 140.12,
+      "end": 141.4,
+      "text": " Ejemplo."
+    },
+    {
+      "start": 144.02,
+      "end": 144.74,
+      "text": " Integral."
+    },
+    {
+      "start": 145.02,
+      "end": 150.46,
+      "text": " La función, X, coseno de X."
+    },
+    {
+      "start": 151.22,
+      "end": 156.04,
+      "text": " Quiero que se den primero cuenta que, ¿qué es método de integración por parte?"
+    },
+    {
+      "start": 156.94,
+      "end": 157.68,
+      "text": " ¿Por qué?"
+    },
+    {
+      "start": 160.66,
+      "end": 167.08,
+      "text": " Porque, si se dan cuenta, y vemos la primera característica, es que son funciones que se están multiplicando."
+    },
+    {
+      "start": 168.06,
+      "end": 169.34,
+      "text": " X por coseno."
+    },
+    {
+      "start": 170.24,
+      "end": 171.28,
+      "text": " Coseno de X por X."
+    },
+    {
+      "start": 172.14,
+      "end": 173.54,
+      "text": " Son funciones que se multiplican."
+    },
+    {
+      "start": 174.3,
+      "end": 178.08,
+      "text": " Entonces, perfecto. Vamos a intentar hacer esto por método de integración por parte."
+    },
+    {
+      "start": 179.06,
+      "end": 182.76,
+      "text": " Entonces, lo segundo es elegir el 1."
+    },
+    {
+      "start": 183.56,
+      "end": 185.08,
+      "text": " Entonces, ¿cuál sería mi 1?"
+    },
+    {
+      "start": 186.76,
+      "end": 191.4,
+      "text": " Me doy cuenta que X, ¿qué categoría cae?"
+    },
+    {
+      "start": 192.02,
+      "end": 194.66,
+      "text": " Es una función algebraica."
+    },
+    {
+      "start": 205.58,
+      "end": 213.72,
+      "text": " Y coseno de X es una función trigonométrica."
+    },
+    {
+      "start": 227.03,
+      "end": 231.83,
+      "text": " Entonces, en la jerarquía de la T, ¿cuál está antes?"
+    },
+    {
+      "start": 231.83,
+      "end": 235.75,
+      "text": " ¿Está antes la T, trigonométrica, o está antes la algebraica?"
+    },
+    {
+      "start": 236.13,
+      "end": 238.55,
+      "text": " La algebraica sería 1."
+    },
+    {
+      "start": 239.29,
+      "end": 239.85,
+      "text": " Exacto, ¿cierto?"
+    }
+  ],
+  "api_duration": 240.0,
+  "elapsed_seconds": 40.12,
+  "attempts": 1,
+  "completed_utc": "2026-12-08T04:33:52.651380+00:00"
+}

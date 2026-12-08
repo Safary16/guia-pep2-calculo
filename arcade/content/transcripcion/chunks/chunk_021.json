@@ -1,0 +1,145 @@
+{
+  "chunk": 21,
+  "source_file": "chunk_021.wav",
+  "global_start_seconds": 5040,
+  "global_end_seconds": 5280,
+  "model": "faster-whisper-large-v3",
+  "language": "es",
+  "text": "Perfecto, aquí tengo uno más intenso. Resuelva el problema de valor inicial. ¿Cuál es? La derivada, o sea, de i a de x es igual a, de i a de x es igual a x sobre t con i, y el dato me da que el i igual cero es igual a tres. Aquí tenemos un ejercicio sencillo de problema de valor inicial, una ecuación diferencial. Sencilla. Es para aplicar lo que hemos aprendido en estas semanas. Entonces, cuando tenemos un problema de ecuación diferencial de valor inicial como esto, lo que primero que hay que hacer es separar las variables. Lo que tienes x a un lado, lo que tienes i a otro lado. Entonces te das cuenta que en ambas partes podemos distribuir. El i pasa a la izquierda, el x pasa a la derecha. Por lo tanto, nos va a quedar i por de i igual a x de x. Y una vez que ya están ambos lados las mismas variables, aplicamos integración. La integración en este caso va a ser integral de i con respecto a de i igual a la integral de x con respecto a de x. Y se dan cuenta que son dos integrales ahora que hay que resolver. Pero son. Sencilla. Una hay que integrar con respecto a i y otra integrar con respecto a x. Vale. Entonces, aquí si integramos, como está con respecto a i, esta es la variable integral y sería un i elevado a i. Por lo tanto, sería i al cuadrado partido 2. Fíjense bien ahí. Y acá a la derecha va a ser un x al cuadrado partido 2. ¿Cómo ya? Integró, ponemos la constante de integración. Perfecto. ¿Cómo determinamos la constante de integración? Utilizando el problema de que x cuando x vale 0, i vale 3. Entonces, al reemplazar, en x igual 0 e igual 3 va a quedar 3 al cuadrado partido 2 igual a 0 más c. Por lo tanto, c vale 9. 9 partido 2. Por lo tanto, la ecuación o la función que nos están pidiendo en este caso va a ser i al cuadrado partido 2 igual a x al cuadrado partido 2 más 9 medios. Si lo ordenamos un poquito, solamente ordenarlo, va a quedar i al cuadrado igual a x al cuadrado más 9.",
+  "segments": [
+    {
+      "start": 17.26,
+      "end": 78.59,
+      "text": " Perfecto, aquí tengo uno más intenso. Resuelva el problema de valor inicial. ¿Cuál es? La derivada, o sea, de i a de x es igual a, de i a de x es igual a x sobre t con i, y el dato me da que el i igual cero es igual a tres."
+    },
+    {
+      "start": 80.83,
+      "end": 94.07,
+      "text": " Aquí tenemos un ejercicio sencillo de problema de valor inicial, una ecuación diferencial. Sencilla. Es para aplicar lo que hemos aprendido en estas semanas."
+    },
+    {
+      "start": 94.91,
+      "end": 101.23,
+      "text": " Entonces, cuando tenemos un problema de ecuación diferencial de valor inicial como esto, lo que primero que hay que hacer es separar las variables."
+    },
+    {
+      "start": 101.23,
+      "end": 110.65,
+      "text": " Lo que tienes x a un lado, lo que tienes i a otro lado. Entonces te das cuenta que en ambas partes podemos distribuir. El i pasa a la izquierda, el x pasa a la derecha."
+    },
+    {
+      "start": 110.83,
+      "end": 117.33,
+      "text": " Por lo tanto, nos va a quedar i por de i igual a x de x."
+    },
+    {
+      "start": 118.87,
+      "end": 130.75,
+      "text": " Y una vez que ya están ambos lados las mismas variables, aplicamos integración."
+    },
+    {
+      "start": 131.47,
+      "end": 141.09,
+      "text": " La integración en este caso va a ser integral de i con respecto a de i igual a la integral de x con respecto a de x."
+    },
+    {
+      "start": 141.89,
+      "end": 144.33,
+      "text": " Y se dan cuenta que son dos integrales ahora que hay que resolver."
+    },
+    {
+      "start": 144.33,
+      "end": 145.33,
+      "text": " Pero son."
+    },
+    {
+      "start": 146.39,
+      "end": 146.79,
+      "text": " Sencilla."
+    },
+    {
+      "start": 147.65,
+      "end": 151.01,
+      "text": " Una hay que integrar con respecto a i y otra integrar con respecto a x."
+    },
+    {
+      "start": 153.43,
+      "end": 153.87,
+      "text": " Vale."
+    },
+    {
+      "start": 156.9,
+      "end": 166.85,
+      "text": " Entonces, aquí si integramos, como está con respecto a i, esta es la variable integral y sería un i elevado a i."
+    },
+    {
+      "start": 166.85,
+      "end": 171.69,
+      "text": " Por lo tanto, sería i al cuadrado partido 2."
+    },
+    {
+      "start": 172.25,
+      "end": 172.95,
+      "text": " Fíjense bien ahí."
+    },
+    {
+      "start": 173.99,
+      "end": 178.19,
+      "text": " Y acá a la derecha va a ser un x al cuadrado partido 2."
+    },
+    {
+      "start": 178.73,
+      "end": 179.39,
+      "text": " ¿Cómo ya?"
+    },
+    {
+      "start": 179.57,
+      "end": 182.21,
+      "text": " Integró, ponemos la constante de integración."
+    },
+    {
+      "start": 183.87,
+      "end": 184.35,
+      "text": " Perfecto."
+    },
+    {
+      "start": 184.49,
+      "end": 186.55,
+      "text": " ¿Cómo determinamos la constante de integración?"
+    },
+    {
+      "start": 187.21,
+      "end": 193.69,
+      "text": " Utilizando el problema de que x cuando x vale 0, i vale 3."
+    },
+    {
+      "start": 194.45,
+      "end": 204.95,
+      "text": " Entonces, al reemplazar, en x igual 0 e igual 3 va a quedar 3 al cuadrado partido 2 igual a 0 más c."
+    },
+    {
+      "start": 204.95,
+      "end": 208.95,
+      "text": " Por lo tanto, c vale 9."
+    },
+    {
+      "start": 209.57,
+      "end": 211.07,
+      "text": " 9 partido 2."
+    },
+    {
+      "start": 211.91,
+      "end": 227.03,
+      "text": " Por lo tanto, la ecuación o la función que nos están pidiendo en este caso va a ser i al cuadrado partido 2 igual a x al cuadrado partido 2 más 9 medios."
+    },
+    {
+      "start": 228.17,
+      "end": 239.92,
+      "text": " Si lo ordenamos un poquito, solamente ordenarlo, va a quedar i al cuadrado igual a x al cuadrado más 9."
+    }
+  ],
+  "api_duration": 240.0,
+  "elapsed_seconds": 9.3,
+  "attempts": 1,
+  "completed_utc": "2026-12-08T04:44:57.325789+00:00"
+}

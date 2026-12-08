@@ -1,0 +1,8 @@
+file '/home/shonores/Proyectos/guia-pep2-calculo/arcade/media/audio/attempts/repaso_micro_3_tfc/p00.mp3'
+file '/home/shonores/Proyectos/guia-pep2-calculo/arcade/media/audio/attempts/repaso_micro_3_tfc/p01.mp3'
+file '/home/shonores/Proyectos/guia-pep2-calculo/arcade/media/audio/attempts/repaso_micro_3_tfc/p02.mp3'
+file '/home/shonores/Proyectos/guia-pep2-calculo/arcade/media/audio/attempts/repaso_micro_3_tfc/p03.mp3'
+file '/home/shonores/Proyectos/guia-pep2-calculo/arcade/media/audio/attempts/repaso_micro_3_tfc/p04.mp3'
+file '/home/shonores/Proyectos/guia-pep2-calculo/arcade/media/audio/attempts/repaso_micro_3_tfc/p05.mp3'
+file '/home/shonores/Proyectos/guia-pep2-calculo/arcade/media/audio/attempts/repaso_micro_3_tfc/p06.mp3'
+file '/home/shonores/Proyectos/guia-pep2-calculo/arcade/media/audio/attempts/repaso_micro_3_tfc/p07.mp3'

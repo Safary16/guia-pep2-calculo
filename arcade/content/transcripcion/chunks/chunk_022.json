@@ -1,0 +1,180 @@
+{
+  "chunk": 22,
+  "source_file": "chunk_022.wav",
+  "global_start_seconds": 5280,
+  "global_end_seconds": 5409.92,
+  "model": "faster-whisper-large-v3",
+  "language": "es",
+  "text": "Y lo podemos dejar ahí. Podemos ir trabajando, pero en verdad podemos ir desarrollando por último. Si aplicamos raíz cuadrada, nos quedaría que y es igual a más menos raíz cuadrada de x al cuadrado más 9. Entonces ahí llegamos a la función. Entonces lo que quiero llegar es que en una ecuación diferencial, como su nombre lo dice, el resultado es encontrar una función. Aquí está la función. Que a diferencia de una ecuación normal, el resultado es encontrar un número. ¿Cómo se encuentra una ecuación diferencial? En este método es separando las variables, integrando ambos lados y encontrar la constante. Así que eso chicos, esa es la última partida que me faltaba ver. Quería adelantar un poco, pero preferí ver esta parte más tranquila. Porque si no, no sacamos nada con ver todo tan rápido. Así que eso chicos, no sé si tienen alguna duda, algo antiguo. ¿Sabes que seremos la clase? ¿Luca y Sebastián? ¿De mi lado o no? Todo bien. Súper. Bueno, con esta clase nosotros ya damos por cerrada la parte de integrales indefinida. La próxima semana lo que nos queda de esa clase express, vamos a ver una batita de integral definida. Y el terreno fundamental del cálculo. Vamos a cerrar el curso con esa clase. Ya, pero ahí me voy avanzando. Así que eso chicos, yo por mi parte me despido. Después tienen una llevada en tía con Susana, así que están invitados ahí. Y recuerden que la próxima semana tienen el control que entra derivado. Así que repasen. Bien chicos, que estén muy bien. Buenas noches y que tengan buen término de semana. Nos vemos. Gracias, profe. Chao. Chao.",
+  "segments": [
+    {
+      "start": 2.16,
+      "end": 3.76,
+      "text": " Y lo podemos dejar ahí."
+    },
+    {
+      "start": 8.5,
+      "end": 13.0,
+      "text": " Podemos ir trabajando, pero en verdad podemos ir desarrollando por último."
+    },
+    {
+      "start": 13.48,
+      "end": 20.32,
+      "text": " Si aplicamos raíz cuadrada, nos quedaría que y es igual a más menos raíz cuadrada de x al cuadrado más 9."
+    },
+    {
+      "start": 23.29,
+      "end": 24.61,
+      "text": " Entonces ahí llegamos a la función."
+    },
+    {
+      "start": 24.61,
+      "end": 31.19,
+      "text": " Entonces lo que quiero llegar es que en una ecuación diferencial, como su nombre lo dice, el resultado es encontrar una función."
+    },
+    {
+      "start": 31.65,
+      "end": 32.49,
+      "text": " Aquí está la función."
+    },
+    {
+      "start": 33.99,
+      "end": 37.11,
+      "text": " Que a diferencia de una ecuación normal, el resultado es encontrar un número."
+    },
+    {
+      "start": 37.83,
+      "end": 39.45,
+      "text": " ¿Cómo se encuentra una ecuación diferencial?"
+    },
+    {
+      "start": 39.67,
+      "end": 46.09,
+      "text": " En este método es separando las variables, integrando ambos lados y encontrar la constante."
+    },
+    {
+      "start": 48.35,
+      "end": 53.79,
+      "text": " Así que eso chicos, esa es la última partida que me faltaba ver."
+    },
+    {
+      "start": 54.13,
+      "end": 58.79,
+      "text": " Quería adelantar un poco, pero preferí ver esta parte más tranquila."
+    },
+    {
+      "start": 60.51,
+      "end": 63.31,
+      "text": " Porque si no, no sacamos nada con ver todo tan rápido."
+    },
+    {
+      "start": 63.75,
+      "end": 68.79,
+      "text": " Así que eso chicos, no sé si tienen alguna duda, algo antiguo."
+    },
+    {
+      "start": 68.91,
+      "end": 70.51,
+      "text": " ¿Sabes que seremos la clase?"
+    },
+    {
+      "start": 72.03,
+      "end": 73.09,
+      "text": " ¿Luca y Sebastián?"
+    },
+    {
+      "start": 76.82,
+      "end": 77.5,
+      "text": " ¿De mi lado o no?"
+    },
+    {
+      "start": 77.78,
+      "end": 78.18,
+      "text": " Todo bien."
+    },
+    {
+      "start": 80.72,
+      "end": 81.04,
+      "text": " Súper."
+    },
+    {
+      "start": 81.66,
+      "end": 87.08,
+      "text": " Bueno, con esta clase nosotros ya damos por cerrada la parte de integrales indefinida."
+    },
+    {
+      "start": 87.7,
+      "end": 95.9,
+      "text": " La próxima semana lo que nos queda de esa clase express, vamos a ver una batita de integral definida."
+    },
+    {
+      "start": 96.82,
+      "end": 98.22,
+      "text": " Y el terreno fundamental del cálculo."
+    },
+    {
+      "start": 98.36,
+      "end": 100.66,
+      "text": " Vamos a cerrar el curso con esa clase."
+    },
+    {
+      "start": 101.62,
+      "end": 103.38,
+      "text": " Ya, pero ahí me voy avanzando."
+    },
+    {
+      "start": 103.58,
+      "end": 107.76,
+      "text": " Así que eso chicos, yo por mi parte me despido."
+    },
+    {
+      "start": 108.54,
+      "end": 111.98,
+      "text": " Después tienen una llevada en tía con Susana, así que están invitados ahí."
+    },
+    {
+      "start": 112.62,
+      "end": 116.34,
+      "text": " Y recuerden que la próxima semana tienen el control que entra derivado."
+    },
+    {
+      "start": 116.34,
+      "end": 118.56,
+      "text": " Así que repasen."
+    },
+    {
+      "start": 119.36,
+      "end": 120.92,
+      "text": " Bien chicos, que estén muy bien."
+    },
+    {
+      "start": 121.2,
+      "end": 123.28,
+      "text": " Buenas noches y que tengan buen término de semana."
+    },
+    {
+      "start": 124.18,
+      "end": 124.54,
+      "text": " Nos vemos."
+    },
+    {
+      "start": 125.12,
+      "end": 125.78,
+      "text": " Gracias, profe."
+    },
+    {
+      "start": 126.42,
+      "end": 126.86,
+      "text": " Chao."
+    },
+    {
+      "start": 128.02,
+      "end": 128.62,
+      "text": " Chao."
+    }
+  ],
+  "api_duration": 129.92,
+  "elapsed_seconds": 7.72,
+  "attempts": 1,
+  "completed_utc": "2026-12-08T04:45:05.050740+00:00"
+}

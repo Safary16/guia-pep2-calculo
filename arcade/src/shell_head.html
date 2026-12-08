@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang='es'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1, viewport-fit=cover'>
+<meta name='theme-color' content='#0b1220'>
+<meta name='description' content='Misión final: El Puerto de las integrales — guía interactiva para PEP 2, Cálculo USACH.'>
+<title>Misión final · El Puerto de las integrales</title>
+<style>
+/* ===== BASE ===== */
+:root{
+  color-scheme:dark;
+  --bg:#0b1220;
+  --panel:#101b2d;
+  --panel-2:#16243a;
+  --line:#2a3d58;
+  --text:#e8eef7;
+  --muted:#9db0c8;
+  --ambar:#f59e0b;
+  --agua:#38bdf8;
+  --ok:#34d399;
+  --err:#fb7185;
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;padding-bottom:96px}
+img{max-width:100%;height:auto}
+a{color:var(--agua)}
+button,input,textarea,select{font:inherit}
+h1,h2,h3,h4{line-height:1.25;margin:0 0 12px}
+h2{font-size:clamp(22px,5vw,30px)}
+:focus-visible{outline:3px solid var(--agua);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+/* ===== CABECERA / HERO ===== */
+.cabecera{border-bottom:1px solid var(--line);background:linear-gradient(160deg,#0e1a30 0%,#0b1220 55%,#0d2334 100%)}
+.hero{max-width:960px;margin:0 auto;padding:28px 16px 24px}
+#hero-portal{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#0e1c30;border:1px solid var(--line);border-radius:20px}
+.eyebrow{margin:18px 0 6px;color:var(--ambar);font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.hero h1{font-size:clamp(28px,7vw,48px);margin:0 0 10px}
+.lema{margin:0;color:var(--muted);font-size:17px;max-width:640px}
+/* ===== NAV ANCLAS ===== */
+.nav-anclas{position:sticky;top:0;z-index:30;display:flex;gap:8px;overflow-x:auto;padding:10px 14px;background:rgba(11,18,32,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(10px);-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.nav-anclas a{flex:0 0 auto;display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--muted);font-size:15px;font-weight:600;text-decoration:none;white-space:nowrap}
+.nav-anclas a:hover{color:var(--text);border-color:var(--agua)}
+
+/* ===== LAYOUT ===== */
+main{max-width:960px;margin:0 auto;padding:20px 16px 8px}
+.bloque{margin:30px 0;scroll-margin-top:80px}
+.mision{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px 16px}
+.slot:empty{display:none}
+.slot > :first-child{margin-top:0}
+/* ===== SLOTS ===== */
+.slot-briefing,.slot-concepto,.slot-ejercicios,.slot-plantado,.slot-recuadro,.slot-trampas{margin:14px 0}
+/* ===== BOTONES ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:12px 18px;border:1px solid var(--line);border-radius:14px;background:#1d2c44;color:var(--text);font-size:16px;font-weight:700;cursor:pointer;transition:background .12s,border-color .12s,transform .06s}
+.btn:hover{background:#243a58;border-color:var(--agua)}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ok{background:rgba(52,211,153,.12);border-color:#1f7a5c;color:var(--ok)}
+.btn.ok:hover{background:rgba(52,211,153,.22)}
+.btn.err{background:rgba(251,113,133,.12);border-color:#8a3a4e;color:var(--err)}
+.btn.err:hover{background:rgba(251,113,133,.22)}
+.btn.agua{background:var(--agua);border-color:var(--agua);color:#071827}
+.fila-botones{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.fila-botones .btn{flex:1 1 140px;min-width:120px}
+/* ===== VEREDICTO ===== */
+.veredicto{display:flex;align-items:center;gap:12px;padding:14px 16px;margin:14px 0;border:1px solid var(--line);border-left-width:5px;border-radius:14px;font-weight:600}
+.veredicto .nivel{font-size:22px;line-height:1}
+.veredicto.nivel0{border-left-color:var(--err);background:rgba(251,113,133,.08);color:#fecdd3}
+.veredicto.nivel1{border-left-color:#fb923c;background:rgba(251,146,60,.08);color:#fed7aa}
+.veredicto.nivel2{border-left-color:var(--ambar);background:rgba(245,158,11,.08);color:#fde68a}
+.veredicto.nivel3{border-left-color:var(--ok);background:rgba(52,211,153,.08);color:#a7f3d0}
+/* ===== CAPTION ===== */
+.caption{color:var(--muted);font-size:14px;margin:8px 0 0}
+/* ===== RECUADRO / TRAMPA ===== */
+.recuadro{margin:14px 0;padding:16px;border:1px solid rgba(245,158,11,.35);border-left:5px solid var(--ambar);border-radius:12px;background:rgba(245,158,11,.06)}
+.recuadro h3{margin:0 0 8px;color:var(--ambar);font-size:17px}
+.trampa{margin:10px 0;padding:12px 14px;border:1px solid rgba(251,113,133,.3);border-left:5px solid var(--err);border-radius:12px;background:rgba(251,113,133,.06)}
+.trampa h4{margin:0 0 6px;color:var(--err);font-size:15px}
+/* ===== DETALLES ===== */
+.detalles{margin:10px 0;border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden}
+.detalles summary{cursor:pointer;list-style:none;padding:14px 16px;min-height:48px;display:flex;align-items:center;gap:8px;font-weight:700}
+.detalles summary::-webkit-details-marker{display:none}
+.detalles summary:before{content:'\25B8';color:var(--agua);font-size:14px}
+.detalles[open] summary:before{content:'\25BE'}
+.detalles[open] summary{border-bottom:1px solid var(--line)}
+.detalles .detalles-cuerpo{padding:14px 16px}
+/* ===== FICHA / GRILLA / CARTA ===== */
+.ficha{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px 16px;margin:16px 0}
+.ficha h3{margin:0 0 10px}
+.grilla{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+.grilla th,.grilla td{border:1px solid var(--line);padding:10px 8px;text-align:center}
+.grilla th{background:var(--panel-2);color:var(--text);font-size:13px}
+.grilla td{font-variant-numeric:tabular-nums}
+.grilla .calor-0{background:transparent;color:var(--muted)}
+.grilla .calor-1{background:rgba(56,189,248,.15);color:var(--text)}
+.grilla .calor-2{background:rgba(245,158,11,.3);color:#211604;font-weight:700}
+.grilla .calor-3{background:rgba(251,113,133,.42);color:#3d0d17;font-weight:700}
+.carta{background:var(--panel-2);border:1px solid var(--line);border-radius:var(--radius);padding:18px 16px;margin:12px 0}
+.carta-frente{font-size:19px;font-weight:800;margin:0 0 10px}
+.carta-dorso{padding-top:10px;border-top:1px dashed var(--line)}
+/* ===== BARRA DE PROGRESO ===== */
+#barra-progreso{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;align-items:center;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(13,23,39,.96);border-top:1px solid var(--line);backdrop-filter:blur(10px)}
+.progreso-etiqueta{color:var(--muted);font-size:13px;font-weight:700;white-space:nowrap}
+.progreso-pista{flex:1;height:12px;border-radius:999px;background:#1b2a41;border:1px solid var(--line);overflow:hidden}
+.progreso-relleno{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--ambar),var(--agua))}
+.progreso-texto{color:var(--ambar);font-weight:800;font-variant-numeric:tabular-nums;min-width:44px;text-align:right}
+/* ===== FOOTER ===== */
+.site-footer{max-width:960px;margin:0 auto;padding:32px 16px 12px;color:var(--muted);font-size:14px;text-align:center}
+.site-footer p{margin:0}
+/* ===== RESPONSIVE ===== */
+@media(min-width:720px){
+  .hero{padding:40px 24px 28px}
+  .fila-botones .btn{flex:1 1 200px}
+  .grilla th,.grilla td{padding:12px 10px}
+}
+@media(min-width:1000px){
+  .mision{padding:26px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none !important}
+}
+/* ===== PRINT (fichas) ===== */
+@media print{
+  body{background:#fff;color:#111;padding:0}
+  .cabecera,.nav-anclas,#barra-progreso,.site-footer,.no-print{display:none !important}
+  main{max-width:none;padding:0}
+  main > :not(:has(.ficha)){display:none !important}
+  .bloque h2{color:#111}
+  .ficha{break-inside:avoid;page-break-inside:avoid;margin:14px 0;border:1px solid #888;border-radius:8px;background:#fff;color:#111}
+  .ficha *{color:#111 !important;background:transparent !important;box-shadow:none !important}
+  .ficha a{color:#111}
+}
+</style>
+</head>
+<body>
+<header class='cabecera'>
+  <div class='hero'>
+    <img id='hero-portal' alt='Vista del puerto de las integrales al amanecer' width='1200' height='675'>
+    <p class='eyebrow'>Torre de control · PEP 2 · Cálculo USACH</p>
+    <h1>Misión final: El Puerto de las integrales</h1>
+    <p class='lema'>Del muelle a la fórmula: primero el fenómeno, después la cuenta.</p>
+  </div>
+</header>
+<nav class='nav-anclas' aria-label='Secciones de la guía'>
+  <a href='#slot-protocolo'>Campaña</a>
+  <a href='#mision-1'>M1</a>
+  <a href='#mision-2'>M2</a>
+  <a href='#mision-3'>M3</a>
+  <a href='#mision-4'>M4</a>
+  <a href='#mision-5'>M5</a>
+  <a href='#slot-minijefe'>Aduanero</a>
+  <a href='#slot-flashcards'>Torre</a>
+  <a href='#slot-jefe'>Jefe</a>
+  <a href='#slot-taller'>Taller</a>
+</nav>
+<main>
+  <section class='bloque' aria-labelledby='titulo-campana'>
+    <h2 id='titulo-campana'>Campaña</h2>
+    <div id='slot-protocolo' class='slot'></div>
+  </section>
+  <section class='bloque mision' id='mision-1' data-tema='sustitucion'>
+    <h2>Misión 1</h2>
+    <div class='slot slot-briefing'></div>
+    <div class='slot slot-concepto'></div>
+    <div class='slot slot-ejercicios'></div>
+    <div class='slot slot-plantado'></div>
+    <div class='slot slot-recuadro'></div>
+    <div class='slot slot-trampas'></div>
+  </section>
+  <section class='bloque mision' id='mision-2' data-tema='partes'>
+    <h2>Misión 2</h2>
+    <div class='slot slot-briefing'></div>
+    <div class='slot slot-concepto'></div>
+    <div class='slot slot-ejercicios'></div>
+    <div class='slot slot-plantado'></div>
+    <div class='slot slot-recuadro'></div>
+    <div class='slot slot-trampas'></div>
+  </section>
+  <section class='bloque mision' id='mision-3' data-tema='tfc'>
+    <h2>Misión 3</h2>
+    <div class='slot slot-briefing'></div>
+    <div class='slot slot-concepto'></div>
+    <div class='slot slot-ejercicios'></div>
+    <div class='slot slot-plantado'></div>
+    <div class='slot slot-recuadro'></div>
+    <div class='slot slot-trampas'></div>
+  </section>
+  <section class='bloque mision' id='mision-4' data-tema='definida'>
+    <h2>Misión 4</h2>
+    <div class='slot slot-briefing'></div>
+    <div class='slot slot-concepto'></div>
+    <div class='slot slot-ejercicios'></div>
+    <div class='slot slot-plantado'></div>
+    <div class='slot slot-recuadro'></div>
+    <div class='slot slot-trampas'></div>
+  </section>
+  <section class='bloque mision' id='mision-5' data-tema='areas'>
+    <h2>Misión 5</h2>
+    <div class='slot slot-briefing'></div>
+    <div class='slot slot-concepto'></div>
+    <div class='slot slot-ejercicios'></div>
+    <div class='slot slot-plantado'></div>
+    <div class='slot slot-recuadro'></div>
+    <div class='slot slot-trampas'></div>
+  </section>
+  <section class='bloque' aria-labelledby='titulo-aduana'>
+    <h2 id='titulo-aduana'>Aduanero</h2>
+    <div id='slot-minijefe' class='slot'></div>
+  </section>
+  <section class='bloque' aria-labelledby='titulo-torre'>
+    <h2 id='titulo-torre'>Torre de control</h2>
+    <div id='slot-flashcards' class='slot'></div>
+  </section>
+  <section class='bloque' aria-labelledby='titulo-jefe'>
+    <h2 id='titulo-jefe'>Jefe final</h2>
+    <div id='slot-jefe' class='slot'></div>
+  </section>
+  <section class='bloque' aria-labelledby='titulo-taller'>
+    <h2 id='titulo-taller'>Taller de soluciones</h2>
+    <div id='slot-taller' class='slot'></div>
+  </section>
+</main>
+<div id='barra-progreso' role='status' aria-label='Progreso de la campaña'>
+  <span class='progreso-etiqueta'>Progreso</span>
+  <div class='progreso-pista'><div class='progreso-relleno'></div></div>
+  <span id='progreso-texto' class='progreso-texto'>0%</span>
+</div>
+<footer class='site-footer'>
+  <p>Archivo · <a href='v1.html'>Guía v1</a></p>
+</footer>

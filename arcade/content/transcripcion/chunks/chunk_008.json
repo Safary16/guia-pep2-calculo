@@ -1,0 +1,285 @@
+{
+  "chunk": 8,
+  "source_file": "chunk_008.wav",
+  "global_start_seconds": 1920,
+  "global_end_seconds": 2160,
+  "model": "faster-whisper-large-v3",
+  "language": "es",
+  "text": "Este es el ejemplo 1 Vamos Si no voy muy rápido Si no me frenan Vamos con el ejercicio 2 Ejemplo 2 Integrar x3 Logaritmo natural de x Todo este ejercicio que vamos a ver ahora Se aplica por método de integración por parte Voy a copiar un ratito Mientras que Hago algo Entonces, aquí la idea es elegir el u Y elegir el db Entonces, ¿qué tipo de funciones tenemos acá? Tenemos el y3 Y tenemos el logaritmo natural Entonces, estas dos funciones ¿En qué naturaleza entran? Se dan cuenta Que esta Es algebraica Y la que está aquí es Trigonometrica Pero trigonometrica Logarítmica Entonces, en la jerarquía y late ¿Cuál tenemos antes? Tenemos antes La logarítmica Antes que la algebraica en este caso En este caso es al revés ahora Por lo tanto Como la logarítmica está antes que la algebraica El u va a ser Logaritmo Natural Y por descarte El db es xq Listo Ya que tenemos eso Vamos a elegir nuestro du Y vamos a elegir nuestro b Por lo tanto Si du, la derivada del logaritmo natural Busca en el formulario es 1 sobre x De x Ya expliqué donde viene ese dx Y la integral De b es xq Para pasar a b hay que integrar el xq El xq es un x elevado",
+  "segments": [
+    {
+      "start": 11.25,
+      "end": 13.03,
+      "text": " Este es el ejemplo 1"
+    },
+    {
+      "start": 13.03,
+      "end": 19.48,
+      "text": " Vamos"
+    },
+    {
+      "start": 19.48,
+      "end": 22.2,
+      "text": " Si no voy muy rápido"
+    },
+    {
+      "start": 22.2,
+      "end": 24.38,
+      "text": " Si no me frenan"
+    },
+    {
+      "start": 24.38,
+      "end": 25.7,
+      "text": " Vamos con el ejercicio 2"
+    },
+    {
+      "start": 25.7,
+      "end": 26.5,
+      "text": " Ejemplo 2"
+    },
+    {
+      "start": 26.5,
+      "end": 36.97,
+      "text": " Integrar x3"
+    },
+    {
+      "start": 36.97,
+      "end": 39.73,
+      "text": " Logaritmo natural de x"
+    },
+    {
+      "start": 39.73,
+      "end": 44.19,
+      "text": " Todo este ejercicio que vamos a ver ahora"
+    },
+    {
+      "start": 44.19,
+      "end": 46.63,
+      "text": " Se aplica por método de integración por parte"
+    },
+    {
+      "start": 46.63,
+      "end": 55.17,
+      "text": " Voy a copiar un ratito"
+    },
+    {
+      "start": 55.17,
+      "end": 55.97,
+      "text": " Mientras que"
+    },
+    {
+      "start": 55.97,
+      "end": 57.93,
+      "text": " Hago algo"
+    },
+    {
+      "start": 57.93,
+      "end": 127.04,
+      "text": " Entonces, aquí la idea es elegir el u"
+    },
+    {
+      "start": 127.04,
+      "end": 130.1,
+      "text": " Y elegir el db"
+    },
+    {
+      "start": 130.1,
+      "end": 134.47,
+      "text": " Entonces, ¿qué tipo de funciones tenemos acá?"
+    },
+    {
+      "start": 134.97,
+      "end": 136.03,
+      "text": " Tenemos el y3"
+    },
+    {
+      "start": 136.03,
+      "end": 137.81,
+      "text": " Y tenemos el logaritmo natural"
+    },
+    {
+      "start": 137.81,
+      "end": 140.51,
+      "text": " Entonces, estas dos funciones"
+    },
+    {
+      "start": 140.51,
+      "end": 142.29,
+      "text": " ¿En qué naturaleza entran?"
+    },
+    {
+      "start": 153.4,
+      "end": 154.0,
+      "text": " Se dan cuenta"
+    },
+    {
+      "start": 154.0,
+      "end": 155.8,
+      "text": " Que esta"
+    },
+    {
+      "start": 155.8,
+      "end": 158.48,
+      "text": " Es algebraica"
+    },
+    {
+      "start": 158.48,
+      "end": 162.51,
+      "text": " Y la que está aquí es"
+    },
+    {
+      "start": 162.51,
+      "end": 163.97,
+      "text": " Trigonometrica"
+    },
+    {
+      "start": 163.97,
+      "end": 165.69,
+      "text": " Pero trigonometrica"
+    },
+    {
+      "start": 165.69,
+      "end": 167.25,
+      "text": " Logarítmica"
+    },
+    {
+      "start": 167.25,
+      "end": 171.73,
+      "text": " Entonces, en la jerarquía y late"
+    },
+    {
+      "start": 171.73,
+      "end": 174.69,
+      "text": " ¿Cuál tenemos antes?"
+    },
+    {
+      "start": 175.69,
+      "end": 176.59,
+      "text": " Tenemos antes"
+    },
+    {
+      "start": 176.59,
+      "end": 178.45,
+      "text": " La logarítmica"
+    },
+    {
+      "start": 178.45,
+      "end": 181.19,
+      "text": " Antes que la algebraica en este caso"
+    },
+    {
+      "start": 181.19,
+      "end": 183.39,
+      "text": " En este caso es al revés ahora"
+    },
+    {
+      "start": 183.39,
+      "end": 185.77,
+      "text": " Por lo tanto"
+    },
+    {
+      "start": 185.77,
+      "end": 189.17,
+      "text": " Como la logarítmica está antes que la algebraica"
+    },
+    {
+      "start": 189.17,
+      "end": 191.39,
+      "text": " El u va a ser"
+    },
+    {
+      "start": 191.39,
+      "end": 192.67,
+      "text": " Logaritmo"
+    },
+    {
+      "start": 192.67,
+      "end": 194.85,
+      "text": " Natural"
+    },
+    {
+      "start": 194.85,
+      "end": 196.69,
+      "text": " Y por descarte"
+    },
+    {
+      "start": 196.69,
+      "end": 199.39,
+      "text": " El db es xq"
+    },
+    {
+      "start": 199.39,
+      "end": 202.41,
+      "text": " Listo"
+    },
+    {
+      "start": 203.65,
+      "end": 204.65,
+      "text": " Ya que tenemos eso"
+    },
+    {
+      "start": 204.65,
+      "end": 206.75,
+      "text": " Vamos a elegir nuestro du"
+    },
+    {
+      "start": 206.75,
+      "end": 209.37,
+      "text": " Y vamos a elegir nuestro b"
+    },
+    {
+      "start": 209.37,
+      "end": 221.01,
+      "text": " Por lo tanto"
+    },
+    {
+      "start": 221.01,
+      "end": 223.79,
+      "text": " Si du, la derivada del logaritmo natural"
+    },
+    {
+      "start": 223.79,
+      "end": 224.91,
+      "text": " Busca en el formulario es"
+    },
+    {
+      "start": 224.91,
+      "end": 226.47,
+      "text": " 1 sobre x"
+    },
+    {
+      "start": 226.47,
+      "end": 227.93,
+      "text": " De x"
+    },
+    {
+      "start": 227.93,
+      "end": 229.73,
+      "text": " Ya expliqué donde viene ese dx"
+    },
+    {
+      "start": 229.73,
+      "end": 233.03,
+      "text": " Y la integral"
+    },
+    {
+      "start": 233.03,
+      "end": 235.35,
+      "text": " De b es xq"
+    },
+    {
+      "start": 235.35,
+      "end": 237.83,
+      "text": " Para pasar a b hay que integrar el xq"
+    },
+    {
+      "start": 237.83,
+      "end": 240.03,
+      "text": " El xq es un x elevado"
+    }
+  ],
+  "api_duration": 240.0,
+  "elapsed_seconds": 8.16,
+  "attempts": 1,
+  "completed_utc": "2026-12-08T04:42:24.145781+00:00"
+}

@@ -1,0 +1,595 @@
+{
+  "chunk": 15,
+  "source_file": "chunk_015.wav",
+  "global_start_seconds": 3600,
+  "global_end_seconds": 3840,
+  "model": "faster-whisper-large-v3",
+  "language": "es",
+  "text": "¿y eso incluye lo de la vaca? sí, a ver déjeme ver probablemente, y si no lo podemos agregar en la prueba no cuesta nada incorporarlo como un recordatorio ¿lo del late me imagino que no? eso ya es como que tenemos que saberlo es que el late no es motecno, ustedes se pueden acordar pero el tema de si quieren lo podemos incorporar en la prueba de la fórmula de integración por parte no tengo ningún problema porque este es el formulario entonces yo le puedo decir al que envía la prueba o sea el que sube la prueba que en la prueba yo coloco esa fórmula miren, fíjense, aquí está el formulario si ustedes revisan al final aparece la fórmula 21 y dice logaritmo natural de u y ustedes se dan cuenta es la misma que hicimos no es que esto sea mágico esto es un recopilatorio de varias integrales que se resuelven con varios métodos y este método que aparece aquí, esta fórmula se obtiene a partir del método de integración por parte eso es todo y por eso está aquí y aquí hay un montón de cosas rarísimas que salen con otros métodos que en verdad no vamos a pasar el curso y que no vale la pena como les digo esto está aquí se obtuvo como integración por parte pero ya está obtenido aquí no es necesario demostrarlo porque aparece todo lo que está aquí usted lo puede obtener así que si, no hay problema podemos incorporar la fórmula de integración por parte en la prueba para que quede ahí y el formulario también voy a pedir que lo incorpore también en la prueba ya para que tenga que evitar cambiar de pantalla como utilizan proctorio y do voy a ver que lo incorporen ahí mismo ya bien chicos vámonos al break son las 8.22 y volvemos en la última patita a las 8.37 por ahí ya eso retomamos en unos 15 minutos más ya estamos de vuelta con la última patita de de esta parte y vamos a ver lo último que nos queda de integración que es el tema de aplicación aplicación de tema de antiderivadas o integral indefinida ya y lo otro que vamos a ver es lo que se llama de problema de valor inicial entonces usted recuerda que muchas veces nosotros tenemos la derivada y queremos volver a la derivada a la función original entonces es muy súper importante conocer la función original ya entonces voy a volver a un ejercicio en verdad a ver si o el primero un poco en la materia para para ver dónde va la cosa y déjenme ver la pantalla y perfecto esto se llama problema de valor inicial vamos a ver algunos ejercicios también de esto tengo un segundo y torcido pillo y la este tema de antiderivadas abre es como la introducción a otro campo súper gigante que se llama ecuaciones diferenciales ya son matemáticas bien avanzadas es prácticamente el curso de ecuaciones diferenciales y se pasa como cálculo 4 por decirlo así nosotros estamos viendo contenido cálculo 1 y 2 para poner un nombre pero esto es introducción y muy probablemente ustedes ya van a trabajar con algo relacionado como con una pincelada ya cuando hablamos de ecuación diferencial uno se encuentra en un campo diferencial se diría",
+  "segments": [
+    {
+      "start": 0.08,
+      "end": 1.96,
+      "text": " ¿y eso incluye lo de la vaca?"
+    },
+    {
+      "start": 2.76,
+      "end": 8.11,
+      "text": " sí, a ver déjeme ver"
+    },
+    {
+      "start": 8.11,
+      "end": 13.56,
+      "text": " probablemente, y si no"
+    },
+    {
+      "start": 13.56,
+      "end": 15.34,
+      "text": " lo podemos agregar en la prueba"
+    },
+    {
+      "start": 15.34,
+      "end": 17.62,
+      "text": " no cuesta nada incorporarlo como"
+    },
+    {
+      "start": 17.62,
+      "end": 19.0,
+      "text": " un recordatorio"
+    },
+    {
+      "start": 19.0,
+      "end": 21.3,
+      "text": " ¿lo del late me imagino que no?"
+    },
+    {
+      "start": 21.46,
+      "end": 23.2,
+      "text": " eso ya es como que tenemos que saberlo"
+    },
+    {
+      "start": 23.2,
+      "end": 25.44,
+      "text": " es que el late no es motecno, ustedes se pueden acordar"
+    },
+    {
+      "start": 25.44,
+      "end": 27.64,
+      "text": " pero el tema de si quieren lo podemos incorporar"
+    },
+    {
+      "start": 27.64,
+      "end": 29.66,
+      "text": " en la prueba de la fórmula de integración por parte"
+    },
+    {
+      "start": 29.66,
+      "end": 30.44,
+      "text": " no tengo ningún problema"
+    },
+    {
+      "start": 30.44,
+      "end": 32.68,
+      "text": " porque este es el formulario"
+    },
+    {
+      "start": 32.68,
+      "end": 35.82,
+      "text": " entonces yo le puedo decir al que envía la prueba"
+    },
+    {
+      "start": 35.82,
+      "end": 36.7,
+      "text": " o sea el que sube la prueba"
+    },
+    {
+      "start": 36.7,
+      "end": 39.42,
+      "text": " que en la prueba yo coloco esa fórmula"
+    },
+    {
+      "start": 39.42,
+      "end": 41.26,
+      "text": " miren, fíjense, aquí está el formulario"
+    },
+    {
+      "start": 41.26,
+      "end": 42.28,
+      "text": " si ustedes revisan"
+    },
+    {
+      "start": 42.28,
+      "end": 45.68,
+      "text": " al final aparece la fórmula 21"
+    },
+    {
+      "start": 45.68,
+      "end": 46.76,
+      "text": " y dice logaritmo natural de u"
+    },
+    {
+      "start": 46.76,
+      "end": 48.92,
+      "text": " y ustedes se dan cuenta"
+    },
+    {
+      "start": 48.92,
+      "end": 50.18,
+      "text": " es la misma que hicimos"
+    },
+    {
+      "start": 50.18,
+      "end": 52.32,
+      "text": " no es que esto sea mágico"
+    },
+    {
+      "start": 52.32,
+      "end": 54.76,
+      "text": " esto es un recopilatorio de varias integrales"
+    },
+    {
+      "start": 54.76,
+      "end": 56.4,
+      "text": " que se resuelven con varios métodos"
+    },
+    {
+      "start": 56.4,
+      "end": 58.92,
+      "text": " y este método que aparece aquí, esta fórmula"
+    },
+    {
+      "start": 58.92,
+      "end": 61.6,
+      "text": " se obtiene a partir del método de integración por parte"
+    },
+    {
+      "start": 61.6,
+      "end": 62.44,
+      "text": " eso es todo"
+    },
+    {
+      "start": 62.44,
+      "end": 64.04,
+      "text": " y por eso está aquí"
+    },
+    {
+      "start": 64.04,
+      "end": 66.58,
+      "text": " y aquí hay un montón de cosas rarísimas"
+    },
+    {
+      "start": 66.58,
+      "end": 68.52,
+      "text": " que salen con otros métodos que en verdad"
+    },
+    {
+      "start": 68.52,
+      "end": 70.68,
+      "text": " no vamos a pasar el curso y que no vale la pena"
+    },
+    {
+      "start": 70.68,
+      "end": 72.86,
+      "text": " como les digo"
+    },
+    {
+      "start": 72.86,
+      "end": 74.58,
+      "text": " esto está aquí"
+    },
+    {
+      "start": 74.58,
+      "end": 76.66,
+      "text": " se obtuvo como integración por parte"
+    },
+    {
+      "start": 76.66,
+      "end": 77.82,
+      "text": " pero ya está obtenido aquí"
+    },
+    {
+      "start": 77.82,
+      "end": 79.84,
+      "text": " no es necesario demostrarlo porque aparece"
+    },
+    {
+      "start": 79.84,
+      "end": 81.66,
+      "text": " todo lo que está aquí usted lo puede obtener"
+    },
+    {
+      "start": 81.66,
+      "end": 83.96,
+      "text": " así que si, no hay problema"
+    },
+    {
+      "start": 83.96,
+      "end": 85.64,
+      "text": " podemos incorporar"
+    },
+    {
+      "start": 85.64,
+      "end": 88.58,
+      "text": " la fórmula de integración por parte"
+    },
+    {
+      "start": 88.58,
+      "end": 89.84,
+      "text": " en la prueba para que quede ahí"
+    },
+    {
+      "start": 89.84,
+      "end": 92.42,
+      "text": " y el formulario también voy a pedir que lo incorpore"
+    },
+    {
+      "start": 92.44,
+      "end": 94.24,
+      "text": " también en la prueba"
+    },
+    {
+      "start": 94.24,
+      "end": 96.88,
+      "text": " ya para que tenga que evitar cambiar de pantalla"
+    },
+    {
+      "start": 96.88,
+      "end": 98.92,
+      "text": " como utilizan proctorio y do"
+    },
+    {
+      "start": 98.92,
+      "end": 101.5,
+      "text": " voy a ver que lo incorporen ahí mismo"
+    },
+    {
+      "start": 101.5,
+      "end": 104.83,
+      "text": " ya"
+    },
+    {
+      "start": 104.83,
+      "end": 105.57,
+      "text": " bien chicos"
+    },
+    {
+      "start": 105.57,
+      "end": 107.51,
+      "text": " vámonos al break"
+    },
+    {
+      "start": 107.51,
+      "end": 109.11,
+      "text": " son las 8.22"
+    },
+    {
+      "start": 109.11,
+      "end": 115.11,
+      "text": " y volvemos en la última patita a las 8.37"
+    },
+    {
+      "start": 115.11,
+      "end": 115.71,
+      "text": " por ahí"
+    },
+    {
+      "start": 115.71,
+      "end": 117.03,
+      "text": " ya"
+    },
+    {
+      "start": 117.03,
+      "end": 117.57,
+      "text": " eso"
+    },
+    {
+      "start": 117.57,
+      "end": 124.34,
+      "text": " retomamos en unos 15 minutos más"
+    },
+    {
+      "start": 124.34,
+      "end": 126.66,
+      "text": " ya estamos de vuelta"
+    },
+    {
+      "start": 126.66,
+      "end": 128.34,
+      "text": " con la última patita de"
+    },
+    {
+      "start": 128.34,
+      "end": 129.06,
+      "text": " de esta parte"
+    },
+    {
+      "start": 129.06,
+      "end": 131.14,
+      "text": " y vamos a"
+    },
+    {
+      "start": 131.14,
+      "end": 132.94,
+      "text": " ver"
+    },
+    {
+      "start": 132.94,
+      "end": 137.28,
+      "text": " lo último que nos queda de integración"
+    },
+    {
+      "start": 137.28,
+      "end": 140.3,
+      "text": " que es el tema de"
+    },
+    {
+      "start": 140.3,
+      "end": 141.96,
+      "text": " aplicación"
+    },
+    {
+      "start": 141.96,
+      "end": 143.56,
+      "text": " aplicación de tema de"
+    },
+    {
+      "start": 143.56,
+      "end": 146.02,
+      "text": " antiderivadas o integral indefinida"
+    },
+    {
+      "start": 146.02,
+      "end": 147.04,
+      "text": " ya"
+    },
+    {
+      "start": 147.04,
+      "end": 149.1,
+      "text": " y lo otro que vamos a ver"
+    },
+    {
+      "start": 149.1,
+      "end": 151.66,
+      "text": " es lo que se llama"
+    },
+    {
+      "start": 151.66,
+      "end": 153.26,
+      "text": " de problema de valor inicial"
+    },
+    {
+      "start": 153.26,
+      "end": 154.36,
+      "text": " entonces usted recuerda"
+    },
+    {
+      "start": 154.36,
+      "end": 156.34,
+      "text": " que muchas veces nosotros tenemos"
+    },
+    {
+      "start": 156.34,
+      "end": 158.22,
+      "text": " la derivada y queremos volver"
+    },
+    {
+      "start": 158.22,
+      "end": 158.32,
+      "text": " a la derivada"
+    },
+    {
+      "start": 158.32,
+      "end": 159.04,
+      "text": " a la función original"
+    },
+    {
+      "start": 159.04,
+      "end": 160.58,
+      "text": " entonces es muy súper importante"
+    },
+    {
+      "start": 160.58,
+      "end": 161.58,
+      "text": " conocer"
+    },
+    {
+      "start": 161.58,
+      "end": 163.22,
+      "text": " la función original"
+    },
+    {
+      "start": 163.22,
+      "end": 164.28,
+      "text": " ya"
+    },
+    {
+      "start": 164.28,
+      "end": 165.54,
+      "text": " entonces"
+    },
+    {
+      "start": 165.54,
+      "end": 168.06,
+      "text": " voy a volver a un ejercicio"
+    },
+    {
+      "start": 168.06,
+      "end": 169.3,
+      "text": " en verdad a ver si"
+    },
+    {
+      "start": 169.3,
+      "end": 174.44,
+      "text": " o el primero un poco en la materia"
+    },
+    {
+      "start": 174.44,
+      "end": 174.76,
+      "text": " para"
+    },
+    {
+      "start": 174.76,
+      "end": 176.3,
+      "text": " para ver dónde va la cosa"
+    },
+    {
+      "start": 176.3,
+      "end": 179.98,
+      "text": " y déjenme ver la pantalla"
+    },
+    {
+      "start": 179.98,
+      "end": 181.7,
+      "text": " y perfecto"
+    },
+    {
+      "start": 181.7,
+      "end": 183.46,
+      "text": " esto se llama problema de valor inicial"
+    },
+    {
+      "start": 183.46,
+      "end": 184.64,
+      "text": " vamos a ver algunos ejercicios"
+    },
+    {
+      "start": 184.64,
+      "end": 185.4,
+      "text": " también de esto"
+    },
+    {
+      "start": 185.4,
+      "end": 186.94,
+      "text": " tengo un segundo y torcido pillo"
+    },
+    {
+      "start": 186.94,
+      "end": 206.09,
+      "text": " y la"
+    },
+    {
+      "start": 206.09,
+      "end": 208.37,
+      "text": " este tema de antiderivadas"
+    },
+    {
+      "start": 208.37,
+      "end": 209.49,
+      "text": " abre"
+    },
+    {
+      "start": 209.49,
+      "end": 211.13,
+      "text": " es como la introducción"
+    },
+    {
+      "start": 211.13,
+      "end": 212.61,
+      "text": " a otro campo súper gigante"
+    },
+    {
+      "start": 212.61,
+      "end": 214.45,
+      "text": " que se llama ecuaciones diferenciales"
+    },
+    {
+      "start": 214.45,
+      "end": 214.69,
+      "text": " ya"
+    },
+    {
+      "start": 214.69,
+      "end": 217.61,
+      "text": " son matemáticas bien avanzadas"
+    },
+    {
+      "start": 217.61,
+      "end": 218.83,
+      "text": " es prácticamente"
+    },
+    {
+      "start": 218.83,
+      "end": 221.39,
+      "text": " el curso de ecuaciones diferenciales"
+    },
+    {
+      "start": 221.39,
+      "end": 222.97,
+      "text": " y se pasa como cálculo 4"
+    },
+    {
+      "start": 222.97,
+      "end": 223.79,
+      "text": " por decirlo así"
+    },
+    {
+      "start": 223.79,
+      "end": 225.03,
+      "text": " nosotros estamos viendo"
+    },
+    {
+      "start": 225.03,
+      "end": 226.43,
+      "text": " contenido cálculo 1 y 2"
+    },
+    {
+      "start": 226.43,
+      "end": 227.87,
+      "text": " para poner un nombre"
+    },
+    {
+      "start": 227.87,
+      "end": 229.45,
+      "text": " pero esto es introducción"
+    },
+    {
+      "start": 229.45,
+      "end": 230.47,
+      "text": " y muy probablemente"
+    },
+    {
+      "start": 230.47,
+      "end": 231.83,
+      "text": " ustedes ya van a trabajar"
+    },
+    {
+      "start": 231.83,
+      "end": 232.73,
+      "text": " con algo relacionado"
+    },
+    {
+      "start": 232.73,
+      "end": 233.81,
+      "text": " como con una pincelada"
+    },
+    {
+      "start": 233.81,
+      "end": 234.55,
+      "text": " ya"
+    },
+    {
+      "start": 234.55,
+      "end": 237.11,
+      "text": " cuando hablamos de"
+    },
+    {
+      "start": 237.11,
+      "end": 238.45,
+      "text": " ecuación diferencial"
+    },
+    {
+      "start": 238.45,
+      "end": 239.47,
+      "text": " uno se encuentra en un campo diferencial"
+    },
+    {
+      "start": 239.49,
+      "end": 240.01,
+      "text": " se diría"
+    }
+  ],
+  "api_duration": 240.0,
+  "elapsed_seconds": 14.02,
+  "attempts": 1,
+  "completed_utc": "2026-12-08T04:43:38.188727+00:00"
+}

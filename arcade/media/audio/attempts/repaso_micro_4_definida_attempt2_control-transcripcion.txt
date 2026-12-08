@@ -1,0 +1,1 @@
+Sube al micro, aduana solo revisa lo ocurrido entre la apertura y el cierre del turno. La integral definida hace ese corte. Encuentras una primitiva F mayúscula, la evalúas en el límite superior y le restas su valor en el inferior. Dicho naturalmente, integral desde A hasta B de F' de X de X, igual a F mayúscula de B menos F mayúscula de A. El resultado es un saldo.

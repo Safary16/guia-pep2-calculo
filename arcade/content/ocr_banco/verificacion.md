@@ -1,0 +1,66 @@
+# Verificación SymPy
+
+Total de ejercicios resueltos y verificados: **60**.
+
+D-15i quedó descartado porque las dos exponenciales, sin fronteras adicionales, no delimitan un área finita.
+
+- I-5a: primitiva verificada por derivación
+- I-5b: primitiva verificada por derivación
+- I-5c: primitiva verificada por derivación
+- I-5d: primitiva verificada por derivación
+- I-5e: primitiva verificada por derivación
+- I-5f: primitiva verificada por derivación
+- I-5g: primitiva verificada por derivación
+- I-5h: primitiva verificada por derivación
+- I-5i: primitiva verificada por derivación
+- I-6a: primitiva verificada por derivación
+- I-6b: primitiva verificada por derivación
+- I-6c: primitiva verificada por derivación
+- I-6d: primitiva verificada por derivación
+- I-6e: primitiva verificada por derivación
+- I-6f: primitiva verificada por derivación
+- I-7: derivada y condición inicial
+- I-8: derivada, condición inicial y valor final
+- D-6a: integral = -116/15
+- D-6b: integral = 1/30
+- D-6c: integral = -5/8 + sqrt(3)*pi/9
+- D-6d: integral = 4
+- D-6e: integral = 98/3
+- D-7a: integral = 182/9
+- D-7b: integral = 0
+- D-7c: integral = 1/pi
+- D-7d: integral = Integral(x**2*sin(x)/(x**2 + 1), (x, -pi/2, pi/2))
+- D-7e: integral = 1 - cos(1)
+- D-7f: integral = -a**3/3 + 2*sqrt(2)*a**3/3
+- D-7g: integral = -7*log(7/2)/16 + 3*log(3/2)/16 + 3*log(2)/16 + 7*log(5/2)/16
+- D-7h: integral = 5/3
+- D-8a: valor log(2) ≈ 0.6931471806, dentro de [1/2, 1]
+- D-8b: valor 2*gamma(1/3)*hyper((-1/2, 1/3), (4/3,), 8*exp_polar(I*pi))/(3*gamma(4/3)) ≈ 3.241309263, dentro de [2, 6]
+- D-8c: valor log(sqrt(2)/2) + log(2) ≈ 0.3465735903, dentro de [pi/12, sqrt(3)*pi/12]
+- D-8d: valor 4 ≈ 4, dentro de [2, 10]
+- D-8e: valor 1 - 3*exp(-2) ≈ 0.5939941503, dentro de [0, 2*exp(-1)]
+- D-8f: valor 1/2 + pi/4 ≈ 1.285398163, dentro de [pi/4, pi/2]
+- D-10a: integral = 364/3
+- D-10b: integral = 20/3
+- D-10c: integral = 45/4
+- D-10d: integral = 7/8
+- D-10e: integral = 0
+- D-10f: integral = 2
+- D-10g: integral = 1
+- D-10h: integral = 17/5
+- D-10i: integral = 9/log(10)
+- D-10j: integral = pi
+- D-10k: integral = log(2) + 3/2
+- D-15a: área = 32/3 ≈ 10.6666666667
+- D-15b: área = 92/3 ≈ 30.6666666667
+- D-15c: área = 8 ≈ 8.00000000000
+- D-15d: área = 32/3 ≈ 10.6666666667
+- D-15e: área = 64/3 ≈ 21.3333333333
+- D-15f: área = 4/3 ≈ 1.33333333333
+- D-15g: área = -12 + 25*acos(3/5) ≈ 11.1823804500
+- D-15h: área = -2*sqrt(3) + 8*pi/3 ≈ 4.91347879443
+- D-15j: área = -98/3 - 256*3**(1/4)/27 + 2048*3**(5/8)/81 ≈ 5.09454927807
+- D-16a: área = 32/3 ≈ 10.6666666667
+- D-16b: área = -2*(CRootOf(x**3 + 4*x**2 + 5*x + 1, 0) + 2)**(3/2)/3 - log(3) + log(CRootOf(x**3 + 4*x**2 + 5*x + 1, 0) + 1) + 16/3 ≈ 2.40370949885
+- D-16c: área = -exp(-1) + E + 10/3 ≈ 5.68373572062
+- D-16d: área = 9 ≈ 9.00000000000

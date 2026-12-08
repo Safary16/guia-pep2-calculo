@@ -1,0 +1,21 @@
+Para toda $t$ . Si $s = 0$ cuando $t = 0$ , determine el valor de $s$ cuando $t = \pi/2$ seg.
+
+Respuestas
+
+1) a) $I = \frac{1}{4}x^4 + \frac{5}{2}x^2 - 7x + C$ ; b) $I = -\frac{1}{3}x - \frac{1}{x} - \frac{1}{3}x^3 + C$ ; c) $I = -\frac{7}{3}\cos 3x + C$ ; d) $I = \frac{2}{3}x^{\frac{3}{2}} + \frac{3x^{4/3}}{4} + C$ ; e) $I = 2\sqrt{x} - \frac{2}{\sqrt{x}} + C$ ; f) $I = \frac{1}{2}x - \frac{1}{4}\sin 2x$ ; g) $I = 5\sqrt[5]{t}\left(t^{\frac{6}{5}} + 8\right) + C$ ; h) $I = 3x - \ln x - \frac{6}{x} + C$ ; i) $I = \frac{x^{4.4}}{4.4} - \frac{2}{\sqrt{2}}x^{\sqrt{2}} + C$
+
+2) a) $I = \tan x - \cot(x) + C$ ; b) $I = \ln x + \frac{3^x}{\ln x} + C$ ; c) $I = \frac{4}{3}\arctan(x/3) + C$ ; d) $I = \ln |x + \sqrt{2 + x^2}| + C$ ; e) $I = \frac{t}{2}\sqrt{16 - t^2} + 8\arcsin(t/4) + C$ ; f) $I = \frac{1}{4\sqrt{2}}\ln \left|\frac{x - \sqrt{2}}{x + \sqrt{2}}\right|$ ; g) $I = x\sqrt{4 + x^2} + 4\ln |x + \sqrt{4 + x^2}| + C$ ; i) $I = 2\theta + \frac{1}{2}\sin(2\theta) + C$
+
+3) a) Falso; b) Falso; c) Verdadero
+
+4) a) $y(x) = x^2 - 7x + 10$ ; b) $y(x) = \sqrt{x} - 2$ ; c) $s(t) = t + \cos(t) + 4$ ; d) $y(x) = 3x^3 - 2x^2 + 5x + 10$ ; e) $y(t) = \frac{1}{t} + 2t - 2$ .
+
+5) a) $I = \frac{1}{6}(2x + 4)^6 + C$ ; b) $I = -\frac{1}{3(x^2 + 5)^3} + C$ ; c) $I = \frac{2}{5}\sqrt{5x + 8} + C$ ; d) $I = -6\sqrt{1 - t^3} + C$ ; e) $I = -\frac{2}{3}\cos(x^{3/2} - 1) + C$ ; f) $I = -\frac{1}{4}(\frac{2}{x} + \sin(\frac{2}{x}))$ ; g) $I = \frac{1}{2}e^{x^2} + C$ ; h) $I = -e^{\cos(t)} + C$ ; i) $I = \frac{1}{3}(x^2 + 4)^{3/2} + C$
+
+6) a) $I = -xe^x + 2e^x + C$ ; b) $I = x\ln(x) - x + C$ ; c) $I = \frac{1}{3}x^3\ln(x) - \frac{x^3}{9} + C$ ; d) $I = 2xe^{-x} - e^{-x} + C$ ; e) $I = \frac{2}{9}(3xe^{3x} - e^{3x}) + C$ ; f) $I = \frac{1}{2}e^{-x}(\sin(x) + \cos(x)) + C$
+
+7) $y = 2x^{3/2} - 50$
+
+8) $s(\pi/2) = 6$ metros
+
+2

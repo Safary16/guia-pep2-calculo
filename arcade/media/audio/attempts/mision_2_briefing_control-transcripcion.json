@@ -1,0 +1,1 @@
+{"text":"Hay dos...","language":"es","duration":106.453,"segments":[{"start":0.0,"end":2.48,"text":" Hay dos..."}],"usage":{"usage_id":"4240c68a4e8a41dcb41b5379da89bfd1","input_tokens":0,"output_tokens":5,"total_tokens":5,"input_audio_seconds":106.4533125,"billing_unit":"audio_second","token_count_scope":"text_prompt_and_decoded_segment_tokens"},"task":"transcribe"}

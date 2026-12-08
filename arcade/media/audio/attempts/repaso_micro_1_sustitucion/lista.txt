@@ -1,0 +1,8 @@
+file '/home/shonores/Proyectos/guia-pep2-calculo/arcade/media/audio/attempts/repaso_micro_1_sustitucion/p00.mp3'
+file '/home/shonores/Proyectos/guia-pep2-calculo/arcade/media/audio/attempts/repaso_micro_1_sustitucion/p01.mp3'
+file '/home/shonores/Proyectos/guia-pep2-calculo/arcade/media/audio/attempts/repaso_micro_1_sustitucion/p02.mp3'
+file '/home/shonores/Proyectos/guia-pep2-calculo/arcade/media/audio/attempts/repaso_micro_1_sustitucion/p03.mp3'
+file '/home/shonores/Proyectos/guia-pep2-calculo/arcade/media/audio/attempts/repaso_micro_1_sustitucion/p04.mp3'
+file '/home/shonores/Proyectos/guia-pep2-calculo/arcade/media/audio/attempts/repaso_micro_1_sustitucion/p05.mp3'
+file '/home/shonores/Proyectos/guia-pep2-calculo/arcade/media/audio/attempts/repaso_micro_1_sustitucion/p06.mp3'
+file '/home/shonores/Proyectos/guia-pep2-calculo/arcade/media/audio/attempts/repaso_micro_1_sustitucion/p07.mp3'

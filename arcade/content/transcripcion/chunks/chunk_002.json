@@ -1,0 +1,285 @@
+{
+  "chunk": 2,
+  "source_file": "chunk_002.wav",
+  "global_start_seconds": 480,
+  "global_end_seconds": 720,
+  "model": "faster-whisper-large-v3",
+  "language": "es",
+  "text": "Y el segundo método que vimos la semana pasada es el método de sustitución. El método de sustitución está muy relacionado con funciones que están su función y su derivada. Por ejemplo, vamos a dar un ejemplo muy rápido. Por ejemplo acá si tenemos la integral. Integral de 3x cuadrado más 2x. Más 2, perdón, menos 2x. Entonces aquí tenemos, por ejemplo, x cubo más x cuadrado más 1. Si ustedes se dan cuenta, lo que tenemos aquí es la función y acá coincide que está su derivada. Y ahí nosotros hacíamos una sustitución, ¿cierto? Es lo que es. El día de hoy vamos a ver un nuevo método. Vamos a empezar a ver un solo método, y con eso yo creo que basta, que es el método de integración por parámetros. Es otro método, y el último que vamos a ver este semestre, que nos permite determinar integrantes. A decir verdad, hay un montón de métodos. Hay libros enteros viendo cómo se integran funciones, pero la gran mayoría de los integrales que ustedes se van a enfrentar en la carrera, sé que ya nos han enfrentado, usted lo puede resolver o por integración por parte, o por sustitución, o incluso por tabla directa, por el formulario. Tiene dos... Teniendo esos tres métodos, usted puede integrar, yo creo que el 99% de integrales que se llegue a enfrentar, si es que ocurre. Así que, con eso está bien. A veces es de más pasar tantos métodos de integración. Así que, esos son los tres que vamos a ver. Método de integración directa, que es la tabla. Método de sustitución. Y método de integración por parte. ¿Ya? Entonces. Vamos a ver en qué consiste. ¿Ya? Antes de ver un... Antes de ver eso, de ver el método, quiero un poco dar un tema de motivación para dónde va la cosa. Cuando nosotros tenemos derivadas, ya sabemos que la derivada con la integral está muy... Son inversas, ¿cierto? Sí, y tenemos la integrada. Y vimos, y ustedes pueden recordar, que aprendimos derivadas por formulario, y vimos que en integrales también existe integración. Integración por formulario. O directo, ¿cierto? Vimos también que en derivadas existe la regla de la cadena, que va a entrar en el control, lo estoy ahí repitiendo. Y vimos que también existe regla de la multiplicación. Y hay más, chicos, pero solamente es para integrarse. Entonces, a partir de las reglas de derivación, nacen algunos métodos de integración. Fíjense el cambio de palabra. Uno es regla de dirección, otro es método de integración. Cuando tenemos la regla de la cadena, nace lo que se llama método, fíjense, método de sustitución. Por la cadena...",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 4.1,
+      "text": " Y el segundo método que vimos la semana pasada es el método de sustitución."
+    },
+    {
+      "start": 4.88,
+      "end": 10.24,
+      "text": " El método de sustitución está muy relacionado con funciones que están su función y su derivada."
+    },
+    {
+      "start": 10.24,
+      "end": 12.88,
+      "text": " Por ejemplo, vamos a dar un ejemplo muy rápido."
+    },
+    {
+      "start": 13.92,
+      "end": 15.52,
+      "text": " Por ejemplo acá si tenemos la integral."
+    },
+    {
+      "start": 17.66,
+      "end": 25.09,
+      "text": " Integral de 3x cuadrado más 2x."
+    },
+    {
+      "start": 26.69,
+      "end": 28.61,
+      "text": " Más 2, perdón, menos 2x."
+    },
+    {
+      "start": 28.61,
+      "end": 36.39,
+      "text": " Entonces aquí tenemos, por ejemplo, x cubo más x cuadrado más 1."
+    },
+    {
+      "start": 36.75,
+      "end": 46.84,
+      "text": " Si ustedes se dan cuenta, lo que tenemos aquí es la función y acá coincide que está su derivada."
+    },
+    {
+      "start": 47.68,
+      "end": 49.96,
+      "text": " Y ahí nosotros hacíamos una sustitución, ¿cierto? Es lo que es."
+    },
+    {
+      "start": 51.88,
+      "end": 54.6,
+      "text": " El día de hoy vamos a ver un nuevo método."
+    },
+    {
+      "start": 55.1,
+      "end": 57.72,
+      "text": " Vamos a empezar a ver un solo método, y con eso yo creo que basta,"
+    },
+    {
+      "start": 58.4,
+      "end": 60.06,
+      "text": " que es el método de integración por parámetros."
+    },
+    {
+      "start": 60.08,
+      "end": 67.26,
+      "text": " Es otro método, y el último que vamos a ver este semestre, que nos permite determinar integrantes."
+    },
+    {
+      "start": 67.7,
+      "end": 69.88,
+      "text": " A decir verdad, hay un montón de métodos."
+    },
+    {
+      "start": 70.2,
+      "end": 74.04,
+      "text": " Hay libros enteros viendo cómo se integran funciones,"
+    },
+    {
+      "start": 74.68,
+      "end": 80.02,
+      "text": " pero la gran mayoría de los integrales que ustedes se van a enfrentar en la carrera,"
+    },
+    {
+      "start": 80.54,
+      "end": 84.36,
+      "text": " sé que ya nos han enfrentado, usted lo puede resolver o por integración por parte,"
+    },
+    {
+      "start": 85.22,
+      "end": 88.74,
+      "text": " o por sustitución, o incluso por tabla directa, por el formulario."
+    },
+    {
+      "start": 89.22,
+      "end": 89.74,
+      "text": " Tiene dos..."
+    },
+    {
+      "start": 90.08,
+      "end": 95.52,
+      "text": " Teniendo esos tres métodos, usted puede integrar, yo creo que el 99% de integrales que se llegue a enfrentar,"
+    },
+    {
+      "start": 95.6,
+      "end": 96.74,
+      "text": " si es que ocurre."
+    },
+    {
+      "start": 97.0,
+      "end": 98.62,
+      "text": " Así que, con eso está bien."
+    },
+    {
+      "start": 98.86,
+      "end": 101.48,
+      "text": " A veces es de más pasar tantos métodos de integración."
+    },
+    {
+      "start": 102.3,
+      "end": 104.36,
+      "text": " Así que, esos son los tres que vamos a ver."
+    },
+    {
+      "start": 104.78,
+      "end": 106.62,
+      "text": " Método de integración directa, que es la tabla."
+    },
+    {
+      "start": 107.38,
+      "end": 108.42,
+      "text": " Método de sustitución."
+    },
+    {
+      "start": 109.34,
+      "end": 111.22,
+      "text": " Y método de integración por parte."
+    },
+    {
+      "start": 112.1,
+      "end": 112.2,
+      "text": " ¿Ya?"
+    },
+    {
+      "start": 114.63,
+      "end": 115.03,
+      "text": " Entonces."
+    },
+    {
+      "start": 116.69,
+      "end": 117.93,
+      "text": " Vamos a ver en qué consiste."
+    },
+    {
+      "start": 119.77,
+      "end": 120.13,
+      "text": " ¿Ya?"
+    },
+    {
+      "start": 120.23,
+      "end": 121.05,
+      "text": " Antes de ver un..."
+    },
+    {
+      "start": 121.05,
+      "end": 123.29,
+      "text": " Antes de ver eso, de ver el método,"
+    },
+    {
+      "start": 124.67,
+      "end": 128.73,
+      "text": " quiero un poco dar un tema de motivación para dónde va la cosa."
+    },
+    {
+      "start": 134.11,
+      "end": 135.35,
+      "text": " Cuando nosotros tenemos derivadas,"
+    },
+    {
+      "start": 137.89,
+      "end": 141.17,
+      "text": " ya sabemos que la derivada con la integral está muy..."
+    },
+    {
+      "start": 141.17,
+      "end": 142.39,
+      "text": " Son inversas, ¿cierto?"
+    },
+    {
+      "start": 147.55,
+      "end": 148.83,
+      "text": " Sí, y tenemos la integrada."
+    },
+    {
+      "start": 156.62,
+      "end": 160.62,
+      "text": " Y vimos, y ustedes pueden recordar, que aprendimos"
+    },
+    {
+      "start": 160.62,
+      "end": 167.14,
+      "text": " derivadas por formulario,"
+    },
+    {
+      "start": 167.14,
+      "end": 173.95,
+      "text": " y vimos que en integrales también existe integración."
+    },
+    {
+      "start": 174.25,
+      "end": 175.51,
+      "text": " Integración por formulario."
+    },
+    {
+      "start": 175.57,
+      "end": 176.29,
+      "text": " O directo, ¿cierto?"
+    },
+    {
+      "start": 180.81,
+      "end": 185.37,
+      "text": " Vimos también que en derivadas existe la regla de la cadena,"
+    },
+    {
+      "start": 189.08,
+      "end": 191.6,
+      "text": " que va a entrar en el control, lo estoy ahí repitiendo."
+    },
+    {
+      "start": 194.98,
+      "end": 200.75,
+      "text": " Y vimos que también existe regla de la multiplicación."
+    },
+    {
+      "start": 205.55,
+      "end": 208.15,
+      "text": " Y hay más, chicos, pero solamente es para integrarse."
+    },
+    {
+      "start": 208.49,
+      "end": 211.07,
+      "text": " Entonces, a partir de las reglas de derivación,"
+    },
+    {
+      "start": 211.83,
+      "end": 213.97,
+      "text": " nacen algunos métodos de integración."
+    },
+    {
+      "start": 214.15,
+      "end": 216.19,
+      "text": " Fíjense el cambio de palabra."
+    },
+    {
+      "start": 216.75,
+      "end": 219.67,
+      "text": " Uno es regla de dirección, otro es método de integración."
+    },
+    {
+      "start": 220.31,
+      "end": 221.65,
+      "text": " Cuando tenemos la regla de la cadena,"
+    },
+    {
+      "start": 221.93,
+      "end": 233.38,
+      "text": " nace lo que se llama método, fíjense, método de sustitución."
+    },
+    {
+      "start": 233.38,
+      "end": 239.44,
+      "text": " Por la cadena..."
+    }
+  ],
+  "api_duration": 240.0,
+  "elapsed_seconds": 11.69,
+  "attempts": 1,
+  "completed_utc": "2026-12-08T04:33:02.922168+00:00"
+}

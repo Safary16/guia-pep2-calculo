@@ -1,0 +1,475 @@
+{
+  "chunk": 1,
+  "source_file": "chunk_001.wav",
+  "global_start_seconds": 240,
+  "global_end_seconds": 480,
+  "model": "faster-whisper-large-v3",
+  "language": "es",
+  "text": "Integral, ¿qué es un integral? No sé, un sobrino suyo le pregunta, o sea, ¿qué es un integral? Y no estamos hablando del par integral, estamos hablando del integral como matemática. ¿Qué es lo que ustedes podrían responder? ¿Qué se les ocurre, chicos? ¿Qué podrían responder? ¿Qué es un integral? Aquí no puedo equivocarme, no hay problema. ¿O con qué está relacionado? Eso no importa. ¿Con qué tema está relacionado el integral? Bueno, para recordar, nosotros, y lo que entra en el control, nosotros lo que hemos aprendido, es que hemos aprendido que nosotros hemos tenido una función, ¿cierto? Y una función la hemos visto ya en todo el semestre, yo les dije, una vez que veamos funciones, no la vamos a soltar más. Y aprendimos a ver el concepto de derivada. ¿Sí? Y nosotros la acostumbramos a escribir como con una F prima, una comita arriba, o también, como forma de diferencial. F, A, D, X. Y hay un montón de notaciones, pero eso. Y aprendimos a derivar, o vimos derivada, vimos lo que significa, qué está relacionado con la pendiente, de la función, está relacionado también con la inclinación de la pendiente, lo que hemos visto anteriormente. Y la semana pasada, lo que vimos fue el tema de integral. Y integral, prácticamente, es volver al paso inverso. Es decir, una derivada, pasar a la función original. Y esa simbología, nosotros la escribimos como una especie de S. Es una S alargada. Vamos adelante, vamos a ver por qué significa eso. Una especie de S. Que la escribimos así. Voy a escribir otra F, función para no confundirla. Donde eso significa integrar. Entonces, habíamos visto que había formas de integrar de forma más directa. Por ejemplo, si decíamos que queríamos tener la integral de coseno de X a de X, vimos que ahí, me está preguntando que la derivada es coseno de X. ¿Cuál sería la función original? Entonces, uno conociendo un poco de derivadas, puede ir poner la máquina inversa y darse cuenta, ah, perfecto, la función sería seno de X. Porque la derivada de seno de X es coseno. Perfecto, ¿cierto? Pero, para generalizar, todas las funciones que cumplen esa condición, nosotros ponemos después una constante de integración que se pone una C. ¿Ya? Entonces, eso es lo que vimos la semana pasada. Y vimos que hay métodos de integración. El primer método que vimos es la integración directa. Es decir, hay un formulario. No sé si lo encontré de acá. Un formulario, ¿sí? Donde están las distintas integrales que puede trabajar. ¿Ya?",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 1.32,
+      "text": " Integral, ¿qué es un integral?"
+    },
+    {
+      "start": 1.78,
+      "end": 4.88,
+      "text": " No sé, un sobrino suyo le pregunta,"
+    },
+    {
+      "start": 5.42,
+      "end": 6.9,
+      "text": " o sea, ¿qué es un integral?"
+    },
+    {
+      "start": 7.6,
+      "end": 8.7,
+      "text": " Y no estamos hablando del par integral,"
+    },
+    {
+      "start": 8.84,
+      "end": 10.52,
+      "text": " estamos hablando del integral como matemática."
+    },
+    {
+      "start": 11.58,
+      "end": 12.78,
+      "text": " ¿Qué es lo que ustedes podrían responder?"
+    },
+    {
+      "start": 31.7,
+      "end": 32.74,
+      "text": " ¿Qué se les ocurre, chicos?"
+    },
+    {
+      "start": 32.96,
+      "end": 33.78,
+      "text": " ¿Qué podrían responder?"
+    },
+    {
+      "start": 34.16,
+      "end": 35.74,
+      "text": " ¿Qué es un integral?"
+    },
+    {
+      "start": 37.14,
+      "end": 38.68,
+      "text": " Aquí no puedo equivocarme, no hay problema."
+    },
+    {
+      "start": 48.07,
+      "end": 49.71,
+      "text": " ¿O con qué está relacionado?"
+    },
+    {
+      "start": 50.07,
+      "end": 50.65,
+      "text": " Eso no importa."
+    },
+    {
+      "start": 50.65,
+      "end": 55.73,
+      "text": " ¿Con qué tema está relacionado el integral?"
+    },
+    {
+      "start": 74.12,
+      "end": 75.2,
+      "text": " Bueno, para recordar,"
+    },
+    {
+      "start": 75.2,
+      "end": 77.84,
+      "text": " nosotros, y lo que entra en el control,"
+    },
+    {
+      "start": 77.98,
+      "end": 79.52,
+      "text": " nosotros lo que hemos aprendido,"
+    },
+    {
+      "start": 80.0,
+      "end": 82.82,
+      "text": " es que hemos aprendido que nosotros"
+    },
+    {
+      "start": 82.82,
+      "end": 84.3,
+      "text": " hemos tenido una función, ¿cierto?"
+    },
+    {
+      "start": 84.74,
+      "end": 86.98,
+      "text": " Y una función la hemos visto ya"
+    },
+    {
+      "start": 86.98,
+      "end": 88.84,
+      "text": " en todo el semestre,"
+    },
+    {
+      "start": 89.0,
+      "end": 90.34,
+      "text": " yo les dije, una vez que veamos funciones,"
+    },
+    {
+      "start": 90.42,
+      "end": 91.38,
+      "text": " no la vamos a soltar más."
+    },
+    {
+      "start": 92.04,
+      "end": 93.36,
+      "text": " Y aprendimos a ver"
+    },
+    {
+      "start": 93.36,
+      "end": 96.2,
+      "text": " el concepto de derivada."
+    },
+    {
+      "start": 104.49,
+      "end": 104.61,
+      "text": " ¿Sí?"
+    },
+    {
+      "start": 104.61,
+      "end": 106.17,
+      "text": " Y nosotros la acostumbramos a escribir"
+    },
+    {
+      "start": 106.17,
+      "end": 108.61,
+      "text": " como con una F prima,"
+    },
+    {
+      "start": 110.05,
+      "end": 110.81,
+      "text": " una comita arriba,"
+    },
+    {
+      "start": 111.07,
+      "end": 111.89,
+      "text": " o también,"
+    },
+    {
+      "start": 112.05,
+      "end": 113.43,
+      "text": " como forma de diferencial."
+    },
+    {
+      "start": 115.15,
+      "end": 116.73,
+      "text": " F, A, D, X."
+    },
+    {
+      "start": 117.57,
+      "end": 118.53,
+      "text": " Y hay un montón de notaciones,"
+    },
+    {
+      "start": 118.73,
+      "end": 119.13,
+      "text": " pero eso."
+    },
+    {
+      "start": 120.17,
+      "end": 121.13,
+      "text": " Y aprendimos a derivar,"
+    },
+    {
+      "start": 121.23,
+      "end": 122.01,
+      "text": " o vimos derivada,"
+    },
+    {
+      "start": 122.11,
+      "end": 122.99,
+      "text": " vimos lo que significa,"
+    },
+    {
+      "start": 123.13,
+      "end": 124.67,
+      "text": " qué está relacionado con la pendiente,"
+    },
+    {
+      "start": 125.01,
+      "end": 125.85,
+      "text": " de la función,"
+    },
+    {
+      "start": 126.71,
+      "end": 129.33,
+      "text": " está relacionado también con la inclinación de la pendiente,"
+    },
+    {
+      "start": 129.49,
+      "end": 130.91,
+      "text": " lo que hemos visto anteriormente."
+    },
+    {
+      "start": 131.71,
+      "end": 132.67,
+      "text": " Y la semana pasada,"
+    },
+    {
+      "start": 132.79,
+      "end": 133.31,
+      "text": " lo que vimos"
+    },
+    {
+      "start": 133.31,
+      "end": 136.63,
+      "text": " fue el tema de integral."
+    },
+    {
+      "start": 136.63,
+      "end": 138.51,
+      "text": " Y integral, prácticamente,"
+    },
+    {
+      "start": 139.11,
+      "end": 140.63,
+      "text": " es volver al paso inverso."
+    },
+    {
+      "start": 141.39,
+      "end": 141.87,
+      "text": " Es decir,"
+    },
+    {
+      "start": 142.05,
+      "end": 143.55,
+      "text": " una derivada,"
+    },
+    {
+      "start": 146.66,
+      "end": 148.42,
+      "text": " pasar a la función original."
+    },
+    {
+      "start": 149.06,
+      "end": 150.1,
+      "text": " Y esa simbología,"
+    },
+    {
+      "start": 150.74,
+      "end": 152.1,
+      "text": " nosotros la escribimos como"
+    },
+    {
+      "start": 152.1,
+      "end": 155.7,
+      "text": " una especie de S."
+    },
+    {
+      "start": 155.76,
+      "end": 156.6,
+      "text": " Es una S alargada."
+    },
+    {
+      "start": 156.84,
+      "end": 157.84,
+      "text": " Vamos adelante,"
+    },
+    {
+      "start": 157.94,
+      "end": 158.9,
+      "text": " vamos a ver por qué significa eso."
+    },
+    {
+      "start": 159.3,
+      "end": 160.14,
+      "text": " Una especie de S."
+    },
+    {
+      "start": 161.72,
+      "end": 163.22,
+      "text": " Que la escribimos así."
+    },
+    {
+      "start": 166.71,
+      "end": 167.41,
+      "text": " Voy a escribir otra F,"
+    },
+    {
+      "start": 167.65,
+      "end": 168.89,
+      "text": " función para no confundirla."
+    },
+    {
+      "start": 172.35,
+      "end": 173.41,
+      "text": " Donde eso significa"
+    },
+    {
+      "start": 173.41,
+      "end": 175.33,
+      "text": " integrar."
+    },
+    {
+      "start": 175.45,
+      "end": 176.49,
+      "text": " Entonces, habíamos visto"
+    },
+    {
+      "start": 176.49,
+      "end": 177.51,
+      "text": " que había formas de"
+    },
+    {
+      "start": 177.51,
+      "end": 179.79,
+      "text": " integrar de forma más directa."
+    },
+    {
+      "start": 179.79,
+      "end": 180.41,
+      "text": " Por ejemplo,"
+    },
+    {
+      "start": 180.41,
+      "end": 182.41,
+      "text": " si decíamos que"
+    },
+    {
+      "start": 182.41,
+      "end": 186.75,
+      "text": " queríamos tener la integral de"
+    },
+    {
+      "start": 186.75,
+      "end": 188.75,
+      "text": " coseno de X a de X,"
+    },
+    {
+      "start": 188.75,
+      "end": 189.75,
+      "text": " vimos que ahí,"
+    },
+    {
+      "start": 189.75,
+      "end": 192.75,
+      "text": " me está preguntando que la derivada es coseno de X."
+    },
+    {
+      "start": 192.75,
+      "end": 194.75,
+      "text": " ¿Cuál sería"
+    },
+    {
+      "start": 194.75,
+      "end": 196.75,
+      "text": " la función original?"
+    },
+    {
+      "start": 196.75,
+      "end": 198.75,
+      "text": " Entonces, uno conociendo un poco de derivadas,"
+    },
+    {
+      "start": 198.75,
+      "end": 199.75,
+      "text": " puede ir"
+    },
+    {
+      "start": 199.75,
+      "end": 201.75,
+      "text": " poner la máquina inversa y darse cuenta,"
+    },
+    {
+      "start": 201.75,
+      "end": 203.75,
+      "text": " ah, perfecto, la función sería"
+    },
+    {
+      "start": 203.75,
+      "end": 205.75,
+      "text": " seno de X."
+    },
+    {
+      "start": 205.75,
+      "end": 208.75,
+      "text": " Porque la derivada de seno de X es coseno."
+    },
+    {
+      "start": 208.75,
+      "end": 210.75,
+      "text": " Perfecto, ¿cierto?"
+    },
+    {
+      "start": 210.75,
+      "end": 211.75,
+      "text": " Pero,"
+    },
+    {
+      "start": 211.75,
+      "end": 212.13,
+      "text": " para generalizar,"
+    },
+    {
+      "start": 212.13,
+      "end": 214.13,
+      "text": " todas las funciones que cumplen esa condición,"
+    },
+    {
+      "start": 214.13,
+      "end": 218.13,
+      "text": " nosotros ponemos después una constante de integración"
+    },
+    {
+      "start": 218.13,
+      "end": 219.13,
+      "text": " que se pone una C."
+    },
+    {
+      "start": 219.13,
+      "end": 221.13,
+      "text": " ¿Ya?"
+    },
+    {
+      "start": 221.13,
+      "end": 224.13,
+      "text": " Entonces, eso es lo que vimos la semana pasada."
+    },
+    {
+      "start": 224.13,
+      "end": 226.13,
+      "text": " Y vimos que hay métodos de integración."
+    },
+    {
+      "start": 226.13,
+      "end": 228.13,
+      "text": " El primer método que vimos es la integración directa."
+    },
+    {
+      "start": 228.13,
+      "end": 230.13,
+      "text": " Es decir, hay un formulario."
+    },
+    {
+      "start": 230.13,
+      "end": 232.13,
+      "text": " No sé si lo encontré de acá."
+    },
+    {
+      "start": 234.13,
+      "end": 235.13,
+      "text": " Un formulario, ¿sí?"
+    },
+    {
+      "start": 235.13,
+      "end": 238.13,
+      "text": " Donde están las distintas integrales que puede trabajar."
+    },
+    {
+      "start": 239.13,
+      "end": 240.13,
+      "text": " ¿Ya?"
+    }
+  ],
+  "api_duration": 240.0,
+  "elapsed_seconds": 30.69,
+  "attempts": 1,
+  "completed_utc": "2026-12-08T04:33:21.918594+00:00"
+}

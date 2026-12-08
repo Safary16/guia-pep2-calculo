@@ -1,0 +1,405 @@
+{
+  "chunk": 7,
+  "source_file": "chunk_007.wav",
+  "global_start_seconds": 1680,
+  "global_end_seconds": 1920,
+  "model": "faster-whisper-large-v3",
+  "language": "es",
+  "text": "Y como está antes el A que el AT, mi U va a ser esa. La jerarquía te va a decir cuál elegir el U. Por lo tanto, el U va a ser de X. Y por descarte, el DB, el otro. Cosa no de X. Perfecto. Ya tenemos los dos elementos que vamos a elegir. Tenemos el U y tenemos el DB. Y ahora que tenemos eso, tenemos que conseguir la contraparte. Es decir, el de U y de aquí el B. Entonces, para pasar de U a DB, tenemos que derivar. Y la derivada de X es 1. Y recuerda, cuando escribimos de U a DX, uno escribe de U. ¿Qué más es esto? Sí, ya creo. De U. De U a DX, uno escribe 1. Entonces, uno se acostumbra a escribir esto de U igual a DX. El diferencial de DX queda multiplicando. Entonces, ese paso lo podemos dirigir y dejarlo así. De U es igual a DX. Porque el de U pasa a multiplicar. Porque la derivada es 1. Y el DB pasa a B. O sea, hay que integrar coseno de X. ¿Qué derivada me da coseno? Buscamos en el formulario. Y llegamos que es seno de X. Perfecto. Tenemos todos los elementos. Entonces, ya que tenemos todos los elementos, vamos a decir. Perfecto. Una vaca sin cola vestida de uniforme. Entonces, ya que tenemos todos los elementos, hay que reemplazar. La integral que estábamos analizando es X coseno de X. A DX. A DX va a ser igual. Una vaca, o sea. U por B. X por seno de X. Menos. Integral. Vestida de uniforme. Vestida de uniforme. Estamos reemplazando. Vestida de uniforme. O sea, sería seno de X. DX. Y la integración por parte siempre al aplicar. La integración por parte siempre te va a aparecer una segunda integración. Siempre. Pero la idea es que esa segunda integral sea más sencilla que la primera. Si la primera era X coseno de X. Ahora, al aplicar la integración por parte, me queda una integral de seno de X. Es la papa, porque en verdad es integración directa. Esto. No hay que hacer nada. Aplicar directo. Obviamente es más fácil integrar seno de X que X coseno de X. Por lo tanto, la integral que salió segunda es mucho más simple. Si es mucho más simple, es que. Vamos, mira. Pero siempre te va a salir una segunda. Y hay que resolverlo. Por lo tanto. X coseno de X a DX va a ser igual a X seno de X. La integral de seno de X. Hay que ver qué derivada da seno de X. Y ustedes buscan. Y va a ser menos coseno de X. Por lo tanto, ese menos. Con ese menos va a quedar coseno de X. Voy a hacer una segunda. Obviamente con ese menos va a quedar más. Y como ya se integró. Antes ponemos la letra C. Y ahí queda la integral. Resuelve.",
+  "segments": [
+    {
+      "start": 1.1,
+      "end": 9.62,
+      "text": " Y como está antes el A que el AT, mi U va a ser esa."
+    },
+    {
+      "start": 10.86,
+      "end": 13.04,
+      "text": " La jerarquía te va a decir cuál elegir el U."
+    },
+    {
+      "start": 14.08,
+      "end": 18.26,
+      "text": " Por lo tanto, el U va a ser de X."
+    },
+    {
+      "start": 19.08,
+      "end": 22.2,
+      "text": " Y por descarte, el DB, el otro."
+    },
+    {
+      "start": 24.2,
+      "end": 24.98,
+      "text": " Cosa no de X."
+    },
+    {
+      "start": 27.75,
+      "end": 28.19,
+      "text": " Perfecto."
+    },
+    {
+      "start": 28.45,
+      "end": 30.19,
+      "text": " Ya tenemos los dos elementos que vamos a elegir."
+    },
+    {
+      "start": 30.27,
+      "end": 31.33,
+      "text": " Tenemos el U y tenemos el DB."
+    },
+    {
+      "start": 31.33,
+      "end": 37.33,
+      "text": " Y ahora que tenemos eso, tenemos que conseguir la contraparte."
+    },
+    {
+      "start": 38.11,
+      "end": 42.31,
+      "text": " Es decir, el de U y de aquí el B."
+    },
+    {
+      "start": 43.23,
+      "end": 48.33,
+      "text": " Entonces, para pasar de U a DB, tenemos que derivar."
+    },
+    {
+      "start": 49.79,
+      "end": 51.31,
+      "text": " Y la derivada de X es 1."
+    },
+    {
+      "start": 52.65,
+      "end": 57.5,
+      "text": " Y recuerda, cuando escribimos de U a DX, uno escribe de U."
+    },
+    {
+      "start": 57.5,
+      "end": 58.7,
+      "text": " ¿Qué más es esto?"
+    },
+    {
+      "start": 59.04,
+      "end": 60.04,
+      "text": " Sí, ya creo."
+    },
+    {
+      "start": 61.22,
+      "end": 61.62,
+      "text": " De U."
+    },
+    {
+      "start": 62.7,
+      "end": 67.12,
+      "text": " De U a DX, uno escribe 1."
+    },
+    {
+      "start": 67.38,
+      "end": 71.56,
+      "text": " Entonces, uno se acostumbra a escribir esto de U igual a DX."
+    },
+    {
+      "start": 72.08,
+      "end": 74.78,
+      "text": " El diferencial de DX queda multiplicando."
+    },
+    {
+      "start": 75.06,
+      "end": 77.24,
+      "text": " Entonces, ese paso lo podemos dirigir y dejarlo así."
+    },
+    {
+      "start": 77.42,
+      "end": 78.14,
+      "text": " De U es igual a DX."
+    },
+    {
+      "start": 78.64,
+      "end": 79.7,
+      "text": " Porque el de U pasa a multiplicar."
+    },
+    {
+      "start": 79.82,
+      "end": 80.82,
+      "text": " Porque la derivada es 1."
+    },
+    {
+      "start": 81.92,
+      "end": 85.8,
+      "text": " Y el DB pasa a B."
+    },
+    {
+      "start": 86.22,
+      "end": 88.58,
+      "text": " O sea, hay que integrar coseno de X."
+    },
+    {
+      "start": 88.58,
+      "end": 90.08,
+      "text": " ¿Qué derivada me da coseno?"
+    },
+    {
+      "start": 91.38,
+      "end": 92.58,
+      "text": " Buscamos en el formulario."
+    },
+    {
+      "start": 94.34,
+      "end": 97.9,
+      "text": " Y llegamos que es seno de X."
+    },
+    {
+      "start": 98.78,
+      "end": 99.26,
+      "text": " Perfecto."
+    },
+    {
+      "start": 99.32,
+      "end": 100.3,
+      "text": " Tenemos todos los elementos."
+    },
+    {
+      "start": 101.22,
+      "end": 107.45,
+      "text": " Entonces, ya que tenemos todos los elementos, vamos a decir."
+    },
+    {
+      "start": 107.97,
+      "end": 108.45,
+      "text": " Perfecto."
+    },
+    {
+      "start": 109.31,
+      "end": 111.95,
+      "text": " Una vaca sin cola vestida de uniforme."
+    },
+    {
+      "start": 112.51,
+      "end": 114.59,
+      "text": " Entonces, ya que tenemos todos los elementos, hay que reemplazar."
+    },
+    {
+      "start": 115.65,
+      "end": 119.33,
+      "text": " La integral que estábamos analizando es X coseno de X."
+    },
+    {
+      "start": 120.73,
+      "end": 121.59,
+      "text": " A DX."
+    },
+    {
+      "start": 121.59,
+      "end": 122.99,
+      "text": " A DX va a ser igual."
+    },
+    {
+      "start": 124.31,
+      "end": 125.49,
+      "text": " Una vaca, o sea."
+    },
+    {
+      "start": 125.49,
+      "end": 127.67,
+      "text": " U por B."
+    },
+    {
+      "start": 129.17,
+      "end": 132.37,
+      "text": " X por seno de X."
+    },
+    {
+      "start": 134.05,
+      "end": 134.89,
+      "text": " Menos."
+    },
+    {
+      "start": 136.03,
+      "end": 136.91,
+      "text": " Integral."
+    },
+    {
+      "start": 138.01,
+      "end": 139.63,
+      "text": " Vestida de uniforme."
+    },
+    {
+      "start": 140.57,
+      "end": 142.49,
+      "text": " Vestida de uniforme."
+    },
+    {
+      "start": 143.19,
+      "end": 143.49,
+      "text": " Estamos reemplazando."
+    },
+    {
+      "start": 144.43,
+      "end": 145.57,
+      "text": " Vestida de uniforme."
+    },
+    {
+      "start": 145.67,
+      "end": 149.18,
+      "text": " O sea, sería seno de X."
+    },
+    {
+      "start": 151.96,
+      "end": 152.3,
+      "text": " DX."
+    },
+    {
+      "start": 154.6,
+      "end": 157.42,
+      "text": " Y la integración por parte siempre al aplicar."
+    },
+    {
+      "start": 157.42,
+      "end": 160.36,
+      "text": " La integración por parte siempre te va a aparecer una segunda integración."
+    },
+    {
+      "start": 160.38,
+      "end": 161.0,
+      "text": " Siempre."
+    },
+    {
+      "start": 162.38,
+      "end": 165.34,
+      "text": " Pero la idea es que esa segunda integral sea más sencilla que la primera."
+    },
+    {
+      "start": 167.43,
+      "end": 169.53,
+      "text": " Si la primera era X coseno de X."
+    },
+    {
+      "start": 170.25,
+      "end": 172.85,
+      "text": " Ahora, al aplicar la integración por parte, me queda una integral de seno de X."
+    },
+    {
+      "start": 173.61,
+      "end": 176.01,
+      "text": " Es la papa, porque en verdad es integración directa."
+    },
+    {
+      "start": 176.29,
+      "end": 176.79,
+      "text": " Esto."
+    },
+    {
+      "start": 176.95,
+      "end": 177.85,
+      "text": " No hay que hacer nada."
+    },
+    {
+      "start": 178.03,
+      "end": 178.61,
+      "text": " Aplicar directo."
+    },
+    {
+      "start": 179.75,
+      "end": 183.41,
+      "text": " Obviamente es más fácil integrar seno de X que X coseno de X."
+    },
+    {
+      "start": 183.41,
+      "end": 186.73,
+      "text": " Por lo tanto, la integral que salió segunda es mucho más simple."
+    },
+    {
+      "start": 187.01,
+      "end": 188.17,
+      "text": " Si es mucho más simple, es que."
+    },
+    {
+      "start": 188.87,
+      "end": 189.29,
+      "text": " Vamos, mira."
+    },
+    {
+      "start": 190.05,
+      "end": 191.67,
+      "text": " Pero siempre te va a salir una segunda."
+    },
+    {
+      "start": 191.73,
+      "end": 192.73,
+      "text": " Y hay que resolverlo."
+    },
+    {
+      "start": 194.45,
+      "end": 195.39,
+      "text": " Por lo tanto."
+    },
+    {
+      "start": 197.19,
+      "end": 204.53,
+      "text": " X coseno de X a DX va a ser igual a X seno de X."
+    },
+    {
+      "start": 204.95,
+      "end": 207.15,
+      "text": " La integral de seno de X."
+    },
+    {
+      "start": 207.27,
+      "end": 209.55,
+      "text": " Hay que ver qué derivada da seno de X."
+    },
+    {
+      "start": 210.13,
+      "end": 210.97,
+      "text": " Y ustedes buscan."
+    },
+    {
+      "start": 212.07,
+      "end": 214.13,
+      "text": " Y va a ser menos coseno de X."
+    },
+    {
+      "start": 214.31,
+      "end": 215.85,
+      "text": " Por lo tanto, ese menos."
+    },
+    {
+      "start": 216.67,
+      "end": 220.41,
+      "text": " Con ese menos va a quedar coseno de X."
+    },
+    {
+      "start": 221.19,
+      "end": 221.71,
+      "text": " Voy a hacer una segunda."
+    },
+    {
+      "start": 221.71,
+      "end": 223.61,
+      "text": " Obviamente con ese menos va a quedar más."
+    },
+    {
+      "start": 225.15,
+      "end": 226.99,
+      "text": " Y como ya se integró."
+    },
+    {
+      "start": 227.83,
+      "end": 231.83,
+      "text": " Antes ponemos la letra C."
+    },
+    {
+      "start": 233.63,
+      "end": 235.31,
+      "text": " Y ahí queda la integral."
+    },
+    {
+      "start": 235.51,
+      "end": 235.87,
+      "text": " Resuelve."
+    }
+  ],
+  "api_duration": 240.0,
+  "elapsed_seconds": 40.85,
+  "attempts": 1,
+  "completed_utc": "2026-12-08T04:34:02.775952+00:00"
+}

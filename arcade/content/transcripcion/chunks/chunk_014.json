@@ -1,0 +1,80 @@
+{
+  "chunk": 14,
+  "source_file": "chunk_014.wav",
+  "global_start_seconds": 3360,
+  "global_end_seconds": 3600,
+  "model": "faster-whisper-large-v3",
+  "language": "es",
+  "text": "Por lo tanto, nuestro u va a ser la derivada del logaritmo natural, que sería 1 partido de x, y el b va a ser x cubo partido de 3, porque es un x elevado a b. Bien, nuevamente aplicamos v menos integral b de u, por lo tanto, la integral que queremos resolver, que es x cuadrado al logaritmo natural de x a dx, va a quedar como u por b, u por b menos integral b por du. Se dan cuenta que se repite, se cancela, esto me va a quedar 2. 2, el 1 tercio sale de la integral y nos quedaría x por, bueno, logaritmo de x cubo partido de 3 menos 1 tercio integral de x cuadrado partido de x, o sea, de x. Y nos queda la integral de x cuadrado, que nuevamente es una integral de potencia, por lo tanto, esto queda tal cual, es un arrastre, queda 1 tercio por x al cubo. Y nos queda la integral de x cuadrado, que nuevamente es una integral de potencia, por lo tanto, esto queda tal cual, es una integral de potencia, por lo tanto, esto queda tal cual, es una integral de potencia, por lo tanto, esto queda tal cual, es una integral de potencia, por lo tanto, esto queda tal cual, es una integral de potencia, por lo tanto, esto queda tal cual, es una integral de potencia, por lo tanto, esto queda tal cual, es una integral de potencia, por lo tanto, esto queda tal cual, es una integral de potencia, por lo tanto, esto queda tal cual, es una integral de potencia, por lo tanto, esto queda tal cual, es una integral de potencia, por lo tanto, esto queda tal cual, es una integral de potencia, por lo tanto, esto queda tal cual, es una integral de potencia, por lo tanto, esto queda tal cual, es una integral de potencia, por lo tanto, esto queda tal cual Al decir que 1 es algebraica y logaritmo natural es logarítmica, logaritmo va a estar en el u y la algebraica va a estar en 1, ¿cierto? Algebraica, logarítmica y la a, o sea, la a es el instante que la a, por lo tanto, nuestro de u nuevamente va a ser el mismo 1 partido de x a de x y el b hay que ver qué derivada da 1, x, por lo tanto, a ver qué nos da v menos integral b de u, entonces, integramos logaritmo natural de x de x, va a ser u por b logaritmo natural de x por x menos integral b de u, b por du, y aquí más sencillo, se simplifica lo de x, me queda integral de x, no, o sea, integral de 1 y la integral de 1, ¿qué derivada da 1? x, por lo tanto, sería logaritmo natural de x por x menos integral de x, ¿cuál sería la integral de 1? x, y como ya se integró, esa sería, y si ustedes revisan el formulario, aparece la integral de ¿cuál sería? logaritmo natural, aparece como directa, o sea, podemos utilizar el formulario, realmente aparece, se obtiene de esta forma, ya más que el formulario que deriva de aquí, chicos, ¿alguna duda? ¿algo que haya surgido por ahí? ¿por eso vamos a poder ocupar el formulario o no? por supuesto, está el formulario oficial, el oficial oficial",
+  "segments": [
+    {
+      "start": 0.66,
+      "end": 12.92,
+      "text": " Por lo tanto, nuestro u va a ser la derivada del logaritmo natural, que sería 1 partido de x, y el b va a ser x cubo partido de 3, porque es un x elevado a b."
+    },
+    {
+      "start": 12.92,
+      "end": 40.59,
+      "text": " Bien, nuevamente aplicamos v menos integral b de u, por lo tanto, la integral que queremos resolver, que es x cuadrado al logaritmo natural de x a dx, va a quedar como u por b, u por b menos integral b por du."
+    },
+    {
+      "start": 41.07,
+      "end": 48.44,
+      "text": " Se dan cuenta que se repite, se cancela, esto me va a quedar 2."
+    },
+    {
+      "start": 48.74,
+      "end": 66.29,
+      "text": " 2, el 1 tercio sale de la integral y nos quedaría x por, bueno, logaritmo de x cubo partido de 3 menos 1 tercio integral de x cuadrado partido de x, o sea, de x."
+    },
+    {
+      "start": 66.29,
+      "end": 80.29,
+      "text": " Y nos queda la integral de x cuadrado, que nuevamente es una integral de potencia, por lo tanto, esto queda tal cual, es un arrastre, queda 1 tercio por x al cubo."
+    },
+    {
+      "start": 80.37,
+      "end": 115.72,
+      "text": " Y nos queda la integral de x cuadrado, que nuevamente es una integral de potencia, por lo tanto, esto queda tal cual, es una integral de potencia, por lo tanto, esto queda tal cual, es una integral de potencia, por lo tanto, esto queda tal cual, es una integral de potencia, por lo tanto, esto queda tal cual, es una integral de potencia, por lo tanto, esto queda tal cual, es una integral de potencia, por lo tanto, esto queda tal cual, es una integral de potencia, por lo tanto, esto queda tal cual, es una integral de potencia, por lo tanto, esto queda tal cual, es una integral de potencia, por lo tanto, esto queda tal cual, es una integral de potencia, por lo tanto, esto queda tal cual, es una integral de potencia, por lo tanto, esto queda tal cual, es una integral de potencia, por lo tanto, esto queda tal cual, es una integral de potencia, por lo tanto, esto queda tal cual"
+    },
+    {
+      "start": 115.72,
+      "end": 146.46,
+      "text": " Al decir que 1 es algebraica y logaritmo natural es logarítmica, logaritmo va a estar en el u y la algebraica va a estar en 1, ¿cierto? Algebraica, logarítmica y la a, o sea, la a es el instante que la a, por lo tanto, nuestro de u nuevamente va a ser el mismo 1 partido de x a de x y el b hay que ver qué derivada da 1, x, por lo tanto, a ver qué nos da"
+    },
+    {
+      "start": 147.22,
+      "end": 175.56,
+      "text": " v menos integral b de u, entonces, integramos logaritmo natural de x de x, va a ser u por b logaritmo natural de x por x menos integral b de u, b por du, y aquí más sencillo, se simplifica lo de x, me queda integral de x, no, o sea, integral de 1"
+    },
+    {
+      "start": 175.56,
+      "end": 210.6,
+      "text": " y la integral de 1, ¿qué derivada da 1? x, por lo tanto, sería logaritmo natural de x por x menos integral de x, ¿cuál sería la integral de 1? x, y como ya se integró, esa sería, y si ustedes revisan el formulario, aparece la integral de"
+    },
+    {
+      "start": 210.6,
+      "end": 210.64,
+      "text": " ¿cuál sería?"
+    },
+    {
+      "start": 212.66,
+      "end": 227.74,
+      "text": " logaritmo natural, aparece como directa, o sea, podemos utilizar el formulario, realmente aparece, se obtiene de esta forma, ya más que el formulario que deriva de aquí, chicos, ¿alguna duda? ¿algo que haya surgido por ahí?"
+    },
+    {
+      "start": 232.57,
+      "end": 235.65,
+      "text": " ¿por eso vamos a poder ocupar el formulario o no?"
+    },
+    {
+      "start": 235.99,
+      "end": 239.37,
+      "text": " por supuesto, está el formulario oficial, el oficial oficial"
+    }
+  ],
+  "api_duration": 240.0,
+  "elapsed_seconds": 12.88,
+  "attempts": 1,
+  "completed_utc": "2026-12-08T04:43:24.165820+00:00"
+}

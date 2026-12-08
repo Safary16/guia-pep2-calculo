@@ -1,0 +1,1 @@
+Sube al micro, el patio no se mide según el entusiasmo de la jefatura, sino por sus fronteras. Para un área entre curvas, localiza intersecciones, decide qué función está arriba y calcula la integral de arriba menos abajo entre esos cortes. Si trabajas con I, cambia. Si cambia la lógica, derecha menos izquierda, el área siempre es posible.

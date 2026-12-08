@@ -1,0 +1,120 @@
+{
+  "chunk": 4,
+  "source_file": "chunk_004.wav",
+  "global_start_seconds": 960,
+  "global_end_seconds": 1200,
+  "model": "faster-whisper-large-v3",
+  "language": "es",
+  "text": "u por b, me queda u por b, integral de, voy a ordenar un poquito, b por du, más integral de u por dv, y ya está lista la fórmula. Vamos a ordenar un poquito, vamos a pasar este término, este término acá, es decir, u por d menos integral de b por du, igual a integral de u por dv. Como son iguales, esto, como estos son iguales, lo puedo escribir inverso, y me quedaría que la integral de u, por dv, es igual a u por d, menos integral de b por du. Y eso chicos, es la fórmula de integración por partes. Esta es la fórmula de integración por partes. Entonces, la fórmula es súper fácil de aprender, porque es ahí una temotecnia muy fácil, muy cómica, porque es muy fácil de aprender, porque es muy fácil de aprender, porque es muy fácil de aprender, porque es muy fácil de aprender, porque es muy fácil de aprender, porque es muy fácil de aprender, porque es muy fácil de aprender, porque es muy fácil de aprender, porque es muy fácil de aprender. Ya, a ver si la voy a pedir aquí, a ver, ay, me equivoqué, a ver si la he pedido acá, no la voy a escribir para que ustedes la, es muy conocida chicos, por eso en verdad no la voy a escribir ahora, porque en verdad es, ay, quiero copiarla, solamente quiero copiarla, déjame copiar la imagen, copiar la imagen, perfecto, vamos a copiar la imagen, permitidme, ahí está chicos, se dan cuenta que es la misma fórmula, fíjense, u por dv, igual a v menos d por du, igual a u por du, igual a u por du, igual a u por du, igual a u por du, igual a u por du, igual a u por du, igual a u por du, igual a u por du, igual a u por du, igual a u por du, igual a u por du, igual a u por du, igual a u por du, igual a u por du Y las mnemotecnias es muy fácil aprenderle, y por eso los alumnos se quedan recordando este método, porque hay muy fácil de acordarse, porque la mnemotecnia es la inicial de cada término, y uno puede acordarse diciendo, ah, perfecto, el integral de u por dv es igual a un día vi, ¿qué cosa? Una vaca sin cola vestida de uniforme, y ahí me falta sin cola, falta esa parte, pero el sin cola se entiende que es una resta, ¿cierto? Y ustedes pueden ver, incluso hay libros que hablan un poco de esto, obviamente yo como profesor les tengo que decir que es el método de interacción por parte, pero yo como alumno lo aprendí con el método de la vaca, pero la idea más que aprenderse esto, porque yo les dije, no les voy a exigir que se lo venda en memoria, porque luego va a estar en el formulario, y va a estar, más que eso es decir cómo se utiliza, esto es clave, ¿ya? Entonces vamos ahora a entrar en detalle cómo se usa esta fórmula. ¿Cuándo se usa? ¿Cuándo se usa? Porque no es, toda la integral se pone integral así. Fíjense muy bien, primer caso, son dos funciones, ¿ya? Que se están multiplicando, primero, eso es clave, para integrar por partes, tenemos que tener que dos funciones, por lo menos podemos partir que se estén multiplicando, no todos son así, pero la gran mayoría, por ejemplo, y vamos a ver después, x por coseno. Bueno, x por coseno. Son dos funciones que se están multiplicando, x por coseno, perfecto, y se puede aplicar. Otra función puede ser...",
+  "segments": [
+    {
+      "start": 0.85,
+      "end": 16.83,
+      "text": " u por b, me queda u por b, integral de, voy a ordenar un poquito, b por du, más integral de u por dv, y ya está lista la fórmula."
+    },
+    {
+      "start": 16.83,
+      "end": 35.67,
+      "text": " Vamos a ordenar un poquito, vamos a pasar este término, este término acá, es decir, u por d menos integral de b por du, igual a integral de u por dv."
+    },
+    {
+      "start": 36.69,
+      "end": 46.61,
+      "text": " Como son iguales, esto, como estos son iguales, lo puedo escribir inverso, y me quedaría que la integral de u,"
+    },
+    {
+      "start": 46.83,
+      "end": 55.43,
+      "text": " por dv, es igual a u por d, menos integral de b por du."
+    },
+    {
+      "start": 56.69,
+      "end": 61.79,
+      "text": " Y eso chicos, es la fórmula de integración por partes."
+    },
+    {
+      "start": 62.97,
+      "end": 77.76,
+      "text": " Esta es la fórmula de integración por partes."
+    },
+    {
+      "start": 82.19,
+      "end": 90.27,
+      "text": " Entonces, la fórmula es súper fácil de aprender, porque es ahí una temotecnia muy fácil, muy cómica,"
+    },
+    {
+      "start": 90.99,
+      "end": 91.05,
+      "text": " porque es muy fácil de aprender, porque es muy fácil de aprender,"
+    },
+    {
+      "start": 91.05,
+      "end": 91.07,
+      "text": " porque es muy fácil de aprender, porque es muy fácil de aprender, porque es muy fácil de aprender, porque es muy fácil de aprender, porque es muy fácil de aprender, porque es muy fácil de aprender, porque es muy fácil de aprender."
+    },
+    {
+      "start": 91.07,
+      "end": 133.68,
+      "text": " Ya, a ver si la voy a pedir aquí, a ver, ay, me equivoqué, a ver si la he pedido acá, no la voy a escribir para que ustedes la, es muy conocida chicos, por eso en verdad no la voy a escribir ahora, porque en verdad es, ay, quiero copiarla, solamente quiero copiarla, déjame copiar la imagen, copiar la imagen, perfecto, vamos a copiar la imagen, permitidme, ahí está chicos, se dan cuenta que es la misma fórmula, fíjense, u por dv, igual a v menos d por du, igual a u por du, igual a u por du, igual a u por du, igual a u por du, igual a u por du, igual a u por du, igual a u por du, igual a u por du, igual a u por du, igual a u por du, igual a u por du, igual a u por du, igual a u por du, igual a u por du"
+    },
+    {
+      "start": 133.68,
+      "end": 160.94,
+      "text": " Y las mnemotecnias es muy fácil aprenderle, y por eso los alumnos se quedan recordando este método, porque hay muy fácil de acordarse, porque la mnemotecnia es la inicial de cada término, y uno puede acordarse diciendo, ah, perfecto, el integral de u por dv es igual a un día vi, ¿qué cosa? Una vaca sin cola vestida de uniforme, y ahí me falta sin cola, falta esa parte, pero el sin cola se entiende que es una resta, ¿cierto?"
+    },
+    {
+      "start": 160.94,
+      "end": 186.26,
+      "text": " Y ustedes pueden ver, incluso hay libros que hablan un poco de esto, obviamente yo como profesor les tengo que decir que es el método de interacción por parte, pero yo como alumno lo aprendí con el método de la vaca, pero la idea más que aprenderse esto, porque yo les dije, no les voy a exigir que se lo venda en memoria, porque luego va a estar en el formulario, y va a estar, más que eso es decir cómo se utiliza, esto es clave, ¿ya?"
+    },
+    {
+      "start": 186.5,
+      "end": 190.08,
+      "text": " Entonces vamos ahora a entrar en detalle cómo se usa esta fórmula."
+    },
+    {
+      "start": 190.36,
+      "end": 190.92,
+      "text": " ¿Cuándo se usa?"
+    },
+    {
+      "start": 190.94,
+      "end": 191.1,
+      "text": " ¿Cuándo se usa?"
+    },
+    {
+      "start": 191.16,
+      "end": 193.34,
+      "text": " Porque no es, toda la integral se pone integral así."
+    },
+    {
+      "start": 194.14,
+      "end": 199.58,
+      "text": " Fíjense muy bien, primer caso, son dos funciones, ¿ya?"
+    },
+    {
+      "start": 199.72,
+      "end": 220.4,
+      "text": " Que se están multiplicando, primero, eso es clave, para integrar por partes, tenemos que tener que dos funciones, por lo menos podemos partir que se estén multiplicando, no todos son así, pero la gran mayoría, por ejemplo, y vamos a ver después, x por coseno."
+    },
+    {
+      "start": 221.52,
+      "end": 222.4,
+      "text": " Bueno, x por coseno."
+    },
+    {
+      "start": 222.6,
+      "end": 233.96,
+      "text": " Son dos funciones que se están multiplicando, x por coseno, perfecto, y se puede aplicar."
+    },
+    {
+      "start": 233.96,
+      "end": 236.96,
+      "text": " Otra función puede ser..."
+    }
+  ],
+  "api_duration": 240.0,
+  "elapsed_seconds": 21.28,
+  "attempts": 1,
+  "completed_utc": "2026-12-08T04:33:12.522301+00:00"
+}

@@ -1,0 +1,130 @@
+{
+  "chunk": 10,
+  "source_file": "chunk_010.wav",
+  "global_start_seconds": 2400,
+  "global_end_seconds": 2640,
+  "model": "faster-whisper-large-v3",
+  "language": "es",
+  "text": "El método de integración por partes. Las siguientes integrales. Integral. Integral de uno sencillito. x e elevado a x. B. La letra C. Logaritmo natural de x. Aquí la ayuda. Le voy a dar una ayuda. Para que. Logaritmo natural de x. Usted lo puede escribir como. Uno por. Logaritmo natural de x. El uno lo puede considerar como una función. Esos son los tips que le puedo dar. Ya chicos. Les doy 15 minutitos para que lo vean. Y después lo resolverán. Eso chicos. Cualquier duda. Estoy acá para resolver sus dudas.",
+  "segments": [
+    {
+      "start": 1.04,
+      "end": 8.55,
+      "text": " El método de integración por partes."
+    },
+    {
+      "start": 20.36,
+      "end": 21.76,
+      "text": " Las siguientes integrales."
+    },
+    {
+      "start": 28.0,
+      "end": 28.64,
+      "text": " Integral."
+    },
+    {
+      "start": 32.27,
+      "end": 35.03,
+      "text": " Integral de uno sencillito."
+    },
+    {
+      "start": 35.41,
+      "end": 36.97,
+      "text": " x e elevado a x."
+    },
+    {
+      "start": 39.19,
+      "end": 39.41,
+      "text": " B."
+    },
+    {
+      "start": 62.04,
+      "end": 62.74,
+      "text": " La letra C."
+    },
+    {
+      "start": 64.78,
+      "end": 66.32,
+      "text": " Logaritmo natural de x."
+    },
+    {
+      "start": 67.78,
+      "end": 68.76,
+      "text": " Aquí la ayuda."
+    },
+    {
+      "start": 69.62,
+      "end": 70.3,
+      "text": " Le voy a dar una ayuda."
+    },
+    {
+      "start": 71.1,
+      "end": 71.36,
+      "text": " Para que."
+    },
+    {
+      "start": 73.7,
+      "end": 75.08,
+      "text": " Logaritmo natural de x."
+    },
+    {
+      "start": 75.28,
+      "end": 77.0,
+      "text": " Usted lo puede escribir como."
+    },
+    {
+      "start": 77.0,
+      "end": 78.8,
+      "text": " Uno por."
+    },
+    {
+      "start": 79.9,
+      "end": 81.16,
+      "text": " Logaritmo natural de x."
+    },
+    {
+      "start": 81.4,
+      "end": 83.32,
+      "text": " El uno lo puede considerar como una función."
+    },
+    {
+      "start": 84.76,
+      "end": 86.66,
+      "text": " Esos son los tips que le puedo dar."
+    },
+    {
+      "start": 87.36,
+      "end": 87.76,
+      "text": " Ya chicos."
+    },
+    {
+      "start": 87.92,
+      "end": 90.8,
+      "text": " Les doy 15 minutitos para que lo vean."
+    },
+    {
+      "start": 92.06,
+      "end": 93.0,
+      "text": " Y después lo resolverán."
+    },
+    {
+      "start": 94.66,
+      "end": 95.4,
+      "text": " Eso chicos."
+    },
+    {
+      "start": 95.62,
+      "end": 96.04,
+      "text": " Cualquier duda."
+    },
+    {
+      "start": 96.26,
+      "end": 99.56,
+      "text": " Estoy acá para resolver sus dudas."
+    }
+  ],
+  "api_duration": 240.0,
+  "elapsed_seconds": 5.53,
+  "attempts": 1,
+  "completed_utc": "2026-12-08T04:42:39.721288+00:00"
+}

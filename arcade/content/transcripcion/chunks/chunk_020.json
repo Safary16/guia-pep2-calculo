@@ -1,0 +1,140 @@
+{
+  "chunk": 20,
+  "source_file": "chunk_020.wav",
+  "global_start_seconds": 4800,
+  "global_end_seconds": 5040,
+  "model": "faster-whisper-large-v3",
+  "language": "es",
+  "text": "Y una vez que están las variables separadas, aplicamos integración. Por lo tanto, la integración va a quedar integral de df de x es igual a la integral de 2x cuadrado más 6x menos 4 con respecto a dx. Ahí integramos. La integral de la derivada, como son opuestos, se cancela y me va a quedar la función. Bien, esa es la función. Y aquí integramos. El 2 es constante. La integral de x cuadrado va a ser 12x cubo partido 3, porque es un x elevado a n, más 6, el x. El x es un x elevado a 1, por lo tanto, la integral va a ser x al cuadrado partido 2. Y la integral de 4 es 4x. Y ponemos la constante de integración más 6. Podemos ir simplificando para que se nos facilite, pero ahora lo que podemos hacer es encontrar este dato. Me está indicando que cuando x es 0, la función vale 4. Por lo tanto, en x igual 0, f de 0 es 4. Por lo tanto, el 4 es 4. Por lo tanto, el 4 es 4. Al reemplazar, aquí va a llegar 4. Esto va a ser 0, esto va a ser 0, esto va a ser 0 y va a ser 6. Perfecto, por lo tanto, 6 es igual a 4. Finalmente, la función que me están pidiendo es 12x al cubo sobre 3, más 6x al cuadrado sobre 2, menos 4x. Y esa es la función que me están preguntando. Entonces, aquí lo que hicimos fue resolver una ecuación cuadrícula, una ecuación diferencial, donde encontramos la función que me están solicitando. Pero al fin y al cabo, es una aplicación de la que hemos visto diálogos. Si se dan cuenta, son cosas que ya podemos hacer. Voy a ver si pido otro ejercicio. Acuérdate, ya podemos terminar la clase. A ver si pido uno o otro.",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 7.7,
+      "text": " Y una vez que están las variables separadas, aplicamos integración."
+    },
+    {
+      "start": 8.34,
+      "end": 23.54,
+      "text": " Por lo tanto, la integración va a quedar integral de df de x es igual a la integral de 2x cuadrado más 6x menos 4 con respecto a dx."
+    },
+    {
+      "start": 23.54,
+      "end": 31.96,
+      "text": " Ahí integramos. La integral de la derivada, como son opuestos, se cancela y me va a quedar la función."
+    },
+    {
+      "start": 33.4,
+      "end": 34.72,
+      "text": " Bien, esa es la función."
+    },
+    {
+      "start": 35.52,
+      "end": 38.0,
+      "text": " Y aquí integramos. El 2 es constante."
+    },
+    {
+      "start": 38.84,
+      "end": 47.18,
+      "text": " La integral de x cuadrado va a ser 12x cubo partido 3, porque es un x elevado a n, más 6, el x."
+    },
+    {
+      "start": 47.18,
+      "end": 52.38,
+      "text": " El x es un x elevado a 1, por lo tanto, la integral va a ser x al cuadrado partido 2."
+    },
+    {
+      "start": 52.38,
+      "end": 56.54,
+      "text": " Y la integral de 4 es 4x."
+    },
+    {
+      "start": 56.94,
+      "end": 59.9,
+      "text": " Y ponemos la constante de integración más 6."
+    },
+    {
+      "start": 61.08,
+      "end": 68.0,
+      "text": " Podemos ir simplificando para que se nos facilite, pero ahora lo que podemos hacer es encontrar este dato."
+    },
+    {
+      "start": 70.47,
+      "end": 75.57,
+      "text": " Me está indicando que cuando x es 0, la función vale 4."
+    },
+    {
+      "start": 76.49,
+      "end": 82.93,
+      "text": " Por lo tanto, en x igual 0, f de 0 es 4."
+    },
+    {
+      "start": 82.93,
+      "end": 83.87,
+      "text": " Por lo tanto, el 4 es 4."
+    },
+    {
+      "start": 83.87,
+      "end": 83.99,
+      "text": " Por lo tanto, el 4 es 4."
+    },
+    {
+      "start": 83.99,
+      "end": 86.63,
+      "text": " Al reemplazar, aquí va a llegar 4."
+    },
+    {
+      "start": 87.35,
+      "end": 91.85,
+      "text": " Esto va a ser 0, esto va a ser 0, esto va a ser 0 y va a ser 6."
+    },
+    {
+      "start": 92.17,
+      "end": 95.21,
+      "text": " Perfecto, por lo tanto, 6 es igual a 4."
+    },
+    {
+      "start": 95.51,
+      "end": 112.91,
+      "text": " Finalmente, la función que me están pidiendo es 12x al cubo sobre 3, más 6x al cuadrado sobre 2, menos 4x."
+    },
+    {
+      "start": 113.99,
+      "end": 120.03,
+      "text": " Y esa es la función que me están preguntando."
+    },
+    {
+      "start": 120.63,
+      "end": 132.03,
+      "text": " Entonces, aquí lo que hicimos fue resolver una ecuación cuadrícula, una ecuación diferencial, donde encontramos la función que me están solicitando."
+    },
+    {
+      "start": 134.72,
+      "end": 137.3,
+      "text": " Pero al fin y al cabo, es una aplicación de la que hemos visto diálogos."
+    },
+    {
+      "start": 137.98,
+      "end": 142.86,
+      "text": " Si se dan cuenta, son cosas que ya podemos hacer."
+    },
+    {
+      "start": 142.86,
+      "end": 150.34,
+      "text": " Voy a ver si pido otro ejercicio."
+    },
+    {
+      "start": 150.56,
+      "end": 152.48,
+      "text": " Acuérdate, ya podemos terminar la clase."
+    },
+    {
+      "start": 152.7,
+      "end": 196.45,
+      "text": " A ver si pido uno o otro."
+    }
+  ],
+  "api_duration": 240.0,
+  "elapsed_seconds": 8.68,
+  "attempts": 1,
+  "completed_utc": "2026-12-08T04:44:48.010870+00:00"
+}

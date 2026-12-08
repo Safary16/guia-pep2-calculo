@@ -1,0 +1,880 @@
+{
+  "chunk": 3,
+  "source_file": "chunk_003.wav",
+  "global_start_seconds": 720,
+  "global_end_seconds": 960,
+  "model": "faster-whisper-large-v3",
+  "language": "es",
+  "text": "método de sustitución y si tenemos la regla de multiplicación nace el método de integración por parte y eso es lo que vamos a ver el día de hoy el método de integración por parte ya entonces vamos a recordar un poco el método de la regla de multiplicación ¿se acuerdan que cuando teníamos una función que supongamos que u y b son funciones supongamos que u y b son funciones y por lo tanto si queremos derivar u por b queremos obtener la derivada de una multiplicación ¿se acuerdan como era? era la primera con derivar por la segunda sin derivar más la primera sin derivar por la segunda con derivar ¿si? eso es para que esto tenga más sentido y podamos ver para donde va la cosa vamos a escribirlo de otra forma de forma diferencial ¿se acuerdan que la derivada como vimos anteriormente la podemos escribir con la comita que lo estamos haciendo o con forma diferencial? acá nos conviene escribir mucho con la forma diferencial porque esto no va a ayudar entonces en forma diferencial va a ser de u a db ¿si? sobre dx suponiendo aquí en función de dx ¿si? va a ser igual a du con dx por d más u por db a dx entonces como todo tiene dx en verdad lo vamos a omitir en este caso para que tenga sentido la fórmula ¿ya? solamente para omitirlo para que tenga sentido ¿ya? entonces tenemos eso ahí viene un poco feo entonces lo mismo fíjense la derivada de u por b es la primera con derivar por la segunda sin derivar más la primera función que derivamos ahora la dejamos igual por la segunda función derivada ¿si? hasta ahora solamente hemos derivado aplicando la regla de multiplicación ¿de qué viene lo nuevo? vamos a aplicar la integral en cada expresión es decir a cada expresión vamos a expresar la integral entonces ¿qué va a quedar? va a quedar la integral de la derivada de u por b fíjense la integral de la derivada de u por b por la integral de la derivada por b más la integral de u por la derivada de b ¿si? estoy aplicando ahí la fórmula y ahora si se dan cuenta aquí esta parte que voy a destacar que es importante es que ocurre algo interesante fíjense que tenemos la derivada y a la vez la integral o sea estoy aplicando derivar y después integrar es como aplicar un raíz cuadrada de un x cuadrado estoy aplicando funciones o operaciones inversas entonces si yo aplico una operación y después aplico la inversa llego al mismo paso por lo tanto esto al aplicar esta integral de la derivada yo cancelo esas dos operaciones y me queda simplemente la derivada de la derivada de la derivada de la derivada de la derivada de la derivada de la derivada de la derivada de la derivada de la derivada de la derivada de la derivada de la derivada de la derivada de la derivada de la derivada de la derivada de la derivada de la derivada de la derivada de la derivada de la derivada de la derivada de la derivada de la derivada de la derivada de la derivada de la derivada de la derivada de la derivada de la derivada de la derivada de la derivada de la derivada",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 0.88,
+      "text": " método de sustitución"
+    },
+    {
+      "start": 0.88,
+      "end": 4.12,
+      "text": " y si tenemos la regla de multiplicación"
+    },
+    {
+      "start": 4.12,
+      "end": 5.14,
+      "text": " nace"
+    },
+    {
+      "start": 5.14,
+      "end": 7.96,
+      "text": " el método"
+    },
+    {
+      "start": 7.96,
+      "end": 12.3,
+      "text": " de integración por parte"
+    },
+    {
+      "start": 12.3,
+      "end": 22.48,
+      "text": " y eso es lo que vamos a ver el día de hoy"
+    },
+    {
+      "start": 22.48,
+      "end": 24.16,
+      "text": " el método de integración por parte"
+    },
+    {
+      "start": 24.16,
+      "end": 26.04,
+      "text": " ya"
+    },
+    {
+      "start": 26.04,
+      "end": 26.92,
+      "text": " entonces"
+    },
+    {
+      "start": 26.92,
+      "end": 30.18,
+      "text": " vamos a recordar un poco el método"
+    },
+    {
+      "start": 30.18,
+      "end": 31.64,
+      "text": " de la regla de multiplicación"
+    },
+    {
+      "start": 31.64,
+      "end": 33.88,
+      "text": " ¿se acuerdan que cuando teníamos"
+    },
+    {
+      "start": 33.88,
+      "end": 35.18,
+      "text": " una función"
+    },
+    {
+      "start": 35.18,
+      "end": 37.86,
+      "text": " que supongamos que"
+    },
+    {
+      "start": 37.86,
+      "end": 39.14,
+      "text": " u"
+    },
+    {
+      "start": 39.14,
+      "end": 41.3,
+      "text": " y b"
+    },
+    {
+      "start": 41.3,
+      "end": 43.0,
+      "text": " son funciones"
+    },
+    {
+      "start": 43.0,
+      "end": 49.96,
+      "text": " supongamos que u y b son funciones"
+    },
+    {
+      "start": 49.96,
+      "end": 52.76,
+      "text": " y por lo tanto"
+    },
+    {
+      "start": 52.76,
+      "end": 54.1,
+      "text": " si queremos derivar"
+    },
+    {
+      "start": 54.1,
+      "end": 55.08,
+      "text": " u por b"
+    },
+    {
+      "start": 55.08,
+      "end": 57.7,
+      "text": " queremos obtener"
+    },
+    {
+      "start": 57.7,
+      "end": 60.14,
+      "text": " la derivada de una multiplicación"
+    },
+    {
+      "start": 60.14,
+      "end": 60.94,
+      "text": " ¿se acuerdan como era?"
+    },
+    {
+      "start": 61.82,
+      "end": 64.64,
+      "text": " era la primera con derivar"
+    },
+    {
+      "start": 64.64,
+      "end": 66.94,
+      "text": " por la segunda sin derivar"
+    },
+    {
+      "start": 66.94,
+      "end": 68.84,
+      "text": " más"
+    },
+    {
+      "start": 68.84,
+      "end": 70.48,
+      "text": " la primera sin derivar"
+    },
+    {
+      "start": 70.48,
+      "end": 71.92,
+      "text": " por la segunda con derivar"
+    },
+    {
+      "start": 71.92,
+      "end": 74.19,
+      "text": " ¿si?"
+    },
+    {
+      "start": 74.93,
+      "end": 75.93,
+      "text": " eso es"
+    },
+    {
+      "start": 75.93,
+      "end": 78.01,
+      "text": " para que esto tenga más sentido"
+    },
+    {
+      "start": 78.01,
+      "end": 79.43,
+      "text": " y podamos ver para donde va la cosa"
+    },
+    {
+      "start": 79.43,
+      "end": 80.55,
+      "text": " vamos a escribirlo de otra forma"
+    },
+    {
+      "start": 80.55,
+      "end": 81.31,
+      "text": " de forma diferencial"
+    },
+    {
+      "start": 81.31,
+      "end": 82.97,
+      "text": " ¿se acuerdan que la derivada"
+    },
+    {
+      "start": 82.97,
+      "end": 83.87,
+      "text": " como vimos anteriormente"
+    },
+    {
+      "start": 83.87,
+      "end": 84.73,
+      "text": " la podemos escribir"
+    },
+    {
+      "start": 84.73,
+      "end": 86.67,
+      "text": " con la comita"
+    },
+    {
+      "start": 86.67,
+      "end": 87.29,
+      "text": " que lo estamos haciendo"
+    },
+    {
+      "start": 87.29,
+      "end": 88.45,
+      "text": " o con forma diferencial?"
+    },
+    {
+      "start": 89.01,
+      "end": 90.45,
+      "text": " acá nos conviene escribir mucho"
+    },
+    {
+      "start": 90.45,
+      "end": 91.31,
+      "text": " con la forma diferencial"
+    },
+    {
+      "start": 91.31,
+      "end": 92.77,
+      "text": " porque esto"
+    },
+    {
+      "start": 92.77,
+      "end": 93.99,
+      "text": " no va a ayudar"
+    },
+    {
+      "start": 93.99,
+      "end": 94.61,
+      "text": " entonces"
+    },
+    {
+      "start": 94.61,
+      "end": 98.13,
+      "text": " en forma diferencial"
+    },
+    {
+      "start": 98.13,
+      "end": 98.79,
+      "text": " va a ser"
+    },
+    {
+      "start": 98.79,
+      "end": 101.78,
+      "text": " de u a db"
+    },
+    {
+      "start": 101.78,
+      "end": 103.82,
+      "text": " ¿si?"
+    },
+    {
+      "start": 105.2,
+      "end": 106.04,
+      "text": " sobre dx"
+    },
+    {
+      "start": 106.04,
+      "end": 107.48,
+      "text": " suponiendo aquí en función de dx"
+    },
+    {
+      "start": 107.48,
+      "end": 108.0,
+      "text": " ¿si?"
+    },
+    {
+      "start": 108.04,
+      "end": 111.26,
+      "text": " va a ser igual"
+    },
+    {
+      "start": 111.26,
+      "end": 112.84,
+      "text": " a du"
+    },
+    {
+      "start": 112.84,
+      "end": 114.32,
+      "text": " con dx"
+    },
+    {
+      "start": 114.32,
+      "end": 115.98,
+      "text": " por d"
+    },
+    {
+      "start": 115.98,
+      "end": 117.16,
+      "text": " más u"
+    },
+    {
+      "start": 117.16,
+      "end": 119.42,
+      "text": " por db"
+    },
+    {
+      "start": 119.42,
+      "end": 121.4,
+      "text": " a dx"
+    },
+    {
+      "start": 121.4,
+      "end": 123.02,
+      "text": " entonces como todo tiene dx"
+    },
+    {
+      "start": 123.02,
+      "end": 124.22,
+      "text": " en verdad lo vamos a omitir en este caso"
+    },
+    {
+      "start": 124.22,
+      "end": 124.7,
+      "text": " para que"
+    },
+    {
+      "start": 124.7,
+      "end": 126.38,
+      "text": " tenga sentido la fórmula"
+    },
+    {
+      "start": 126.38,
+      "end": 127.28,
+      "text": " ¿ya?"
+    },
+    {
+      "start": 127.68,
+      "end": 129.06,
+      "text": " solamente para omitirlo"
+    },
+    {
+      "start": 129.06,
+      "end": 130.18,
+      "text": " para que tenga sentido"
+    },
+    {
+      "start": 130.18,
+      "end": 132.92,
+      "text": " ¿ya?"
+    },
+    {
+      "start": 132.98,
+      "end": 133.98,
+      "text": " entonces tenemos eso"
+    },
+    {
+      "start": 133.98,
+      "end": 135.14,
+      "text": " ahí viene un poco feo"
+    },
+    {
+      "start": 135.14,
+      "end": 137.14,
+      "text": " entonces lo mismo"
+    },
+    {
+      "start": 137.14,
+      "end": 137.52,
+      "text": " fíjense"
+    },
+    {
+      "start": 137.52,
+      "end": 139.2,
+      "text": " la derivada de u por b"
+    },
+    {
+      "start": 139.2,
+      "end": 141.08,
+      "text": " es la primera con derivar"
+    },
+    {
+      "start": 141.08,
+      "end": 142.02,
+      "text": " por la segunda sin derivar"
+    },
+    {
+      "start": 142.04,
+      "end": 145.0,
+      "text": " más la primera función"
+    },
+    {
+      "start": 145.0,
+      "end": 147.04,
+      "text": " que derivamos ahora la dejamos igual"
+    },
+    {
+      "start": 147.04,
+      "end": 149.74,
+      "text": " por la segunda función derivada"
+    },
+    {
+      "start": 149.74,
+      "end": 150.72,
+      "text": " ¿si?"
+    },
+    {
+      "start": 151.34,
+      "end": 152.78,
+      "text": " hasta ahora solamente hemos derivado"
+    },
+    {
+      "start": 152.78,
+      "end": 155.02,
+      "text": " aplicando la regla de multiplicación"
+    },
+    {
+      "start": 155.02,
+      "end": 156.5,
+      "text": " ¿de qué viene lo nuevo?"
+    },
+    {
+      "start": 157.26,
+      "end": 158.54,
+      "text": " vamos a aplicar"
+    },
+    {
+      "start": 158.54,
+      "end": 160.4,
+      "text": " la integral"
+    },
+    {
+      "start": 160.4,
+      "end": 162.6,
+      "text": " en cada expresión"
+    },
+    {
+      "start": 162.6,
+      "end": 163.12,
+      "text": " es decir"
+    },
+    {
+      "start": 163.12,
+      "end": 164.54,
+      "text": " a cada expresión"
+    },
+    {
+      "start": 164.54,
+      "end": 166.18,
+      "text": " vamos a expresar"
+    },
+    {
+      "start": 166.18,
+      "end": 167.86,
+      "text": " la integral"
+    },
+    {
+      "start": 167.86,
+      "end": 170.3,
+      "text": " entonces"
+    },
+    {
+      "start": 170.3,
+      "end": 170.94,
+      "text": " ¿qué va a quedar?"
+    },
+    {
+      "start": 170.94,
+      "end": 171.92,
+      "text": " va a quedar"
+    },
+    {
+      "start": 171.92,
+      "end": 172.72,
+      "text": " la integral"
+    },
+    {
+      "start": 172.72,
+      "end": 174.52,
+      "text": " de la derivada"
+    },
+    {
+      "start": 174.52,
+      "end": 176.48,
+      "text": " de u por b"
+    },
+    {
+      "start": 176.48,
+      "end": 179.68,
+      "text": " fíjense"
+    },
+    {
+      "start": 179.68,
+      "end": 181.42,
+      "text": " la integral de la derivada de u por b"
+    },
+    {
+      "start": 181.42,
+      "end": 183.48,
+      "text": " por la integral"
+    },
+    {
+      "start": 183.48,
+      "end": 185.4,
+      "text": " de la derivada"
+    },
+    {
+      "start": 185.4,
+      "end": 186.72,
+      "text": " por b"
+    },
+    {
+      "start": 186.72,
+      "end": 188.96,
+      "text": " más la integral"
+    },
+    {
+      "start": 188.96,
+      "end": 192.94,
+      "text": " de u"
+    },
+    {
+      "start": 192.94,
+      "end": 194.26,
+      "text": " por la derivada de b"
+    },
+    {
+      "start": 194.26,
+      "end": 195.12,
+      "text": " ¿si?"
+    },
+    {
+      "start": 196.58,
+      "end": 197.92,
+      "text": " estoy aplicando ahí"
+    },
+    {
+      "start": 197.92,
+      "end": 198.68,
+      "text": " la fórmula"
+    },
+    {
+      "start": 198.68,
+      "end": 199.8,
+      "text": " y ahora"
+    },
+    {
+      "start": 199.8,
+      "end": 201.36,
+      "text": " si se dan cuenta aquí"
+    },
+    {
+      "start": 201.36,
+      "end": 202.14,
+      "text": " esta parte"
+    },
+    {
+      "start": 202.14,
+      "end": 204.56,
+      "text": " que voy a destacar"
+    },
+    {
+      "start": 204.56,
+      "end": 205.6,
+      "text": " que es importante"
+    },
+    {
+      "start": 205.6,
+      "end": 205.74,
+      "text": " es que"
+    },
+    {
+      "start": 205.76,
+      "end": 208.48,
+      "text": " ocurre algo interesante"
+    },
+    {
+      "start": 208.48,
+      "end": 209.98,
+      "text": " fíjense que tenemos"
+    },
+    {
+      "start": 209.98,
+      "end": 210.98,
+      "text": " la derivada"
+    },
+    {
+      "start": 210.98,
+      "end": 212.56,
+      "text": " y a la vez"
+    },
+    {
+      "start": 212.56,
+      "end": 213.22,
+      "text": " la integral"
+    },
+    {
+      "start": 213.22,
+      "end": 216.36,
+      "text": " o sea estoy aplicando"
+    },
+    {
+      "start": 216.36,
+      "end": 217.76,
+      "text": " derivar"
+    },
+    {
+      "start": 217.76,
+      "end": 218.58,
+      "text": " y después integrar"
+    },
+    {
+      "start": 218.58,
+      "end": 219.62,
+      "text": " es como aplicar"
+    },
+    {
+      "start": 219.62,
+      "end": 221.08,
+      "text": " un raíz cuadrada"
+    },
+    {
+      "start": 221.08,
+      "end": 221.9,
+      "text": " de un x cuadrado"
+    },
+    {
+      "start": 221.9,
+      "end": 222.82,
+      "text": " estoy aplicando"
+    },
+    {
+      "start": 222.82,
+      "end": 223.5,
+      "text": " funciones"
+    },
+    {
+      "start": 223.5,
+      "end": 225.7,
+      "text": " o operaciones inversas"
+    },
+    {
+      "start": 225.7,
+      "end": 226.4,
+      "text": " entonces si yo aplico"
+    },
+    {
+      "start": 226.4,
+      "end": 226.98,
+      "text": " una operación"
+    },
+    {
+      "start": 226.98,
+      "end": 228.56,
+      "text": " y después aplico la inversa"
+    },
+    {
+      "start": 228.56,
+      "end": 229.56,
+      "text": " llego al mismo paso"
+    },
+    {
+      "start": 229.56,
+      "end": 230.82,
+      "text": " por lo tanto"
+    },
+    {
+      "start": 230.82,
+      "end": 231.86,
+      "text": " esto"
+    },
+    {
+      "start": 231.86,
+      "end": 233.42,
+      "text": " al aplicar"
+    },
+    {
+      "start": 233.42,
+      "end": 234.06,
+      "text": " esta integral"
+    },
+    {
+      "start": 234.06,
+      "end": 234.76,
+      "text": " de la derivada"
+    },
+    {
+      "start": 234.76,
+      "end": 235.6,
+      "text": " yo cancelo"
+    },
+    {
+      "start": 235.6,
+      "end": 237.68,
+      "text": " esas dos operaciones"
+    },
+    {
+      "start": 237.68,
+      "end": 238.46,
+      "text": " y me queda"
+    },
+    {
+      "start": 238.46,
+      "end": 239.06,
+      "text": " simplemente"
+    },
+    {
+      "start": 239.06,
+      "end": 239.6,
+      "text": " la derivada"
+    },
+    {
+      "start": 239.6,
+      "end": 239.7,
+      "text": " de la derivada"
+    },
+    {
+      "start": 239.7,
+      "end": 239.78,
+      "text": " de la derivada"
+    },
+    {
+      "start": 239.78,
+      "end": 239.82,
+      "text": " de la derivada"
+    },
+    {
+      "start": 239.82,
+      "end": 239.92,
+      "text": " de la derivada"
+    },
+    {
+      "start": 239.92,
+      "end": 239.94,
+      "text": " de la derivada"
+    },
+    {
+      "start": 239.94,
+      "end": 239.98,
+      "text": " de la derivada"
+    },
+    {
+      "start": 239.98,
+      "end": 240.02,
+      "text": " de la derivada"
+    },
+    {
+      "start": 240.02,
+      "end": 240.36,
+      "text": " de la derivada"
+    },
+    {
+      "start": 240.36,
+      "end": 240.38,
+      "text": " de la derivada"
+    },
+    {
+      "start": 240.38,
+      "end": 240.42,
+      "text": " de la derivada"
+    },
+    {
+      "start": 240.42,
+      "end": 240.52,
+      "text": " de la derivada"
+    },
+    {
+      "start": 240.52,
+      "end": 240.54,
+      "text": " de la derivada"
+    },
+    {
+      "start": 240.54,
+      "end": 240.58,
+      "text": " de la derivada"
+    },
+    {
+      "start": 240.58,
+      "end": 240.62,
+      "text": " de la derivada"
+    },
+    {
+      "start": 240.62,
+      "end": 240.68,
+      "text": " de la derivada"
+    },
+    {
+      "start": 240.68,
+      "end": 240.82,
+      "text": " de la derivada"
+    },
+    {
+      "start": 240.82,
+      "end": 240.92,
+      "text": " de la derivada"
+    },
+    {
+      "start": 240.92,
+      "end": 240.98,
+      "text": " de la derivada"
+    },
+    {
+      "start": 240.98,
+      "end": 241.12,
+      "text": " de la derivada"
+    },
+    {
+      "start": 241.12,
+      "end": 241.22,
+      "text": " de la derivada"
+    },
+    {
+      "start": 241.22,
+      "end": 241.26,
+      "text": " de la derivada"
+    },
+    {
+      "start": 241.26,
+      "end": 241.32,
+      "text": " de la derivada"
+    },
+    {
+      "start": 241.32,
+      "end": 241.42,
+      "text": " de la derivada"
+    },
+    {
+      "start": 241.42,
+      "end": 241.52,
+      "text": " de la derivada"
+    },
+    {
+      "start": 241.52,
+      "end": 241.54,
+      "text": " de la derivada"
+    },
+    {
+      "start": 241.54,
+      "end": 241.62,
+      "text": " de la derivada"
+    },
+    {
+      "start": 241.62,
+      "end": 241.72,
+      "text": " de la derivada"
+    },
+    {
+      "start": 241.72,
+      "end": 241.82,
+      "text": " de la derivada"
+    },
+    {
+      "start": 241.82,
+      "end": 241.92,
+      "text": " de la derivada"
+    },
+    {
+      "start": 241.92,
+      "end": 242.02,
+      "text": " de la derivada"
+    },
+    {
+      "start": 242.02,
+      "end": 242.22,
+      "text": " de la derivada"
+    },
+    {
+      "start": 242.22,
+      "end": 242.32,
+      "text": " de la derivada"
+    },
+    {
+      "start": 242.32,
+      "end": 242.36,
+      "text": " de la derivada"
+    }
+  ],
+  "api_duration": 240.0,
+  "elapsed_seconds": 44.13,
+  "attempts": 1,
+  "completed_utc": "2026-12-08T04:33:35.366023+00:00"
+}

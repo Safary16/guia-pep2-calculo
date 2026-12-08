@@ -1,0 +1,1 @@
+{"text":"¡Pum!","language":"es","duration":127.744,"segments":[{"start":4.75,"end":5.61,"text":" ¡Pum!"}],"usage":{"usage_id":"e4a7a437054e43e8a8f4c0fdee8b8ef3","input_tokens":0,"output_tokens":6,"total_tokens":6,"input_audio_seconds":127.744,"billing_unit":"audio_second","token_count_scope":"text_prompt_and_decoded_segment_tokens"},"task":"transcribe"}

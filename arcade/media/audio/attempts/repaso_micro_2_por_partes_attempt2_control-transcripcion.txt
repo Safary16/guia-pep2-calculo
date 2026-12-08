@@ -1,0 +1,1 @@
+Sube al micro. Dos grúas comparten una carga incómoda y ninguna quiere quedarse con toda la factura. Integrar por partes es repartir el producto. Eliges una parte U para derivarla y otra de V para integrarla. La nueva integral debería quedar masiva.

@@ -1,0 +1,39 @@
+15.- Halle el área bajo la(s) curva(s) mediante integración definida.
+
+a.- La parábola $y(x) = 4x - x^2$ y el eje (x).
+
+b.- Entre la parábola $x(y) = 8 + 2y - y^2$ , el eje (y) y las rectas $y = -1$ ; $y = 3$
+
+c.- Entre la curva $y(x) = x^3 - 6x^2 + 8x$ y el eje (x).
+
+d.- La parábola $x(y) = 4 - y^2$ y el eje (y).
+
+e.- Las parábolas $y(x) = 6x - x^2$ y $y(x) = x^2 - 2x$
+
+f.- La curva $y^2 = x^2 - x^4$
+
+g.- La recta $x = 3$ y el círculo de ecuación $x^2 + y^2 = 25$
+
+h.- La intersección de los círculos $x^2 + y^2 = 4$ ; $x^2 + y^2 = 4x$
+
+i.- Las funciones $e^x$ y $e^{-x}$
+
+j.- Dentro de $y = 25 - x^2$ ; $256x = 3y^2$ ; $16y = 9x^2$
+
+16.- Encuentre el área debajo de la curvas
+
+a.- $y = 5x - x^2$ ; $y = x$
+
+b.- $y = \sqrt{x + 2}$ ; $y = \frac{1}{x+1}$ ; $x = 2$
+
+c.- $x = y^2 - 2$ ; $x = e^y$ ; $y = 1$ ; $y = -1$
+
+d.- $x = y^2 - 4y$ ; $x = 2y - y^2$
+
+Resuelve la ecuación.  
+$\frac{dy}{dx} = \frac{\sin(x)}{e^y}$
+
+Resuelve la ecuación.  
+$\frac{dy}{dx} = 5y^2 \cos(x)$
+
+INDUSTRIA VIRTUAL 2020 4

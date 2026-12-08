@@ -1,0 +1,1765 @@
+{
+  "chunk": 17,
+  "source_file": "chunk_017.wav",
+  "global_start_seconds": 4080,
+  "global_end_seconds": 4320,
+  "model": "faster-whisper-large-v3",
+  "language": "es",
+  "text": "el objeto y llegar al suelo, un montón de cosas entonces, lo primero que hay que entender, como esto es un apartado físico ya no vamos a hablar más de Madrid, lo vamos a dejar bien, mi querido, para entender un poquito esto, tenemos que entender lo siguiente tenemos la posición y la posición es una función, como estamos en el eje Y, va a ser Y con respecto al tiempo, ¿por qué? porque el Y va a ir cambiando con respecto al tiempo, porque está dejando tenemos la velocidad ¿ya? que en física ya sabrán que es la derivada de la posición con respecto al tiempo, o sea, va a ser de Y a dt ¿sí? y tenemos que es la aceleración que es la derivada de la velocidad es decir, como la velocidad es la derivada de la posición, podemos decir que la aceleración es la segunda derivada de la posición con respecto al tiempo ¿ya? entonces, estas tres cositas las que vamos a utilizar para que empecemos a ver qué nos están diciendo en cada parte entonces, dicen que el globo asciende a una velocidad de 12 metros por segundo o sea, ya me están indicando que la aceleración va a 12 metros por segundo, y está a una altura de 80 metros sobre el suelo o sea, la posición la posición y quiero saber, 80 metros ¿ya? ¿cuánto tarda el objeto de llegar al suelo? entonces, ¿qué globo creo que podemos observar? antes de ver eso podemos decir que la aceleración que es la segunda derivada con respecto al tiempo es igual a G, y como es la sección negativa, va a ser menos G por lo tanto acá podemos decir que la segunda derivada es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es es",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 2.18,
+      "text": " el objeto y llegar al suelo, un montón de cosas"
+    },
+    {
+      "start": 2.18,
+      "end": 3.98,
+      "text": " entonces, lo primero"
+    },
+    {
+      "start": 3.98,
+      "end": 6.2,
+      "text": " que hay que entender, como esto es un apartado físico"
+    },
+    {
+      "start": 6.2,
+      "end": 7.64,
+      "text": " ya no vamos a"
+    },
+    {
+      "start": 7.64,
+      "end": 10.12,
+      "text": " hablar más de Madrid, lo vamos a dejar"
+    },
+    {
+      "start": 10.12,
+      "end": 11.98,
+      "text": " bien, mi querido, para entender un poquito"
+    },
+    {
+      "start": 11.98,
+      "end": 15.59,
+      "text": " esto, tenemos que entender lo siguiente"
+    },
+    {
+      "start": 15.59,
+      "end": 16.39,
+      "text": " tenemos"
+    },
+    {
+      "start": 16.39,
+      "end": 18.39,
+      "text": " la posición"
+    },
+    {
+      "start": 18.39,
+      "end": 24.45,
+      "text": " y la posición es"
+    },
+    {
+      "start": 24.45,
+      "end": 26.57,
+      "text": " una función, como estamos en el eje Y, va a ser"
+    },
+    {
+      "start": 26.57,
+      "end": 28.03,
+      "text": " Y"
+    },
+    {
+      "start": 28.03,
+      "end": 30.25,
+      "text": " con respecto al tiempo, ¿por qué?"
+    },
+    {
+      "start": 30.33,
+      "end": 32.43,
+      "text": " porque el Y va a ir cambiando con respecto"
+    },
+    {
+      "start": 32.43,
+      "end": 34.41,
+      "text": " al tiempo, porque está dejando"
+    },
+    {
+      "start": 34.41,
+      "end": 38.19,
+      "text": " tenemos"
+    },
+    {
+      "start": 38.19,
+      "end": 40.57,
+      "text": " la velocidad"
+    },
+    {
+      "start": 40.57,
+      "end": 47.55,
+      "text": " ¿ya? que"
+    },
+    {
+      "start": 47.55,
+      "end": 49.71,
+      "text": " en física ya sabrán que es"
+    },
+    {
+      "start": 49.71,
+      "end": 51.51,
+      "text": " la derivada de la"
+    },
+    {
+      "start": 51.51,
+      "end": 53.55,
+      "text": " posición con respecto al tiempo, o sea, va a ser"
+    },
+    {
+      "start": 53.55,
+      "end": 55.17,
+      "text": " de"
+    },
+    {
+      "start": 55.17,
+      "end": 56.89,
+      "text": " Y a dt"
+    },
+    {
+      "start": 56.89,
+      "end": 60.94,
+      "text": " ¿sí? y tenemos que"
+    },
+    {
+      "start": 60.94,
+      "end": 62.4,
+      "text": " es la aceleración"
+    },
+    {
+      "start": 62.4,
+      "end": 69.8,
+      "text": " que es la"
+    },
+    {
+      "start": 69.8,
+      "end": 72.02,
+      "text": " derivada de la velocidad"
+    },
+    {
+      "start": 72.02,
+      "end": 74.48,
+      "text": " es decir, como la velocidad es la derivada"
+    },
+    {
+      "start": 74.48,
+      "end": 76.4,
+      "text": " de la posición, podemos"
+    },
+    {
+      "start": 76.4,
+      "end": 78.26,
+      "text": " decir que la aceleración es la segunda"
+    },
+    {
+      "start": 78.26,
+      "end": 80.56,
+      "text": " derivada de la posición con respecto"
+    },
+    {
+      "start": 80.56,
+      "end": 80.96,
+      "text": " al tiempo"
+    },
+    {
+      "start": 80.96,
+      "end": 84.34,
+      "text": " ¿ya? entonces, estas tres cositas las que vamos a utilizar"
+    },
+    {
+      "start": 84.34,
+      "end": 85.22,
+      "text": " para que"
+    },
+    {
+      "start": 85.22,
+      "end": 88.04,
+      "text": " empecemos a ver qué"
+    },
+    {
+      "start": 88.04,
+      "end": 89.78,
+      "text": " nos están diciendo en cada parte"
+    },
+    {
+      "start": 89.78,
+      "end": 92.08,
+      "text": " entonces, dicen que el globo asciende"
+    },
+    {
+      "start": 92.08,
+      "end": 94.48,
+      "text": " a una velocidad de 12 metros por segundo"
+    },
+    {
+      "start": 94.48,
+      "end": 96.04,
+      "text": " o sea, ya me están indicando"
+    },
+    {
+      "start": 96.04,
+      "end": 98.48,
+      "text": " que la aceleración"
+    },
+    {
+      "start": 98.48,
+      "end": 100.42,
+      "text": " va a 12 metros por segundo, y está a una altura"
+    },
+    {
+      "start": 100.42,
+      "end": 101.92,
+      "text": " de 80 metros sobre el suelo"
+    },
+    {
+      "start": 101.92,
+      "end": 103.98,
+      "text": " o sea, la posición"
+    },
+    {
+      "start": 103.98,
+      "end": 106.26,
+      "text": " la posición"
+    },
+    {
+      "start": 106.26,
+      "end": 108.24,
+      "text": " y quiero"
+    },
+    {
+      "start": 108.26,
+      "end": 109.5,
+      "text": " saber, 80 metros"
+    },
+    {
+      "start": 109.5,
+      "end": 112.91,
+      "text": " ¿ya?"
+    },
+    {
+      "start": 114.33,
+      "end": 116.01,
+      "text": " ¿cuánto tarda el objeto de llegar al suelo?"
+    },
+    {
+      "start": 116.19,
+      "end": 118.29,
+      "text": " entonces, ¿qué globo creo que podemos"
+    },
+    {
+      "start": 118.29,
+      "end": 120.41,
+      "text": " observar? antes de ver eso"
+    },
+    {
+      "start": 120.41,
+      "end": 122.91,
+      "text": " podemos decir"
+    },
+    {
+      "start": 122.91,
+      "end": 124.37,
+      "text": " que la aceleración"
+    },
+    {
+      "start": 124.37,
+      "end": 129.3,
+      "text": " que es la segunda derivada"
+    },
+    {
+      "start": 129.3,
+      "end": 130.32,
+      "text": " con respecto al tiempo"
+    },
+    {
+      "start": 130.32,
+      "end": 133.52,
+      "text": " es igual a"
+    },
+    {
+      "start": 133.52,
+      "end": 135.28,
+      "text": " G, y como es la sección"
+    },
+    {
+      "start": 135.28,
+      "end": 136.84,
+      "text": " negativa, va a ser menos G"
+    },
+    {
+      "start": 136.84,
+      "end": 138.66,
+      "text": " por lo tanto"
+    },
+    {
+      "start": 138.66,
+      "end": 140.76,
+      "text": " acá podemos decir que"
+    },
+    {
+      "start": 140.76,
+      "end": 142.36,
+      "text": " la segunda derivada"
+    },
+    {
+      "start": 142.36,
+      "end": 142.6,
+      "text": " es"
+    },
+    {
+      "start": 142.6,
+      "end": 144.38,
+      "text": " es"
+    },
+    {
+      "start": 144.38,
+      "end": 144.66,
+      "text": " es"
+    },
+    {
+      "start": 144.66,
+      "end": 144.84,
+      "text": " es"
+    },
+    {
+      "start": 144.84,
+      "end": 145.0,
+      "text": " es"
+    },
+    {
+      "start": 145.0,
+      "end": 145.02,
+      "text": " es"
+    },
+    {
+      "start": 145.02,
+      "end": 145.04,
+      "text": " es"
+    },
+    {
+      "start": 145.04,
+      "end": 145.06,
+      "text": " es"
+    },
+    {
+      "start": 145.06,
+      "end": 145.08,
+      "text": " es"
+    },
+    {
+      "start": 145.08,
+      "end": 145.28,
+      "text": " es"
+    },
+    {
+      "start": 145.28,
+      "end": 145.3,
+      "text": " es"
+    },
+    {
+      "start": 145.3,
+      "end": 145.66,
+      "text": " es"
+    },
+    {
+      "start": 145.66,
+      "end": 145.68,
+      "text": " es"
+    },
+    {
+      "start": 145.68,
+      "end": 145.7,
+      "text": " es"
+    },
+    {
+      "start": 145.7,
+      "end": 145.72,
+      "text": " es"
+    },
+    {
+      "start": 145.72,
+      "end": 145.74,
+      "text": " es"
+    },
+    {
+      "start": 145.74,
+      "end": 145.76,
+      "text": " es"
+    },
+    {
+      "start": 145.76,
+      "end": 145.78,
+      "text": " es"
+    },
+    {
+      "start": 145.78,
+      "end": 145.8,
+      "text": " es"
+    },
+    {
+      "start": 145.8,
+      "end": 145.82,
+      "text": " es"
+    },
+    {
+      "start": 145.82,
+      "end": 145.84,
+      "text": " es"
+    },
+    {
+      "start": 145.84,
+      "end": 145.86,
+      "text": " es"
+    },
+    {
+      "start": 145.86,
+      "end": 145.88,
+      "text": " es"
+    },
+    {
+      "start": 145.88,
+      "end": 145.9,
+      "text": " es"
+    },
+    {
+      "start": 145.9,
+      "end": 145.92,
+      "text": " es"
+    },
+    {
+      "start": 145.92,
+      "end": 146.22,
+      "text": " es"
+    },
+    {
+      "start": 146.22,
+      "end": 146.24,
+      "text": " es"
+    },
+    {
+      "start": 146.24,
+      "end": 146.26,
+      "text": " es"
+    },
+    {
+      "start": 146.26,
+      "end": 146.28,
+      "text": " es"
+    },
+    {
+      "start": 146.28,
+      "end": 146.3,
+      "text": " es"
+    },
+    {
+      "start": 146.3,
+      "end": 146.32,
+      "text": " es"
+    },
+    {
+      "start": 146.32,
+      "end": 146.34,
+      "text": " es"
+    },
+    {
+      "start": 146.34,
+      "end": 146.36,
+      "text": " es"
+    },
+    {
+      "start": 146.36,
+      "end": 146.38,
+      "text": " es"
+    },
+    {
+      "start": 146.38,
+      "end": 146.4,
+      "text": " es"
+    },
+    {
+      "start": 146.4,
+      "end": 146.42,
+      "text": " es"
+    },
+    {
+      "start": 146.42,
+      "end": 146.44,
+      "text": " es"
+    },
+    {
+      "start": 146.44,
+      "end": 146.48,
+      "text": " es"
+    },
+    {
+      "start": 146.48,
+      "end": 146.5,
+      "text": " es"
+    },
+    {
+      "start": 146.5,
+      "end": 146.52,
+      "text": " es"
+    },
+    {
+      "start": 146.52,
+      "end": 146.54,
+      "text": " es"
+    },
+    {
+      "start": 146.54,
+      "end": 146.56,
+      "text": " es"
+    },
+    {
+      "start": 146.56,
+      "end": 146.58,
+      "text": " es"
+    },
+    {
+      "start": 146.58,
+      "end": 146.6,
+      "text": " es"
+    },
+    {
+      "start": 146.6,
+      "end": 146.68,
+      "text": " es"
+    },
+    {
+      "start": 146.68,
+      "end": 146.74,
+      "text": " es"
+    },
+    {
+      "start": 146.74,
+      "end": 146.8,
+      "text": " es"
+    },
+    {
+      "start": 146.8,
+      "end": 146.82,
+      "text": " es"
+    },
+    {
+      "start": 146.82,
+      "end": 146.84,
+      "text": " es"
+    },
+    {
+      "start": 146.84,
+      "end": 146.86,
+      "text": " es"
+    },
+    {
+      "start": 146.86,
+      "end": 146.88,
+      "text": " es"
+    },
+    {
+      "start": 146.88,
+      "end": 147.18,
+      "text": " es"
+    },
+    {
+      "start": 147.18,
+      "end": 147.2,
+      "text": " es"
+    },
+    {
+      "start": 147.2,
+      "end": 147.22,
+      "text": " es"
+    },
+    {
+      "start": 147.22,
+      "end": 147.24,
+      "text": " es"
+    },
+    {
+      "start": 147.24,
+      "end": 147.26,
+      "text": " es"
+    },
+    {
+      "start": 147.26,
+      "end": 147.28,
+      "text": " es"
+    },
+    {
+      "start": 147.28,
+      "end": 147.3,
+      "text": " es"
+    },
+    {
+      "start": 147.3,
+      "end": 147.32,
+      "text": " es"
+    },
+    {
+      "start": 147.32,
+      "end": 147.36,
+      "text": " es"
+    },
+    {
+      "start": 147.36,
+      "end": 147.38,
+      "text": " es"
+    },
+    {
+      "start": 147.38,
+      "end": 147.4,
+      "text": " es"
+    },
+    {
+      "start": 147.4,
+      "end": 147.42,
+      "text": " es"
+    },
+    {
+      "start": 147.42,
+      "end": 147.44,
+      "text": " es"
+    },
+    {
+      "start": 147.44,
+      "end": 147.48,
+      "text": " es"
+    },
+    {
+      "start": 147.48,
+      "end": 147.68,
+      "text": " es"
+    },
+    {
+      "start": 147.68,
+      "end": 147.7,
+      "text": " es"
+    },
+    {
+      "start": 147.7,
+      "end": 147.72,
+      "text": " es"
+    },
+    {
+      "start": 147.72,
+      "end": 147.74,
+      "text": " es"
+    },
+    {
+      "start": 147.74,
+      "end": 147.96,
+      "text": " es"
+    },
+    {
+      "start": 147.96,
+      "end": 147.98,
+      "text": " es"
+    },
+    {
+      "start": 147.98,
+      "end": 148.0,
+      "text": " es"
+    },
+    {
+      "start": 148.0,
+      "end": 160.0,
+      "text": " es"
+    },
+    {
+      "start": 160.0,
+      "end": 160.36,
+      "text": " es"
+    },
+    {
+      "start": 160.36,
+      "end": 160.4,
+      "text": " es"
+    },
+    {
+      "start": 160.4,
+      "end": 160.44,
+      "text": " es"
+    },
+    {
+      "start": 160.44,
+      "end": 160.46,
+      "text": " es"
+    },
+    {
+      "start": 160.46,
+      "end": 160.5,
+      "text": " es"
+    },
+    {
+      "start": 160.5,
+      "end": 160.52,
+      "text": " es"
+    },
+    {
+      "start": 160.52,
+      "end": 160.54,
+      "text": " es"
+    },
+    {
+      "start": 160.54,
+      "end": 160.56,
+      "text": " es"
+    },
+    {
+      "start": 160.56,
+      "end": 160.58,
+      "text": " es"
+    },
+    {
+      "start": 160.58,
+      "end": 160.6,
+      "text": " es"
+    },
+    {
+      "start": 160.6,
+      "end": 160.62,
+      "text": " es"
+    },
+    {
+      "start": 160.62,
+      "end": 160.64,
+      "text": " es"
+    },
+    {
+      "start": 160.64,
+      "end": 160.66,
+      "text": " es"
+    },
+    {
+      "start": 160.66,
+      "end": 160.68,
+      "text": " es"
+    },
+    {
+      "start": 160.68,
+      "end": 160.7,
+      "text": " es"
+    },
+    {
+      "start": 160.7,
+      "end": 161.0,
+      "text": " es"
+    },
+    {
+      "start": 161.0,
+      "end": 161.02,
+      "text": " es"
+    },
+    {
+      "start": 161.02,
+      "end": 161.04,
+      "text": " es"
+    },
+    {
+      "start": 161.04,
+      "end": 161.06,
+      "text": " es"
+    },
+    {
+      "start": 161.06,
+      "end": 161.08,
+      "text": " es"
+    },
+    {
+      "start": 161.08,
+      "end": 161.1,
+      "text": " es"
+    },
+    {
+      "start": 161.1,
+      "end": 161.12,
+      "text": " es"
+    },
+    {
+      "start": 161.12,
+      "end": 161.14,
+      "text": " es"
+    },
+    {
+      "start": 161.14,
+      "end": 161.16,
+      "text": " es"
+    },
+    {
+      "start": 161.16,
+      "end": 161.18,
+      "text": " es"
+    },
+    {
+      "start": 161.18,
+      "end": 161.2,
+      "text": " es"
+    },
+    {
+      "start": 161.2,
+      "end": 161.22,
+      "text": " es"
+    },
+    {
+      "start": 161.22,
+      "end": 161.38,
+      "text": " es"
+    },
+    {
+      "start": 161.38,
+      "end": 161.5,
+      "text": " es"
+    },
+    {
+      "start": 161.5,
+      "end": 161.52,
+      "text": " es"
+    },
+    {
+      "start": 161.52,
+      "end": 161.54,
+      "text": " es"
+    },
+    {
+      "start": 161.54,
+      "end": 161.56,
+      "text": " es"
+    },
+    {
+      "start": 161.56,
+      "end": 161.66,
+      "text": " es"
+    },
+    {
+      "start": 161.66,
+      "end": 161.84,
+      "text": " es"
+    },
+    {
+      "start": 161.84,
+      "end": 161.86,
+      "text": " es"
+    },
+    {
+      "start": 161.86,
+      "end": 161.88,
+      "text": " es"
+    },
+    {
+      "start": 161.88,
+      "end": 161.9,
+      "text": " es"
+    },
+    {
+      "start": 161.9,
+      "end": 161.94,
+      "text": " es"
+    },
+    {
+      "start": 161.94,
+      "end": 161.96,
+      "text": " es"
+    },
+    {
+      "start": 161.96,
+      "end": 161.98,
+      "text": " es"
+    },
+    {
+      "start": 161.98,
+      "end": 162.0,
+      "text": " es"
+    },
+    {
+      "start": 162.0,
+      "end": 162.02,
+      "text": " es"
+    },
+    {
+      "start": 162.02,
+      "end": 162.06,
+      "text": " es"
+    },
+    {
+      "start": 162.06,
+      "end": 162.08,
+      "text": " es"
+    },
+    {
+      "start": 162.08,
+      "end": 162.1,
+      "text": " es"
+    },
+    {
+      "start": 162.1,
+      "end": 163.08,
+      "text": " es"
+    },
+    {
+      "start": 163.08,
+      "end": 163.1,
+      "text": " es"
+    },
+    {
+      "start": 163.1,
+      "end": 163.12,
+      "text": " es"
+    },
+    {
+      "start": 163.12,
+      "end": 163.14,
+      "text": " es"
+    },
+    {
+      "start": 163.14,
+      "end": 163.18,
+      "text": " es"
+    },
+    {
+      "start": 163.18,
+      "end": 163.24,
+      "text": " es"
+    },
+    {
+      "start": 163.24,
+      "end": 163.3,
+      "text": " es"
+    },
+    {
+      "start": 163.3,
+      "end": 163.32,
+      "text": " es"
+    },
+    {
+      "start": 163.32,
+      "end": 163.34,
+      "text": " es"
+    },
+    {
+      "start": 163.34,
+      "end": 163.36,
+      "text": " es"
+    },
+    {
+      "start": 163.36,
+      "end": 163.46,
+      "text": " es"
+    },
+    {
+      "start": 163.46,
+      "end": 163.58,
+      "text": " es"
+    },
+    {
+      "start": 163.58,
+      "end": 163.62,
+      "text": " es"
+    },
+    {
+      "start": 163.62,
+      "end": 163.64,
+      "text": " es"
+    },
+    {
+      "start": 163.64,
+      "end": 163.66,
+      "text": " es"
+    },
+    {
+      "start": 163.66,
+      "end": 163.68,
+      "text": " es"
+    },
+    {
+      "start": 163.68,
+      "end": 163.78,
+      "text": " es"
+    },
+    {
+      "start": 163.78,
+      "end": 163.82,
+      "text": " es"
+    },
+    {
+      "start": 163.82,
+      "end": 163.86,
+      "text": " es"
+    },
+    {
+      "start": 163.86,
+      "end": 163.88,
+      "text": " es"
+    },
+    {
+      "start": 163.88,
+      "end": 163.9,
+      "text": " es"
+    },
+    {
+      "start": 163.9,
+      "end": 163.92,
+      "text": " es"
+    },
+    {
+      "start": 163.92,
+      "end": 163.94,
+      "text": " es"
+    },
+    {
+      "start": 163.94,
+      "end": 164.22,
+      "text": " es"
+    },
+    {
+      "start": 164.22,
+      "end": 165.08,
+      "text": " es"
+    },
+    {
+      "start": 165.08,
+      "end": 165.1,
+      "text": " es"
+    },
+    {
+      "start": 165.1,
+      "end": 165.38,
+      "text": " es"
+    },
+    {
+      "start": 165.38,
+      "end": 166.02,
+      "text": " es"
+    },
+    {
+      "start": 166.02,
+      "end": 166.3,
+      "text": " es"
+    },
+    {
+      "start": 191.79,
+      "end": 191.83,
+      "text": " es"
+    },
+    {
+      "start": 191.83,
+      "end": 191.85,
+      "text": " es"
+    },
+    {
+      "start": 191.85,
+      "end": 191.89,
+      "text": " es"
+    },
+    {
+      "start": 191.89,
+      "end": 191.91,
+      "text": " es"
+    },
+    {
+      "start": 191.91,
+      "end": 191.93,
+      "text": " es"
+    },
+    {
+      "start": 191.93,
+      "end": 191.95,
+      "text": " es"
+    },
+    {
+      "start": 191.95,
+      "end": 191.97,
+      "text": " es"
+    },
+    {
+      "start": 191.97,
+      "end": 191.99,
+      "text": " es"
+    },
+    {
+      "start": 191.99,
+      "end": 192.01,
+      "text": " es"
+    },
+    {
+      "start": 192.01,
+      "end": 192.03,
+      "text": " es"
+    },
+    {
+      "start": 192.03,
+      "end": 192.05,
+      "text": " es"
+    },
+    {
+      "start": 192.05,
+      "end": 192.07,
+      "text": " es"
+    },
+    {
+      "start": 192.07,
+      "end": 192.09,
+      "text": " es"
+    },
+    {
+      "start": 192.09,
+      "end": 192.11,
+      "text": " es"
+    },
+    {
+      "start": 192.11,
+      "end": 192.13,
+      "text": " es"
+    },
+    {
+      "start": 192.13,
+      "end": 192.15,
+      "text": " es"
+    },
+    {
+      "start": 192.15,
+      "end": 192.17,
+      "text": " es"
+    },
+    {
+      "start": 192.17,
+      "end": 192.19,
+      "text": " es"
+    },
+    {
+      "start": 192.19,
+      "end": 193.37,
+      "text": " es"
+    },
+    {
+      "start": 193.37,
+      "end": 193.39,
+      "text": " es"
+    },
+    {
+      "start": 193.39,
+      "end": 193.69,
+      "text": " es"
+    },
+    {
+      "start": 193.69,
+      "end": 193.71,
+      "text": " es"
+    },
+    {
+      "start": 193.71,
+      "end": 193.73,
+      "text": " es"
+    },
+    {
+      "start": 193.73,
+      "end": 193.75,
+      "text": " es"
+    },
+    {
+      "start": 193.75,
+      "end": 193.77,
+      "text": " es"
+    },
+    {
+      "start": 193.77,
+      "end": 193.79,
+      "text": " es"
+    },
+    {
+      "start": 193.79,
+      "end": 193.81,
+      "text": " es"
+    },
+    {
+      "start": 193.81,
+      "end": 193.85,
+      "text": " es"
+    },
+    {
+      "start": 193.85,
+      "end": 193.87,
+      "text": " es"
+    },
+    {
+      "start": 193.87,
+      "end": 193.89,
+      "text": " es"
+    },
+    {
+      "start": 193.89,
+      "end": 193.91,
+      "text": " es"
+    },
+    {
+      "start": 193.91,
+      "end": 193.93,
+      "text": " es"
+    },
+    {
+      "start": 193.93,
+      "end": 193.95,
+      "text": " es"
+    },
+    {
+      "start": 193.95,
+      "end": 193.97,
+      "text": " es"
+    },
+    {
+      "start": 193.97,
+      "end": 193.99,
+      "text": " es"
+    },
+    {
+      "start": 193.99,
+      "end": 194.01,
+      "text": " es"
+    },
+    {
+      "start": 194.01,
+      "end": 194.03,
+      "text": " es"
+    },
+    {
+      "start": 194.03,
+      "end": 194.05,
+      "text": " es"
+    },
+    {
+      "start": 194.05,
+      "end": 194.09,
+      "text": " es"
+    },
+    {
+      "start": 194.09,
+      "end": 194.15,
+      "text": " es"
+    },
+    {
+      "start": 194.15,
+      "end": 194.17,
+      "text": " es"
+    },
+    {
+      "start": 194.17,
+      "end": 195.25,
+      "text": " es"
+    },
+    {
+      "start": 195.25,
+      "end": 195.39,
+      "text": " es"
+    },
+    {
+      "start": 195.39,
+      "end": 195.41,
+      "text": " es"
+    },
+    {
+      "start": 195.41,
+      "end": 195.45,
+      "text": " es"
+    },
+    {
+      "start": 195.45,
+      "end": 195.61,
+      "text": " es"
+    },
+    {
+      "start": 195.61,
+      "end": 195.91,
+      "text": " es"
+    },
+    {
+      "start": 195.91,
+      "end": 195.93,
+      "text": " es"
+    },
+    {
+      "start": 195.93,
+      "end": 195.97,
+      "text": " es"
+    },
+    {
+      "start": 195.97,
+      "end": 195.99,
+      "text": " es"
+    },
+    {
+      "start": 195.99,
+      "end": 196.01,
+      "text": " es"
+    },
+    {
+      "start": 196.01,
+      "end": 196.05,
+      "text": " es"
+    },
+    {
+      "start": 196.05,
+      "end": 196.07,
+      "text": " es"
+    },
+    {
+      "start": 196.07,
+      "end": 196.09,
+      "text": " es"
+    },
+    {
+      "start": 196.09,
+      "end": 196.13,
+      "text": " es"
+    },
+    {
+      "start": 196.13,
+      "end": 196.15,
+      "text": " es"
+    },
+    {
+      "start": 196.15,
+      "end": 196.25,
+      "text": " es"
+    },
+    {
+      "start": 196.25,
+      "end": 196.45,
+      "text": " es"
+    },
+    {
+      "start": 196.45,
+      "end": 196.55,
+      "text": " es"
+    },
+    {
+      "start": 196.55,
+      "end": 196.57,
+      "text": " es"
+    },
+    {
+      "start": 196.57,
+      "end": 196.61,
+      "text": " es"
+    },
+    {
+      "start": 196.61,
+      "end": 196.71,
+      "text": " es"
+    },
+    {
+      "start": 196.71,
+      "end": 196.77,
+      "text": " es"
+    },
+    {
+      "start": 196.77,
+      "end": 196.81,
+      "text": " es"
+    },
+    {
+      "start": 196.81,
+      "end": 196.85,
+      "text": " es"
+    },
+    {
+      "start": 196.85,
+      "end": 196.87,
+      "text": " es"
+    },
+    {
+      "start": 196.87,
+      "end": 196.89,
+      "text": " es"
+    },
+    {
+      "start": 196.89,
+      "end": 197.89,
+      "text": " es"
+    },
+    {
+      "start": 197.89,
+      "end": 198.89,
+      "text": " es"
+    },
+    {
+      "start": 198.89,
+      "end": 198.95,
+      "text": " es"
+    },
+    {
+      "start": 198.95,
+      "end": 202.94,
+      "text": " es"
+    },
+    {
+      "start": 202.94,
+      "end": 203.02,
+      "text": " es"
+    },
+    {
+      "start": 203.02,
+      "end": 205.64,
+      "text": " es"
+    },
+    {
+      "start": 205.64,
+      "end": 206.64,
+      "text": " es"
+    },
+    {
+      "start": 232.58,
+      "end": 232.92,
+      "text": " es"
+    },
+    {
+      "start": 232.92,
+      "end": 232.94,
+      "text": " es"
+    },
+    {
+      "start": 232.94,
+      "end": 232.96,
+      "text": " es"
+    },
+    {
+      "start": 232.96,
+      "end": 232.98,
+      "text": " es"
+    },
+    {
+      "start": 232.98,
+      "end": 233.0,
+      "text": " es"
+    },
+    {
+      "start": 233.0,
+      "end": 233.02,
+      "text": " es"
+    },
+    {
+      "start": 233.02,
+      "end": 233.04,
+      "text": " es"
+    },
+    {
+      "start": 233.04,
+      "end": 233.06,
+      "text": " es"
+    },
+    {
+      "start": 233.06,
+      "end": 233.08,
+      "text": " es"
+    },
+    {
+      "start": 233.08,
+      "end": 233.1,
+      "text": " es"
+    },
+    {
+      "start": 233.1,
+      "end": 233.12,
+      "text": " es"
+    },
+    {
+      "start": 233.12,
+      "end": 234.32,
+      "text": " es"
+    },
+    {
+      "start": 234.32,
+      "end": 234.34,
+      "text": " es"
+    },
+    {
+      "start": 234.34,
+      "end": 234.36,
+      "text": " es"
+    },
+    {
+      "start": 234.36,
+      "end": 234.38,
+      "text": " es"
+    },
+    {
+      "start": 234.38,
+      "end": 234.68,
+      "text": " es"
+    },
+    {
+      "start": 234.68,
+      "end": 234.7,
+      "text": " es"
+    },
+    {
+      "start": 234.7,
+      "end": 234.72,
+      "text": " es"
+    },
+    {
+      "start": 234.72,
+      "end": 234.74,
+      "text": " es"
+    },
+    {
+      "start": 234.74,
+      "end": 234.76,
+      "text": " es"
+    },
+    {
+      "start": 234.76,
+      "end": 234.8,
+      "text": " es"
+    },
+    {
+      "start": 234.8,
+      "end": 234.82,
+      "text": " es"
+    },
+    {
+      "start": 234.82,
+      "end": 234.88,
+      "text": " es"
+    },
+    {
+      "start": 234.88,
+      "end": 234.9,
+      "text": " es"
+    },
+    {
+      "start": 234.9,
+      "end": 234.92,
+      "text": " es"
+    },
+    {
+      "start": 234.92,
+      "end": 234.96,
+      "text": " es"
+    },
+    {
+      "start": 234.96,
+      "end": 234.98,
+      "text": " es"
+    },
+    {
+      "start": 234.98,
+      "end": 235.0,
+      "text": " es"
+    },
+    {
+      "start": 235.0,
+      "end": 235.04,
+      "text": " es"
+    },
+    {
+      "start": 235.04,
+      "end": 235.26,
+      "text": " es"
+    },
+    {
+      "start": 235.26,
+      "end": 235.28,
+      "text": " es"
+    },
+    {
+      "start": 235.28,
+      "end": 235.3,
+      "text": " es"
+    },
+    {
+      "start": 235.3,
+      "end": 235.32,
+      "text": " es"
+    },
+    {
+      "start": 235.32,
+      "end": 235.52,
+      "text": " es"
+    },
+    {
+      "start": 235.52,
+      "end": 235.56,
+      "text": " es"
+    },
+    {
+      "start": 235.56,
+      "end": 235.58,
+      "text": " es"
+    },
+    {
+      "start": 235.58,
+      "end": 235.6,
+      "text": " es"
+    },
+    {
+      "start": 235.6,
+      "end": 235.64,
+      "text": " es"
+    },
+    {
+      "start": 235.64,
+      "end": 235.76,
+      "text": " es"
+    },
+    {
+      "start": 235.76,
+      "end": 235.82,
+      "text": " es"
+    },
+    {
+      "start": 235.82,
+      "end": 235.9,
+      "text": " es"
+    },
+    {
+      "start": 235.9,
+      "end": 235.92,
+      "text": " es"
+    },
+    {
+      "start": 235.92,
+      "end": 235.96,
+      "text": " es"
+    },
+    {
+      "start": 235.96,
+      "end": 235.98,
+      "text": " es"
+    },
+    {
+      "start": 235.98,
+      "end": 236.2,
+      "text": " es"
+    },
+    {
+      "start": 236.2,
+      "end": 236.24,
+      "text": " es"
+    },
+    {
+      "start": 236.24,
+      "end": 236.26,
+      "text": " es"
+    },
+    {
+      "start": 236.26,
+      "end": 236.36,
+      "text": " es"
+    },
+    {
+      "start": 236.36,
+      "end": 236.44,
+      "text": " es"
+    },
+    {
+      "start": 236.44,
+      "end": 236.48,
+      "text": " es"
+    },
+    {
+      "start": 236.48,
+      "end": 236.5,
+      "text": " es"
+    },
+    {
+      "start": 236.5,
+      "end": 236.52,
+      "text": " es"
+    },
+    {
+      "start": 236.52,
+      "end": 236.56,
+      "text": " es"
+    },
+    {
+      "start": 236.56,
+      "end": 236.78,
+      "text": " es"
+    },
+    {
+      "start": 236.78,
+      "end": 236.8,
+      "text": " es"
+    },
+    {
+      "start": 236.8,
+      "end": 236.84,
+      "text": " es"
+    },
+    {
+      "start": 236.84,
+      "end": 237.02,
+      "text": " es"
+    },
+    {
+      "start": 237.02,
+      "end": 237.04,
+      "text": " es"
+    },
+    {
+      "start": 237.04,
+      "end": 237.08,
+      "text": " es"
+    },
+    {
+      "start": 237.08,
+      "end": 237.14,
+      "text": " es"
+    },
+    {
+      "start": 237.14,
+      "end": 237.24,
+      "text": " es"
+    },
+    {
+      "start": 237.24,
+      "end": 237.32,
+      "text": " es"
+    },
+    {
+      "start": 237.32,
+      "end": 237.34,
+      "text": " es"
+    },
+    {
+      "start": 237.34,
+      "end": 237.36,
+      "text": " es"
+    },
+    {
+      "start": 237.36,
+      "end": 237.4,
+      "text": " es"
+    },
+    {
+      "start": 237.4,
+      "end": 237.48,
+      "text": " es"
+    },
+    {
+      "start": 237.48,
+      "end": 237.56,
+      "text": " es"
+    },
+    {
+      "start": 237.56,
+      "end": 237.6,
+      "text": " es"
+    },
+    {
+      "start": 237.6,
+      "end": 237.62,
+      "text": " es"
+    }
+  ],
+  "api_duration": 240.0,
+  "elapsed_seconds": 21.91,
+  "attempts": 1,
+  "completed_utc": "2026-12-08T04:44:15.994313+00:00"
+}

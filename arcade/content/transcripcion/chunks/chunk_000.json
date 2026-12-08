@@ -1,0 +1,430 @@
+{
+  "chunk": 0,
+  "source_file": "chunk_000.wav",
+  "global_start_seconds": 0,
+  "global_end_seconds": 240,
+  "model": "faster-whisper-large-v3",
+  "language": "es",
+  "text": "clave que ya lo tengan presente y ya nos está quedando poquita semana y creo que nos queda esta la otra semana y una más que es una gran test clasica y comentar que nos queda el control 2 y la pep 2 el control 2 va a estar programado la otra semana ya está subida a la plataforma para solamente mencionar lo que entra entra desde entra voy a enviar un correo pero solamente adelantarme para que lo tengan presente la próxima semana la próxima semana entra desde regla la cadena o sea derivar regla cadena eso regla cadena y máximo y mínimos eso o sea derivar prácticamente el tema de derivada va a ser el control 2 lo bueno del control 2 es que le sirve para preparación de la pep porque lo que se pregunta en la pep está muy muy relacionado a derivadas ese sí o sí no no es control es el control 2 es el control 2 la próxima semana va a ser una hora de ejercicio y la pep 2 va a entrar contenido del control 2 va a entrar derivadas ahí ya le estoy dando un spoiler grande para para después así que eso para que lo tengan muy presente que va a ser la próxima semana y el contenido es en derivadas voy a preguntar regla de la cadena máximos y mínimos y criterio de primera segunda derivada lo que hemos visto en estas tres últimas en la clase anterior hola profe hola Jadiera cómo estás bien y medio tarde que estaba en kines tranquila porque no no no te has perdido nada partimos tarde yo tengo que verte muy tarde también y recién no estamos como poniéndolo al día así que ay ay que estaba diciendo de creo que no escuché escuché algo de derivadas y algo de materia pero no no entiendo igual les voy a enviar un mensaje o correo a su a su o sea un mail que la próxima semana vamos a ir al control 2 ya va a ser de una sola horita el control 2 entra lo que vimos en derivadas es decir regla de la cadena o sea el derivar con regla de la cadena máximos y mínimos y criterio de primera segunda derivada ya esas son las cositas que se van a preguntar y yo les daba como el spoiler de que esto del control 2 también les va a servir como estudio para preparación de la EPEC 2 porque lo que se pregunta en el control 2 va a estar relacionado a lo que se pregunta en la EPEC 2 que va a ser dos semanas después eso era esa es la información que había dado ya así que eso chicos ya para que estén preparados para que estudien ya vean los ejercicios que hemos visto en clases con la ayudante también hay cosas que se pueden ver ya así que eso chicos alguna duda antes de comenzar con la clase con las fechas evaluaciones contenido perfecto si no hay dudas comencemos con la clase chicos ya vamos con esta clase que ya nosotros estamos en la otra unidad estamos en la unidad de integrar entonces por favor chicos si qué es lo que se alcanza a acordar que vimos la semana pasada no importa definición me interesa como lo que las nociones que quedaron la semana pasada qué es lo que ustedes se acuerdan de",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 2.7,
+      "text": " clave que ya lo tengan presente"
+    },
+    {
+      "start": 2.7,
+      "end": 4.98,
+      "text": " y ya nos está quedando"
+    },
+    {
+      "start": 4.98,
+      "end": 6.72,
+      "text": " poquita semana y creo que nos queda esta"
+    },
+    {
+      "start": 6.72,
+      "end": 8.66,
+      "text": " la otra semana y una más"
+    },
+    {
+      "start": 8.66,
+      "end": 9.84,
+      "text": " que es una gran test clasica"
+    },
+    {
+      "start": 9.84,
+      "end": 12.98,
+      "text": " y comentar"
+    },
+    {
+      "start": 12.98,
+      "end": 14.88,
+      "text": " que nos queda"
+    },
+    {
+      "start": 14.88,
+      "end": 16.94,
+      "text": " el control 2 y la"
+    },
+    {
+      "start": 16.94,
+      "end": 17.54,
+      "text": " pep 2"
+    },
+    {
+      "start": 17.54,
+      "end": 20.7,
+      "text": " el control 2 va a estar"
+    },
+    {
+      "start": 20.7,
+      "end": 22.52,
+      "text": " programado la otra semana"
+    },
+    {
+      "start": 22.52,
+      "end": 23.92,
+      "text": " ya está subida a la plataforma"
+    },
+    {
+      "start": 23.92,
+      "end": 28.64,
+      "text": " para solamente mencionar lo que"
+    },
+    {
+      "start": 28.64,
+      "end": 29.04,
+      "text": " entra"
+    },
+    {
+      "start": 29.04,
+      "end": 31.06,
+      "text": " entra desde"
+    },
+    {
+      "start": 31.06,
+      "end": 35.06,
+      "text": " entra"
+    },
+    {
+      "start": 35.06,
+      "end": 38.26,
+      "text": " voy a enviar un correo pero"
+    },
+    {
+      "start": 38.26,
+      "end": 40.6,
+      "text": " solamente adelantarme"
+    },
+    {
+      "start": 40.6,
+      "end": 41.82,
+      "text": " para que lo tengan presente"
+    },
+    {
+      "start": 41.82,
+      "end": 43.86,
+      "text": " la próxima semana"
+    },
+    {
+      "start": 43.86,
+      "end": 45.12,
+      "text": " la próxima semana"
+    },
+    {
+      "start": 45.12,
+      "end": 48.82,
+      "text": " entra desde"
+    },
+    {
+      "start": 48.82,
+      "end": 51.64,
+      "text": " regla la cadena o sea derivar regla cadena"
+    },
+    {
+      "start": 51.64,
+      "end": 54.97,
+      "text": " eso regla cadena"
+    },
+    {
+      "start": 54.97,
+      "end": 55.93,
+      "text": " y máximo y mínimos"
+    },
+    {
+      "start": 55.93,
+      "end": 58.03,
+      "text": " eso"
+    },
+    {
+      "start": 58.03,
+      "end": 59.89,
+      "text": " o sea derivar"
+    },
+    {
+      "start": 59.89,
+      "end": 61.45,
+      "text": " prácticamente"
+    },
+    {
+      "start": 61.45,
+      "end": 63.51,
+      "text": " el tema de derivada va a ser el control 2"
+    },
+    {
+      "start": 63.51,
+      "end": 66.01,
+      "text": " lo bueno del control 2 es que le sirve"
+    },
+    {
+      "start": 66.01,
+      "end": 67.85,
+      "text": " para preparación de la pep"
+    },
+    {
+      "start": 67.85,
+      "end": 69.59,
+      "text": " porque lo que se pregunta en la pep"
+    },
+    {
+      "start": 69.59,
+      "end": 71.93,
+      "text": " está muy muy relacionado a derivadas"
+    },
+    {
+      "start": 71.93,
+      "end": 73.25,
+      "text": " ese sí o sí"
+    },
+    {
+      "start": 73.25,
+      "end": 75.89,
+      "text": " no no es control"
+    },
+    {
+      "start": 75.89,
+      "end": 78.23,
+      "text": " es el control 2"
+    },
+    {
+      "start": 78.23,
+      "end": 81.93,
+      "text": " es el control 2 la próxima semana"
+    },
+    {
+      "start": 81.93,
+      "end": 83.71,
+      "text": " va a ser una hora de ejercicio"
+    },
+    {
+      "start": 83.71,
+      "end": 85.83,
+      "text": " y la pep 2"
+    },
+    {
+      "start": 85.83,
+      "end": 86.77,
+      "text": " va a entrar"
+    },
+    {
+      "start": 86.77,
+      "end": 89.33,
+      "text": " contenido del control 2"
+    },
+    {
+      "start": 89.33,
+      "end": 90.35,
+      "text": " va a entrar derivadas"
+    },
+    {
+      "start": 90.35,
+      "end": 91.35,
+      "text": " ahí ya le estoy dando"
+    },
+    {
+      "start": 91.45,
+      "end": 94.21,
+      "text": " un spoiler grande para"
+    },
+    {
+      "start": 94.21,
+      "end": 95.45,
+      "text": " para después"
+    },
+    {
+      "start": 95.45,
+      "end": 97.95,
+      "text": " así que eso para que lo tengan muy presente"
+    },
+    {
+      "start": 97.95,
+      "end": 99.89,
+      "text": " que va a ser la próxima semana"
+    },
+    {
+      "start": 99.89,
+      "end": 101.55,
+      "text": " y el contenido es en derivadas"
+    },
+    {
+      "start": 101.55,
+      "end": 105.25,
+      "text": " voy a preguntar regla de la cadena"
+    },
+    {
+      "start": 105.25,
+      "end": 107.89,
+      "text": " máximos y mínimos"
+    },
+    {
+      "start": 107.89,
+      "end": 109.65,
+      "text": " y criterio de primera segunda derivada"
+    },
+    {
+      "start": 109.65,
+      "end": 113.21,
+      "text": " lo que hemos visto en estas tres últimas"
+    },
+    {
+      "start": 113.21,
+      "end": 115.49,
+      "text": " en la clase anterior"
+    },
+    {
+      "start": 115.49,
+      "end": 116.49,
+      "text": " hola profe"
+    },
+    {
+      "start": 116.49,
+      "end": 118.49,
+      "text": " hola Jadiera cómo estás"
+    },
+    {
+      "start": 118.49,
+      "end": 121.91,
+      "text": " bien y medio tarde que estaba en kines"
+    },
+    {
+      "start": 121.91,
+      "end": 125.41,
+      "text": " tranquila porque no no no te has perdido nada partimos tarde"
+    },
+    {
+      "start": 125.41,
+      "end": 129.07,
+      "text": " yo tengo que verte muy tarde también y recién no estamos como poniéndolo al día así que"
+    },
+    {
+      "start": 129.07,
+      "end": 131.51,
+      "text": " ay ay que estaba diciendo de"
+    },
+    {
+      "start": 131.51,
+      "end": 135.77,
+      "text": " creo que no escuché escuché algo de derivadas y algo de materia pero no"
+    },
+    {
+      "start": 135.77,
+      "end": 136.87,
+      "text": " no entiendo"
+    },
+    {
+      "start": 136.87,
+      "end": 140.07,
+      "text": " igual les voy a enviar un mensaje o correo a su"
+    },
+    {
+      "start": 140.07,
+      "end": 141.91,
+      "text": " a su o sea un mail"
+    },
+    {
+      "start": 141.91,
+      "end": 143.51,
+      "text": " que la próxima semana"
+    },
+    {
+      "start": 143.51,
+      "end": 145.31,
+      "text": " vamos a ir al control 2"
+    },
+    {
+      "start": 145.31,
+      "end": 146.91,
+      "text": " ya va a ser de una sola horita"
+    },
+    {
+      "start": 146.91,
+      "end": 150.61,
+      "text": " el control 2 entra lo que vimos en derivadas es decir"
+    },
+    {
+      "start": 150.61,
+      "end": 152.97,
+      "text": " regla de la cadena o sea el derivar con regla de la cadena"
+    },
+    {
+      "start": 152.97,
+      "end": 156.81,
+      "text": " máximos y mínimos y criterio de primera segunda derivada"
+    },
+    {
+      "start": 156.81,
+      "end": 161.57,
+      "text": " ya esas son las cositas que se van a preguntar y yo les daba como el spoiler de que"
+    },
+    {
+      "start": 161.57,
+      "end": 165.61,
+      "text": " esto del control 2 también les va a servir como estudio"
+    },
+    {
+      "start": 165.61,
+      "end": 169.01,
+      "text": " para preparación de la EPEC 2 porque lo que se pregunta en el control 2"
+    },
+    {
+      "start": 169.01,
+      "end": 177.06,
+      "text": " va a estar relacionado a lo que se pregunta en la EPEC 2 que va a ser dos semanas después"
+    },
+    {
+      "start": 177.06,
+      "end": 185.04,
+      "text": " eso era esa es la información que había dado"
+    },
+    {
+      "start": 185.04,
+      "end": 193.8,
+      "text": " ya así que eso chicos ya para que estén preparados para que estudien ya"
+    },
+    {
+      "start": 193.8,
+      "end": 199.24,
+      "text": " vean los ejercicios que hemos visto en clases con la ayudante también hay cosas que se pueden ver ya"
+    },
+    {
+      "start": 199.24,
+      "end": 205.2,
+      "text": " así que eso chicos alguna duda antes de comenzar con la clase con las fechas evaluaciones"
+    },
+    {
+      "start": 205.2,
+      "end": 218.81,
+      "text": " contenido perfecto si no hay dudas comencemos con la clase chicos ya vamos con esta clase"
+    },
+    {
+      "start": 218.81,
+      "end": 223.07,
+      "text": " que ya nosotros estamos en la otra unidad estamos en la unidad de integrar"
+    },
+    {
+      "start": 223.07,
+      "end": 225.51,
+      "text": " entonces por favor chicos si"
+    },
+    {
+      "start": 225.51,
+      "end": 230.67,
+      "text": " qué es lo que se alcanza a acordar que vimos la semana pasada"
+    },
+    {
+      "start": 230.67,
+      "end": 236.15,
+      "text": " no importa definición me interesa como lo que las nociones que quedaron la semana pasada"
+    },
+    {
+      "start": 236.15,
+      "end": 239.57,
+      "text": " qué es lo que ustedes se acuerdan de"
+    }
+  ],
+  "api_duration": 240.0,
+  "elapsed_seconds": 16.43,
+  "attempts": 1,
+  "completed_utc": "2026-12-08T04:31:26.693428+00:00"
+}

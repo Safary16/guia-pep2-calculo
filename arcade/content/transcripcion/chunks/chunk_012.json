@@ -1,0 +1,14 @@
+{
+  "chunk": 12,
+  "source_file": "chunk_012.wav",
+  "global_start_seconds": 2880,
+  "global_end_seconds": 3120,
+  "model": "faster-whisper-large-v3",
+  "language": "es",
+  "text": "[Sin habla: silencio durante los 240 s. Whisper devolvió texto vacío en dos intentos; ffmpeg confirmó silencio durante los 240 s (mean_volume=-91.0 dB, max_volume=-80.8 dB).]",
+  "segments": [],
+  "silent": true,
+  "attempts": 2,
+  "verification": "Whisper: texto vacío. ffmpeg silencedetect noise=-45dB:d=3: silencio 0–240 s; volumedetect: mean/max registrados.",
+  "elapsed_seconds": null
+}

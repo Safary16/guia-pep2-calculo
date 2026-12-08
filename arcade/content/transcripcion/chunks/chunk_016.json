@@ -1,0 +1,605 @@
+{
+  "chunk": 16,
+  "source_file": "chunk_016.wav",
+  "global_start_seconds": 3840,
+  "global_end_seconds": 4080,
+  "model": "faster-whisper-large-v3",
+  "language": "es",
+  "text": "palabra en el tema de ecuación, ¿cierto? Y ustedes, cuando hablamos de una ecuación como simple, por ejemplo, 2x más 1, el objetivo es encontrar x, ¿cierto? Y el x, en ese caso, el resultado es un número. En este caso, x es menos 1 medio. Por lo tanto, el resultado es un número real. O sea, el resultado es un número. Cuando hablamos de una ecuación diferencial, el resultado es una función. Y ahí cambia todo. Entonces, vamos a tener una derivada, y aquí vamos a ver, y vamos a tener al otro lado una igualdad, una función. Entonces, hay que resolverlo con lo que hemos aprendido. Integra. Pero si ustedes se dan cuenta, todo lo que hemos obtenido al integrar siempre tenemos la constante, una constante que es general. Cuando tenemos una ecuación diferencial, ya queremos tener la función principal. En ese caso, nosotros vamos a obtener un dato adicional que nos va a ayudar a encontrar esa constante integración. O sea, esa ecuación general va a pasar a ser una ecuación o función principal o exclusiva. ¿Ya? Entonces, como para motivación, el campo de ecuaciones diferenciales da apertura a muchas áreas de la ingeniería, la ingeniería avanzada. Por ejemplo, el crecimiento poblacional está modelado, en base a una ecuación diferencial, que dice que la variación de población esta es proporcional a la cantidad de gente. Mecánica, que es lo que ustedes vieron en física, cuando ustedes vieron la salida de un proyectil. Si nosotros dejamos caer un proyectil, o sea, dejamos caer un objeto, ¿cierto? En la Tierra, va a caer hacia abajo, obvio. Y sabemos que va a acelerar en base a una constante que es la constante de gravedad, ¿cierto? 9,8 metros por segundo. Y la aceleración, vamos a ver que es la segunda derivada con respecto al movimiento. Por lo tanto, podemos obtener la función original a partir de eso. Ya, eso es un ejemplo. También hay otra función de transferencia de calor que estima si tengo yo una taza recién hervida, y la dejo a temperatura ambiente, ¿cuánto se va a demorar en bajar a la temperatura que yo deseo? Son situaciones que uno puede trabajar. Ya, entonces, y también hay un montón de ecuaciones diferenciales. Bueno, de aquí hay una súper interesante que es de Navier-Stokes, apareció, y la hablamos hace un par de semanas, bueno, un par de clases atrás, que se resolvió la ecuación de Navier-Stokes, una de las soluciones de Navier-Stokes que estudia y modela el comportamiento de fluidos, y que era un problema del milenio, que el que lo ganaba se ganaba un millón de dólares y aquí la controversia es que, puede que fue con ayuda de, con ayuda, de inteligencia artificial, con, bueno, un montón de polémica entre medio, pero fue con inteligencia artificial, y están relacionadas ecuaciones diferenciales. Complicadísimas, pero son ecuaciones diferenciales. ¿Ya? Y la ecuación del Schrodinger que habla un poco de mecánica práctica. Bueno, son la motivación solamente decir que una de las ecuaciones más importantes que mostraba, que se ve en la física, que se ve en la naturaleza, están relacionadas con ecuaciones diferenciales. ¿Ya? Entonces es un campo súper interesante, súper complejo. Nosotros vamos a dar una pincelada para que vean para dónde va la cosa. Pero bueno, vamos a un ejemplo típico. Tenemos un globo de aire caliente que asciende a una velocidad de 12 metros por segundo. Está a una altura de 80 metros sobre el suelo, y cuando se suelta, ¿cuánto tarda",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 1.12,
+      "text": " palabra en el tema de"
+    },
+    {
+      "start": 1.12,
+      "end": 3.78,
+      "text": " ecuación, ¿cierto? Y ustedes, cuando"
+    },
+    {
+      "start": 3.78,
+      "end": 5.28,
+      "text": " hablamos de una ecuación como simple,"
+    },
+    {
+      "start": 6.5,
+      "end": 7.58,
+      "text": " por ejemplo, 2x más 1,"
+    },
+    {
+      "start": 8.62,
+      "end": 9.8,
+      "text": " el objetivo es encontrar x,"
+    },
+    {
+      "start": 9.9,
+      "end": 11.8,
+      "text": " ¿cierto? Y el x, en ese caso,"
+    },
+    {
+      "start": 11.94,
+      "end": 13.62,
+      "text": " el resultado es un número. En este caso,"
+    },
+    {
+      "start": 13.84,
+      "end": 15.5,
+      "text": " x es menos 1 medio."
+    },
+    {
+      "start": 16.12,
+      "end": 17.02,
+      "text": " Por lo tanto, el resultado"
+    },
+    {
+      "start": 17.02,
+      "end": 19.8,
+      "text": " es un número real. O sea, el"
+    },
+    {
+      "start": 19.8,
+      "end": 20.62,
+      "text": " resultado es un número."
+    },
+    {
+      "start": 22.18,
+      "end": 23.9,
+      "text": " Cuando hablamos de una ecuación"
+    },
+    {
+      "start": 23.9,
+      "end": 25.66,
+      "text": " diferencial, el"
+    },
+    {
+      "start": 25.66,
+      "end": 27.98,
+      "text": " resultado es una función."
+    },
+    {
+      "start": 27.98,
+      "end": 30.04,
+      "text": " Y ahí cambia todo."
+    },
+    {
+      "start": 30.86,
+      "end": 32.14,
+      "text": " Entonces, vamos a tener"
+    },
+    {
+      "start": 32.14,
+      "end": 33.16,
+      "text": " una derivada,"
+    },
+    {
+      "start": 35.38,
+      "end": 37.1,
+      "text": " y aquí vamos a ver, y vamos a tener"
+    },
+    {
+      "start": 37.1,
+      "end": 39.46,
+      "text": " al otro lado una igualdad, una función."
+    },
+    {
+      "start": 40.18,
+      "end": 41.4,
+      "text": " Entonces, hay que resolverlo"
+    },
+    {
+      "start": 41.4,
+      "end": 43.44,
+      "text": " con lo que hemos aprendido. Integra."
+    },
+    {
+      "start": 44.4,
+      "end": 45.26,
+      "text": " Pero si ustedes"
+    },
+    {
+      "start": 45.26,
+      "end": 47.24,
+      "text": " se dan cuenta, todo lo que hemos obtenido al"
+    },
+    {
+      "start": 47.24,
+      "end": 49.06,
+      "text": " integrar siempre tenemos la constante,"
+    },
+    {
+      "start": 49.16,
+      "end": 50.48,
+      "text": " una constante que es general."
+    },
+    {
+      "start": 51.92,
+      "end": 53.7,
+      "text": " Cuando tenemos una ecuación diferencial,"
+    },
+    {
+      "start": 54.56,
+      "end": 55.22,
+      "text": " ya queremos"
+    },
+    {
+      "start": 55.22,
+      "end": 57.4,
+      "text": " tener la función principal. En ese caso,"
+    },
+    {
+      "start": 57.4,
+      "end": 59.2,
+      "text": " nosotros vamos a obtener un dato"
+    },
+    {
+      "start": 59.2,
+      "end": 59.72,
+      "text": " adicional"
+    },
+    {
+      "start": 59.72,
+      "end": 63.26,
+      "text": " que nos va a ayudar a encontrar esa"
+    },
+    {
+      "start": 63.26,
+      "end": 64.92,
+      "text": " constante integración. O sea,"
+    },
+    {
+      "start": 65.12,
+      "end": 66.82,
+      "text": " esa ecuación general"
+    },
+    {
+      "start": 66.82,
+      "end": 69.3,
+      "text": " va a pasar a ser una ecuación o función"
+    },
+    {
+      "start": 69.3,
+      "end": 71.48,
+      "text": " principal o exclusiva."
+    },
+    {
+      "start": 71.96,
+      "end": 73.12,
+      "text": " ¿Ya? Entonces,"
+    },
+    {
+      "start": 73.7,
+      "end": 75.28,
+      "text": " como para motivación,"
+    },
+    {
+      "start": 75.82,
+      "end": 77.4,
+      "text": " el campo de ecuaciones diferenciales"
+    },
+    {
+      "start": 77.4,
+      "end": 79.5,
+      "text": " da apertura a"
+    },
+    {
+      "start": 79.5,
+      "end": 81.3,
+      "text": " muchas áreas de la ingeniería,"
+    },
+    {
+      "start": 81.42,
+      "end": 82.8,
+      "text": " la ingeniería avanzada."
+    },
+    {
+      "start": 83.38,
+      "end": 85.28,
+      "text": " Por ejemplo, el crecimiento"
+    },
+    {
+      "start": 85.28,
+      "end": 86.94,
+      "text": " poblacional"
+    },
+    {
+      "start": 86.94,
+      "end": 89.0,
+      "text": " está modelado,"
+    },
+    {
+      "start": 89.2,
+      "end": 91.26,
+      "text": " en base a una ecuación diferencial, que dice"
+    },
+    {
+      "start": 91.26,
+      "end": 93.08,
+      "text": " que la variación de población esta es"
+    },
+    {
+      "start": 93.08,
+      "end": 95.38,
+      "text": " proporcional a la cantidad"
+    },
+    {
+      "start": 95.38,
+      "end": 95.9,
+      "text": " de gente."
+    },
+    {
+      "start": 97.62,
+      "end": 99.42,
+      "text": " Mecánica, que es lo que ustedes vieron en física,"
+    },
+    {
+      "start": 99.68,
+      "end": 101.7,
+      "text": " cuando ustedes vieron la salida de un proyectil."
+    },
+    {
+      "start": 102.52,
+      "end": 103.44,
+      "text": " Si nosotros dejamos caer"
+    },
+    {
+      "start": 103.44,
+      "end": 105.36,
+      "text": " un proyectil, o sea, dejamos"
+    },
+    {
+      "start": 105.36,
+      "end": 106.88,
+      "text": " caer un objeto, ¿cierto?"
+    },
+    {
+      "start": 107.16,
+      "end": 108.74,
+      "text": " En la Tierra, va a caer"
+    },
+    {
+      "start": 108.74,
+      "end": 110.1,
+      "text": " hacia abajo, obvio."
+    },
+    {
+      "start": 110.9,
+      "end": 113.36,
+      "text": " Y sabemos que va"
+    },
+    {
+      "start": 113.36,
+      "end": 115.42,
+      "text": " a acelerar"
+    },
+    {
+      "start": 115.42,
+      "end": 117.12,
+      "text": " en base a una constante que es"
+    },
+    {
+      "start": 117.12,
+      "end": 118.98,
+      "text": " la constante de gravedad, ¿cierto?"
+    },
+    {
+      "start": 119.2,
+      "end": 120.56,
+      "text": " 9,8 metros por segundo."
+    },
+    {
+      "start": 121.52,
+      "end": 123.36,
+      "text": " Y la aceleración, vamos a"
+    },
+    {
+      "start": 123.36,
+      "end": 125.2,
+      "text": " ver que es la segunda derivada con"
+    },
+    {
+      "start": 125.2,
+      "end": 127.24,
+      "text": " respecto al movimiento. Por lo tanto, podemos obtener"
+    },
+    {
+      "start": 127.24,
+      "end": 128.64,
+      "text": " la función original a partir de eso."
+    },
+    {
+      "start": 129.66,
+      "end": 130.72,
+      "text": " Ya, eso es un ejemplo."
+    },
+    {
+      "start": 131.46,
+      "end": 132.74,
+      "text": " También hay otra función"
+    },
+    {
+      "start": 132.74,
+      "end": 134.42,
+      "text": " de transferencia de calor"
+    },
+    {
+      "start": 134.42,
+      "end": 136.48,
+      "text": " que estima"
+    },
+    {
+      "start": 136.48,
+      "end": 139.3,
+      "text": " si tengo yo una taza recién"
+    },
+    {
+      "start": 139.3,
+      "end": 141.2,
+      "text": " hervida, y la dejo"
+    },
+    {
+      "start": 141.2,
+      "end": 143.34,
+      "text": " a temperatura ambiente, ¿cuánto"
+    },
+    {
+      "start": 143.34,
+      "end": 145.0,
+      "text": " se va a demorar en"
+    },
+    {
+      "start": 145.0,
+      "end": 147.12,
+      "text": " bajar a la temperatura que yo deseo?"
+    },
+    {
+      "start": 148.26,
+      "end": 149.18,
+      "text": " Son situaciones que"
+    },
+    {
+      "start": 149.18,
+      "end": 150.0,
+      "text": " uno puede trabajar."
+    },
+    {
+      "start": 151.2,
+      "end": 153.36,
+      "text": " Ya, entonces, y también hay un montón"
+    },
+    {
+      "start": 153.36,
+      "end": 155.14,
+      "text": " de ecuaciones diferenciales. Bueno,"
+    },
+    {
+      "start": 155.22,
+      "end": 157.18,
+      "text": " de aquí hay una súper interesante que es de Navier-Stokes,"
+    },
+    {
+      "start": 157.28,
+      "end": 159.6,
+      "text": " apareció, y la hablamos"
+    },
+    {
+      "start": 159.6,
+      "end": 161.24,
+      "text": " hace un par de semanas, bueno, un par de"
+    },
+    {
+      "start": 161.24,
+      "end": 162.64,
+      "text": " clases atrás, que"
+    },
+    {
+      "start": 162.64,
+      "end": 165.32,
+      "text": " se resolvió la ecuación de Navier-Stokes,"
+    },
+    {
+      "start": 165.46,
+      "end": 167.18,
+      "text": " una de las soluciones de Navier-Stokes"
+    },
+    {
+      "start": 167.18,
+      "end": 169.58,
+      "text": " que estudia y modela el comportamiento"
+    },
+    {
+      "start": 169.58,
+      "end": 170.18,
+      "text": " de fluidos,"
+    },
+    {
+      "start": 171.24,
+      "end": 172.74,
+      "text": " y que era un problema del milenio,"
+    },
+    {
+      "start": 174.38,
+      "end": 174.64,
+      "text": " que"
+    },
+    {
+      "start": 174.64,
+      "end": 177.32,
+      "text": " el que lo ganaba se ganaba un millón de dólares"
+    },
+    {
+      "start": 177.32,
+      "end": 179.16,
+      "text": " y aquí la controversia es que,"
+    },
+    {
+      "start": 179.18,
+      "end": 180.54,
+      "text": " puede que fue con ayuda"
+    },
+    {
+      "start": 180.54,
+      "end": 182.24,
+      "text": " de, con ayuda,"
+    },
+    {
+      "start": 182.92,
+      "end": 183.78,
+      "text": " de inteligencia artificial,"
+    },
+    {
+      "start": 185.0,
+      "end": 187.02,
+      "text": " con, bueno, un montón de"
+    },
+    {
+      "start": 187.02,
+      "end": 189.32,
+      "text": " polémica entre medio, pero fue con inteligencia"
+    },
+    {
+      "start": 189.32,
+      "end": 190.78,
+      "text": " artificial, y"
+    },
+    {
+      "start": 190.78,
+      "end": 192.78,
+      "text": " están relacionadas ecuaciones diferenciales."
+    },
+    {
+      "start": 193.3,
+      "end": 195.36,
+      "text": " Complicadísimas, pero son ecuaciones diferenciales."
+    },
+    {
+      "start": 195.44,
+      "end": 196.92,
+      "text": " ¿Ya? Y la ecuación del"
+    },
+    {
+      "start": 196.92,
+      "end": 198.82,
+      "text": " Schrodinger que habla un poco de mecánica práctica."
+    },
+    {
+      "start": 199.0,
+      "end": 200.82,
+      "text": " Bueno, son la motivación solamente decir que"
+    },
+    {
+      "start": 200.82,
+      "end": 202.9,
+      "text": " una de las ecuaciones más importantes que"
+    },
+    {
+      "start": 202.9,
+      "end": 205.0,
+      "text": " mostraba, que se ve en la física, que se ve en"
+    },
+    {
+      "start": 205.0,
+      "end": 206.94,
+      "text": " la naturaleza, están relacionadas con ecuaciones"
+    },
+    {
+      "start": 206.94,
+      "end": 209.16,
+      "text": " diferenciales. ¿Ya? Entonces es un campo súper interesante,"
+    },
+    {
+      "start": 209.18,
+      "end": 210.36,
+      "text": " súper complejo."
+    },
+    {
+      "start": 212.36,
+      "end": 214.66,
+      "text": " Nosotros vamos a dar una pincelada para que"
+    },
+    {
+      "start": 214.66,
+      "end": 216.98,
+      "text": " vean para dónde va la cosa. Pero bueno,"
+    },
+    {
+      "start": 217.48,
+      "end": 218.24,
+      "text": " vamos a un ejemplo"
+    },
+    {
+      "start": 218.24,
+      "end": 220.04,
+      "text": " típico."
+    },
+    {
+      "start": 221.3,
+      "end": 223.26,
+      "text": " Tenemos un globo de aire caliente"
+    },
+    {
+      "start": 223.26,
+      "end": 226.84,
+      "text": " que asciende a una"
+    },
+    {
+      "start": 226.84,
+      "end": 228.44,
+      "text": " velocidad de"
+    },
+    {
+      "start": 228.44,
+      "end": 230.76,
+      "text": " 12 metros por"
+    },
+    {
+      "start": 230.76,
+      "end": 231.32,
+      "text": " segundo."
+    },
+    {
+      "start": 232.38,
+      "end": 234.54,
+      "text": " Está a una altura de 80 metros"
+    },
+    {
+      "start": 234.54,
+      "end": 235.32,
+      "text": " sobre el suelo,"
+    },
+    {
+      "start": 236.16,
+      "end": 238.24,
+      "text": " y cuando se suelta,"
+    },
+    {
+      "start": 239.18,
+      "end": 239.98,
+      "text": " ¿cuánto tarda"
+    }
+  ],
+  "api_duration": 240.0,
+  "elapsed_seconds": 15.88,
+  "attempts": 1,
+  "completed_utc": "2026-12-08T04:43:54.077454+00:00"
+}

@@ -1,0 +1,525 @@
+{
+  "chunk": 5,
+  "source_file": "chunk_005.wav",
+  "global_start_seconds": 1200,
+  "global_end_seconds": 1440,
+  "model": "faster-whisper-large-v3",
+  "language": "es",
+  "text": "x cuadrado nuevamente son dos funciones que se están multiplicando y podemos aplicar integración por parte no es una ley, ojo, no es un teorema porque no aplica para todo, pero es un tip que le puedo dar que la gran mayoría va a ser así ya puede haber una que otra excepción, pero para partir, está bien entonces se dan cuenta que todas estas funciones se pueden son funciones que se están multiplicando entonces la primera condición son funciones que se multiplican eso es lo importante lo segundo una vez que ya tenemos que elegir el método tenemos que ver cuál elijo como U y como DB fíjense que a una a una de estas funciones yo le voy a llamar U y a otra la voy a llamar como DB entonces la segunda característica, tenemos que elegir, elegir el U y elegir DB porque esa es la fórmula una se va a llamar U y otra se va a llamar DB y ahí vamos a partir todo lo que viene eso es importante entonces la pregunta es ¿cómo elegimos el U y cómo elegimos el DB? fíjense muy bien esta parte cuando tengo U en una parte, en una por ahí me va a aparecer el de U entonces si yo quiero pasar de U quiero pasar U a DB tenemos que derivar esa función entonces tenemos una función y tenemos que hallar su derivada entonces a un U va a pasar a de U es decir, tenemos que derivarlo tenemos que derivar y lo otro, que tenemos DB fíjense bien en la fórmula tenemos DB pasa a B entonces entonces entonces para pasar de B a B fíjense, está la derivada pasamos la función tenemos entonces que integrar obviamente tiene que ser un integral fácil entonces chicos, acá lo importante es elegir muy bien cuál es mi U y cuál es mi DB porque si yo elijo al revés la integral va a ser más difícil o al revés la derivada va a ser más difícil entonces es clave entender cuál va a ser mi U y cuál va a ser mi DB la idea es que es que la derivada sea más simple que la anterior es decir, si yo tengo aquí cuadrado y al derivar me llega X cubo obviamente no tiene sentido porque se va a aumentar la expresión entonces no me sirve entonces hay una mnemoteca también que les voy a enseñar que nos ayuda para guiarnos cuál elegir el U ¿ya? no es un teorema no es una herramienta la regla es un tip nuevamente que ayuda a la gran mayoría entonces la pregunta es ¿cómo elegimos el U? la pregunta que es ¿cómo elegir el U? obviamente si tenemos el U tenemos el DB es el",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 0.88,
+      "text": " x cuadrado"
+    },
+    {
+      "start": 0.88,
+      "end": 3.08,
+      "text": " nuevamente"
+    },
+    {
+      "start": 3.08,
+      "end": 4.92,
+      "text": " son dos funciones que se están multiplicando"
+    },
+    {
+      "start": 4.92,
+      "end": 6.94,
+      "text": " y podemos aplicar"
+    },
+    {
+      "start": 6.94,
+      "end": 7.74,
+      "text": " integración por parte"
+    },
+    {
+      "start": 7.74,
+      "end": 10.52,
+      "text": " no es una ley, ojo, no es un teorema"
+    },
+    {
+      "start": 10.52,
+      "end": 12.98,
+      "text": " porque no aplica para todo, pero es un tip que le puedo dar"
+    },
+    {
+      "start": 12.98,
+      "end": 15.0,
+      "text": " que la gran mayoría va a ser así"
+    },
+    {
+      "start": 15.0,
+      "end": 16.6,
+      "text": " ya puede haber"
+    },
+    {
+      "start": 16.6,
+      "end": 18.32,
+      "text": " una que otra excepción, pero"
+    },
+    {
+      "start": 18.32,
+      "end": 20.02,
+      "text": " para partir, está bien"
+    },
+    {
+      "start": 20.02,
+      "end": 22.64,
+      "text": " entonces se dan cuenta que todas estas funciones se pueden"
+    },
+    {
+      "start": 22.64,
+      "end": 29.09,
+      "text": " son funciones que se están multiplicando"
+    },
+    {
+      "start": 29.09,
+      "end": 30.65,
+      "text": " entonces la primera condición"
+    },
+    {
+      "start": 30.65,
+      "end": 34.78,
+      "text": " son funciones"
+    },
+    {
+      "start": 34.78,
+      "end": 41.12,
+      "text": " que se multiplican"
+    },
+    {
+      "start": 41.12,
+      "end": 46.74,
+      "text": " eso es lo importante"
+    },
+    {
+      "start": 46.74,
+      "end": 52.35,
+      "text": " lo segundo"
+    },
+    {
+      "start": 52.35,
+      "end": 55.63,
+      "text": " una vez que ya tenemos que elegir el método"
+    },
+    {
+      "start": 55.63,
+      "end": 58.33,
+      "text": " tenemos que ver cuál elijo"
+    },
+    {
+      "start": 58.33,
+      "end": 59.91,
+      "text": " como U y como DB"
+    },
+    {
+      "start": 59.91,
+      "end": 60.91,
+      "text": " fíjense que a una"
+    },
+    {
+      "start": 60.91,
+      "end": 64.03,
+      "text": " a una de estas funciones yo le voy a llamar U"
+    },
+    {
+      "start": 64.03,
+      "end": 66.13,
+      "text": " y a otra la voy a llamar como DB"
+    },
+    {
+      "start": 66.13,
+      "end": 67.29,
+      "text": " entonces"
+    },
+    {
+      "start": 67.29,
+      "end": 70.21,
+      "text": " la segunda característica, tenemos que"
+    },
+    {
+      "start": 70.21,
+      "end": 74.02,
+      "text": " elegir, elegir el U"
+    },
+    {
+      "start": 74.02,
+      "end": 76.99,
+      "text": " y elegir"
+    },
+    {
+      "start": 76.99,
+      "end": 79.51,
+      "text": " DB"
+    },
+    {
+      "start": 79.51,
+      "end": 82.17,
+      "text": " porque esa es la fórmula"
+    },
+    {
+      "start": 82.17,
+      "end": 83.77,
+      "text": " una se va a llamar U"
+    },
+    {
+      "start": 83.77,
+      "end": 84.71,
+      "text": " y otra se va a llamar DB"
+    },
+    {
+      "start": 84.71,
+      "end": 86.07,
+      "text": " y ahí vamos a partir todo lo que viene"
+    },
+    {
+      "start": 86.07,
+      "end": 87.99,
+      "text": " eso es importante"
+    },
+    {
+      "start": 87.99,
+      "end": 90.11,
+      "text": " entonces la pregunta es"
+    },
+    {
+      "start": 90.11,
+      "end": 92.89,
+      "text": " ¿cómo elegimos el U y cómo elegimos el DB?"
+    },
+    {
+      "start": 94.53,
+      "end": 96.29,
+      "text": " fíjense muy bien esta parte"
+    },
+    {
+      "start": 96.29,
+      "end": 100.16,
+      "text": " cuando tengo U"
+    },
+    {
+      "start": 100.16,
+      "end": 103.5,
+      "text": " en una parte, en una"
+    },
+    {
+      "start": 103.5,
+      "end": 105.02,
+      "text": " por ahí me va a aparecer"
+    },
+    {
+      "start": 105.02,
+      "end": 106.26,
+      "text": " el de U"
+    },
+    {
+      "start": 106.26,
+      "end": 109.74,
+      "text": " entonces si yo quiero pasar"
+    },
+    {
+      "start": 109.74,
+      "end": 110.2,
+      "text": " de U"
+    },
+    {
+      "start": 110.2,
+      "end": 112.88,
+      "text": " quiero pasar U a DB"
+    },
+    {
+      "start": 112.88,
+      "end": 115.54,
+      "text": " tenemos que derivar esa función"
+    },
+    {
+      "start": 115.54,
+      "end": 117.64,
+      "text": " entonces tenemos una función y tenemos que hallar su derivada"
+    },
+    {
+      "start": 117.64,
+      "end": 119.1,
+      "text": " entonces"
+    },
+    {
+      "start": 119.1,
+      "end": 120.7,
+      "text": " a un U"
+    },
+    {
+      "start": 120.7,
+      "end": 122.66,
+      "text": " va a pasar"
+    },
+    {
+      "start": 122.66,
+      "end": 125.1,
+      "text": " a de U"
+    },
+    {
+      "start": 125.1,
+      "end": 127.54,
+      "text": " es decir, tenemos que"
+    },
+    {
+      "start": 127.54,
+      "end": 129.54,
+      "text": " derivarlo"
+    },
+    {
+      "start": 129.54,
+      "end": 131.02,
+      "text": " tenemos que derivar"
+    },
+    {
+      "start": 131.02,
+      "end": 137.86,
+      "text": " y lo otro, que tenemos DB"
+    },
+    {
+      "start": 137.86,
+      "end": 139.56,
+      "text": " fíjense bien en la fórmula"
+    },
+    {
+      "start": 139.56,
+      "end": 142.56,
+      "text": " tenemos DB"
+    },
+    {
+      "start": 142.56,
+      "end": 145.1,
+      "text": " pasa a"
+    },
+    {
+      "start": 145.1,
+      "end": 146.24,
+      "text": " B"
+    },
+    {
+      "start": 146.24,
+      "end": 150.1,
+      "text": " entonces"
+    },
+    {
+      "start": 150.1,
+      "end": 150.5,
+      "text": " entonces"
+    },
+    {
+      "start": 150.5,
+      "end": 151.7,
+      "text": " entonces"
+    },
+    {
+      "start": 151.72,
+      "end": 154.04,
+      "text": " para pasar de B a B"
+    },
+    {
+      "start": 154.04,
+      "end": 156.14,
+      "text": " fíjense, está la derivada"
+    },
+    {
+      "start": 156.14,
+      "end": 157.14,
+      "text": " pasamos la función"
+    },
+    {
+      "start": 157.14,
+      "end": 158.7,
+      "text": " tenemos entonces que"
+    },
+    {
+      "start": 158.7,
+      "end": 160.34,
+      "text": " integrar"
+    },
+    {
+      "start": 160.34,
+      "end": 162.68,
+      "text": " obviamente tiene que ser un integral fácil"
+    },
+    {
+      "start": 162.68,
+      "end": 166.8,
+      "text": " entonces chicos, acá lo importante"
+    },
+    {
+      "start": 166.8,
+      "end": 168.88,
+      "text": " es elegir muy bien"
+    },
+    {
+      "start": 168.88,
+      "end": 170.3,
+      "text": " cuál es mi U"
+    },
+    {
+      "start": 170.3,
+      "end": 171.84,
+      "text": " y cuál es mi DB"
+    },
+    {
+      "start": 171.84,
+      "end": 174.84,
+      "text": " porque si yo elijo al revés"
+    },
+    {
+      "start": 174.84,
+      "end": 176.8,
+      "text": " la integral va a ser más difícil"
+    },
+    {
+      "start": 176.8,
+      "end": 178.72,
+      "text": " o al revés la derivada va a ser más difícil"
+    },
+    {
+      "start": 178.72,
+      "end": 181.2,
+      "text": " entonces es clave entender cuál va a ser"
+    },
+    {
+      "start": 181.2,
+      "end": 183.12,
+      "text": " mi U y cuál va a ser mi DB"
+    },
+    {
+      "start": 183.12,
+      "end": 185.18,
+      "text": " la idea"
+    },
+    {
+      "start": 185.18,
+      "end": 186.48,
+      "text": " es que"
+    },
+    {
+      "start": 186.48,
+      "end": 189.46,
+      "text": " es que la derivada sea más simple"
+    },
+    {
+      "start": 189.46,
+      "end": 189.98,
+      "text": " que la anterior"
+    },
+    {
+      "start": 189.98,
+      "end": 193.16,
+      "text": " es decir, si yo tengo aquí cuadrado"
+    },
+    {
+      "start": 193.16,
+      "end": 194.7,
+      "text": " y al derivar me llega X cubo"
+    },
+    {
+      "start": 194.7,
+      "end": 197.6,
+      "text": " obviamente no tiene sentido porque se va a aumentar"
+    },
+    {
+      "start": 197.6,
+      "end": 198.9,
+      "text": " la expresión"
+    },
+    {
+      "start": 198.9,
+      "end": 199.84,
+      "text": " entonces no me sirve"
+    },
+    {
+      "start": 199.84,
+      "end": 201.68,
+      "text": " entonces"
+    },
+    {
+      "start": 201.68,
+      "end": 205.14,
+      "text": " hay una mnemoteca también que les voy a enseñar"
+    },
+    {
+      "start": 205.14,
+      "end": 206.62,
+      "text": " que nos ayuda"
+    },
+    {
+      "start": 206.62,
+      "end": 209.48,
+      "text": " para guiarnos cuál elegir el U"
+    },
+    {
+      "start": 209.48,
+      "end": 211.08,
+      "text": " ¿ya?"
+    },
+    {
+      "start": 211.48,
+      "end": 212.48,
+      "text": " no es un teorema"
+    },
+    {
+      "start": 212.48,
+      "end": 213.08,
+      "text": " no es una herramienta"
+    },
+    {
+      "start": 213.12,
+      "end": 214.32,
+      "text": " la regla es un tip"
+    },
+    {
+      "start": 214.32,
+      "end": 214.96,
+      "text": " nuevamente"
+    },
+    {
+      "start": 214.96,
+      "end": 216.1,
+      "text": " que ayuda a la gran mayoría"
+    },
+    {
+      "start": 216.1,
+      "end": 218.32,
+      "text": " entonces la pregunta es"
+    },
+    {
+      "start": 218.32,
+      "end": 220.84,
+      "text": " ¿cómo elegimos el U?"
+    },
+    {
+      "start": 221.9,
+      "end": 223.12,
+      "text": " la pregunta que es"
+    },
+    {
+      "start": 223.12,
+      "end": 233.72,
+      "text": " ¿cómo elegir el U?"
+    },
+    {
+      "start": 237.52,
+      "end": 238.7,
+      "text": " obviamente si tenemos el U"
+    },
+    {
+      "start": 238.7,
+      "end": 239.2,
+      "text": " tenemos el DB"
+    },
+    {
+      "start": 239.2,
+      "end": 239.9,
+      "text": " es el"
+    }
+  ],
+  "api_duration": 240.0,
+  "elapsed_seconds": 41.76,
+  "attempts": 1,
+  "completed_utc": "2026-12-08T04:33:44.687423+00:00"
+}
