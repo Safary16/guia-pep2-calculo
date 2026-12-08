@@ -1,0 +1,391 @@
+[
+ {
+  "ruta": "Música/Ficcion_Binaural_Nueva/BondBeyondBlood_EN/00_Bond_Beyond_Blood.mp3",
+  "nombre": "00_Bond_Beyond_Blood.mp3",
+  "size_bytes": 2828293,
+  "duracion_s": 176.8,
+  "bitrate_kbps": 128.0,
+  "sample_rate": 48000,
+  "channels": 2,
+  "codec": "mp3",
+  "titulo_meta": null,
+  "proclama_binaural": false,
+  "ventanas": [
+   1.0,
+   0.999,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "min_corr": 0.999,
+  "media_corr": 1.0,
+  "clasificacion": "estereo_real",
+  "flags": [],
+  "motivo": "",
+  "redescargar": false
+ },
+ {
+  "ruta": "Música/Ficcion_Binaural_Nueva/BondBeyondBlood_EN/02_Episode_1.mp3",
+  "nombre": "02_Episode_1.mp3",
+  "size_bytes": 20056878,
+  "duracion_s": 1002.8,
+  "bitrate_kbps": 160.0,
+  "sample_rate": 48000,
+  "channels": 2,
+  "codec": "mp3",
+  "titulo_meta": null,
+  "proclama_binaural": false,
+  "ventanas": [
+   1.0,
+   0.999,
+   0.813,
+   0.962,
+   0.967
+  ],
+  "min_corr": 0.813,
+  "media_corr": 0.948,
+  "clasificacion": "estereo_real",
+  "flags": [],
+  "motivo": "",
+  "redescargar": false
+ },
+ {
+  "ruta": "Música/Ficcion_Binaural_Nueva/BondBeyondBlood_EN/06_Episode_5.mp3",
+  "nombre": "06_Episode_5.mp3",
+  "size_bytes": 20151630,
+  "duracion_s": 1259.5,
+  "bitrate_kbps": 128.0,
+  "sample_rate": 48000,
+  "channels": 2,
+  "codec": "mp3",
+  "titulo_meta": null,
+  "proclama_binaural": false,
+  "ventanas": [
+   1.0,
+   0.955,
+   0.884,
+   0.944,
+   0.486
+  ],
+  "min_corr": 0.486,
+  "media_corr": 0.854,
+  "clasificacion": "estereo_real",
+  "flags": [],
+  "motivo": "",
+  "redescargar": false
+ },
+ {
+  "ruta": "Música/Ficcion_Binaural_Nueva/BondBeyondBlood_EN/05_Episode_4.mp3",
+  "nombre": "05_Episode_4.mp3",
+  "size_bytes": 26911278,
+  "duracion_s": 1345.6,
+  "bitrate_kbps": 160.0,
+  "sample_rate": 48000,
+  "channels": 2,
+  "codec": "mp3",
+  "titulo_meta": null,
+  "proclama_binaural": false,
+  "ventanas": [
+   0.689,
+   1.0,
+   0.847,
+   0.798,
+   0.628
+  ],
+  "min_corr": 0.628,
+  "media_corr": 0.792,
+  "clasificacion": "estereo_real",
+  "flags": [],
+  "motivo": "",
+  "redescargar": false
+ },
+ {
+  "ruta": "Música/Ficcion_Binaural_Nueva/BondBeyondBlood_EN/04_Episode_3.mp3",
+  "nombre": "04_Episode_3.mp3",
+  "size_bytes": 24208398,
+  "duracion_s": 1210.4,
+  "bitrate_kbps": 160.0,
+  "sample_rate": 48000,
+  "channels": 2,
+  "codec": "mp3",
+  "titulo_meta": null,
+  "proclama_binaural": false,
+  "ventanas": [
+   0.994,
+   1.0,
+   0.998,
+   0.997,
+   -0.014
+  ],
+  "min_corr": -0.014,
+  "media_corr": 0.795,
+  "clasificacion": "estereo_real",
+  "flags": [],
+  "motivo": "",
+  "redescargar": false
+ },
+ {
+  "ruta": "Música/Ficcion_Binaural_Nueva/BondBeyondBlood_EN/07_Episode_6.mp3",
+  "nombre": "07_Episode_6.mp3",
+  "size_bytes": 24326478,
+  "duracion_s": 1216.3,
+  "bitrate_kbps": 160.0,
+  "sample_rate": 48000,
+  "channels": 2,
+  "codec": "mp3",
+  "titulo_meta": null,
+  "proclama_binaural": false,
+  "ventanas": [
+   0.698,
+   0.934,
+   0.771,
+   0.79,
+   1.0
+  ],
+  "min_corr": 0.698,
+  "media_corr": 0.839,
+  "clasificacion": "estereo_real",
+  "flags": [],
+  "motivo": "",
+  "redescargar": false
+ },
+ {
+  "ruta": "Música/Ficcion_Binaural_Nueva/BondBeyondBlood_EN/03_Episode_2.mp3",
+  "nombre": "03_Episode_2.mp3",
+  "size_bytes": 20240334,
+  "duracion_s": 1265.0,
+  "bitrate_kbps": 128.0,
+  "sample_rate": 48000,
+  "channels": 2,
+  "codec": "mp3",
+  "titulo_meta": null,
+  "proclama_binaural": false,
+  "ventanas": [
+   1.0,
+   0.995,
+   0.716,
+   1.0,
+   1.0
+  ],
+  "min_corr": 0.716,
+  "media_corr": 0.942,
+  "clasificacion": "estereo_real",
+  "flags": [],
+  "motivo": "",
+  "redescargar": false
+ },
+ {
+  "ruta": "Música/Ficcion_Binaural_Nueva/BondBeyondBlood_EN/08_Episode_7.mp3",
+  "nombre": "08_Episode_7.mp3",
+  "size_bytes": 21885312,
+  "duracion_s": 904.3,
+  "bitrate_kbps": 193.6,
+  "sample_rate": 48000,
+  "channels": 2,
+  "codec": "mp3",
+  "titulo_meta": null,
+  "proclama_binaural": false,
+  "ventanas": [
+   0.992,
+   0.992,
+   0.989,
+   0.999,
+   0.415
+  ],
+  "min_corr": 0.415,
+  "media_corr": 0.877,
+  "clasificacion": "estereo_real",
+  "flags": [],
+  "motivo": "",
+  "redescargar": false
+ },
+ {
+  "ruta": "Música/Ficcion_Binaural_Nueva/Carrier_EN/Breakdown_Episode_6.mp3",
+  "nombre": "Breakdown_Episode_6.mp3",
+  "size_bytes": 47496205,
+  "duracion_s": 1185.5,
+  "bitrate_kbps": 320.5,
+  "sample_rate": 44100,
+  "channels": 2,
+  "codec": "mp3",
+  "titulo_meta": "Road Blocks | Episode 5",
+  "proclama_binaural": false,
+  "ventanas": [
+   0.573,
+   0.914,
+   0.79,
+   0.83,
+   -0.379
+  ],
+  "min_corr": -0.379,
+  "media_corr": 0.546,
+  "clasificacion": "estereo_real",
+  "flags": [
+   "titulo_meta_distinto"
+  ],
+  "motivo": "metadata title='Road Blocks | Episode 5' no coincide con nombre 'Breakdown_Episode_6.mp3'",
+  "redescargar": false
+ },
+ {
+  "ruta": "Música/Ficcion_Binaural_Nueva/Carrier_EN/Bolt_Seal_Episode_2.mp3",
+  "nombre": "Bolt_Seal_Episode_2.mp3",
+  "size_bytes": 47594574,
+  "duracion_s": 1188.0,
+  "bitrate_kbps": 320.5,
+  "sample_rate": 44100,
+  "channels": 2,
+  "codec": "mp3",
+  "titulo_meta": "Backhaul | Episode 1",
+  "proclama_binaural": false,
+  "ventanas": [
+   0.115,
+   0.437,
+   0.884,
+   0.824,
+   0.688
+  ],
+  "min_corr": 0.115,
+  "media_corr": 0.59,
+  "clasificacion": "estereo_real",
+  "flags": [
+   "titulo_meta_distinto"
+  ],
+  "motivo": "metadata title='Backhaul | Episode 1' no coincide con nombre 'Bolt_Seal_Episode_2.mp3'",
+  "redescargar": false
+ },
+ {
+  "ruta": "Música/Ficcion_Binaural_Nueva/Carrier_EN/Hammer_Down_Episode_7.mp3",
+  "nombre": "Hammer_Down_Episode_7.mp3",
+  "size_bytes": 35511202,
+  "duracion_s": 885.9,
+  "bitrate_kbps": 320.7,
+  "sample_rate": 44100,
+  "channels": 2,
+  "codec": "mp3",
+  "titulo_meta": "Breakdown | Episode 6",
+  "proclama_binaural": false,
+  "ventanas": [
+   0.937,
+   0.362,
+   0.739,
+   0.2,
+   0.654
+  ],
+  "min_corr": 0.2,
+  "media_corr": 0.578,
+  "clasificacion": "estereo_real",
+  "flags": [
+   "titulo_meta_distinto"
+  ],
+  "motivo": "metadata title='Breakdown | Episode 6' no coincide con nombre 'Hammer_Down_Episode_7.mp3'",
+  "redescargar": false
+ },
+ {
+  "ruta": "Música/Ficcion_Binaural_Nueva/Carrier_EN/Road_Blocks_Episode_5.mp3",
+  "nombre": "Road_Blocks_Episode_5.mp3",
+  "size_bytes": 48025930,
+  "duracion_s": 1198.8,
+  "bitrate_kbps": 320.5,
+  "sample_rate": 44100,
+  "channels": 2,
+  "codec": "mp3",
+  "titulo_meta": "The Tail | Episode 4",
+  "proclama_binaural": false,
+  "ventanas": [
+   0.963,
+   -0.299,
+   0.965,
+   0.82,
+   0.678
+  ],
+  "min_corr": -0.299,
+  "media_corr": 0.625,
+  "clasificacion": "estereo_real",
+  "flags": [
+   "titulo_meta_distinto"
+  ],
+  "motivo": "metadata title='The Tail | Episode 4' no coincide con nombre 'Road_Blocks_Episode_5.mp3'",
+  "redescargar": false
+ },
+ {
+  "ruta": "Música/Ficcion_Binaural_Nueva/Carrier_EN/Backhaul_Episode_1.mp3",
+  "nombre": "Backhaul_Episode_1.mp3",
+  "size_bytes": 6461737,
+  "duracion_s": 160.3,
+  "bitrate_kbps": 322.4,
+  "sample_rate": 44100,
+  "channels": 2,
+  "codec": "mp3",
+  "titulo_meta": "Trailer: Carrier",
+  "proclama_binaural": false,
+  "ventanas": [
+   0.057,
+   0.92,
+   0.807,
+   0.854,
+   0.836
+  ],
+  "min_corr": 0.057,
+  "media_corr": 0.695,
+  "clasificacion": "estereo_real",
+  "flags": [
+   "titulo_meta_distinto"
+  ],
+  "motivo": "metadata title='Trailer: Carrier' no coincide con nombre 'Backhaul_Episode_1.mp3'",
+  "redescargar": false
+ },
+ {
+  "ruta": "Música/Ficcion_Binaural_Nueva/DarkestNight_EN/Bonus_The_NoSleep_Podcast_Halloween_2018.mp3",
+  "nombre": "Bonus_The_NoSleep_Podcast_Halloween_2018.mp3",
+  "size_bytes": 52776128,
+  "duracion_s": 1319.4,
+  "bitrate_kbps": 320.0,
+  "sample_rate": 48000,
+  "channels": 2,
+  "codec": "mp3",
+  "titulo_meta": "Chapter 25 - Friar Carlisle's",
+  "proclama_binaural": false,
+  "ventanas": [
+   0.998,
+   0.122,
+   0.962,
+   -0.003,
+   1.0
+  ],
+  "min_corr": -0.003,
+  "media_corr": 0.616,
+  "clasificacion": "estereo_real",
+  "flags": [
+   "titulo_meta_distinto"
+  ],
+  "motivo": "metadata title='Chapter 25 - Friar Carlisle's' no coincide con nombre 'Bonus_The_NoSleep_Podcast_Halloween_2018.mp3'",
+  "redescargar": false
+ },
+ {
+  "ruta": "Música/Ficcion_Binaural_Nueva/Carrier_EN/Ground_Pressure_Episode_3.mp3",
+  "nombre": "Ground_Pressure_Episode_3.mp3",
+  "size_bytes": 54560812,
+  "duracion_s": 1362.1,
+  "bitrate_kbps": 320.4,
+  "sample_rate": 44100,
+  "channels": 2,
+  "codec": "mp3",
+  "titulo_meta": "Bolt Seal | Episode 2",
+  "proclama_binaural": false,
+  "ventanas": [
+   -0.186,
+   0.828,
+   0.885,
+   0.543,
+   0.984
+  ],
+  "min_corr": -0.186,
+  "media_corr": 0.611,
+  "clasificacion": "estereo_real",
+  "flags": [
+   "titulo_meta_distinto"
+  ],
+  "motivo": "metadata title='Bolt Seal | Episode 2' no coincide con nombre 'Ground_Pressure_Episode_3.mp3'",
+  "redescargar": false
+ }
+]

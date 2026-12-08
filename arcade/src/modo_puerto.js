@@ -30,6 +30,8 @@
     body.modo-puerto { padding-top:58px; }
     /* las vistas viven una a la vez */
     body.modo-puerto > main > section, body.modo-puerto .pantalla { display:none; }
+    /* pantalla activa abre a SUS ANCESTROS encerrados (fix qa-slot-vacios) */
+    body.modo-puerto > main > section:has(.pantalla.activa) { display:block; }
     body.modo-puerto .pantalla.activa { display:block; animation: desembarco .35s ease; }
     @keyframes desembarco { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
     /* MAPA DEL PUERTO */

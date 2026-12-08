@@ -28,7 +28,7 @@
 
   G.Prueba.render = function () {
     let el = $('#slot-prueba');
-    if (!el) { el = document.createElement('section'); el.id = 'slot-prueba'; document.body.appendChild(el); }
+    if (!el) { el = document.createElement('section'); el.id = 'slot-prueba'; el.className = 'pantalla'; document.body.appendChild(el); }   // clase pantalla: no fuga bajo el footer (fix qa-slot-vacios)
     if (el.dataset.listo) return; el.dataset.listo = '1';
     el.innerHTML = `
       <h2>🖨️ LA PRUEBA BLANCA — simulacro tipo PEP (papel)</h2>
