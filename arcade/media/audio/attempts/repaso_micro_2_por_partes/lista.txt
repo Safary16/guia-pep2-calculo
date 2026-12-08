@@ -13,5 +13,3 @@ file '/home/shonores/Proyectos/guia-pep2-calculo/arcade/media/audio/attempts/_ai
 file '/home/shonores/Proyectos/guia-pep2-calculo/arcade/media/audio/attempts/repaso_micro_2_por_partes/p06.mp3'
 file '/home/shonores/Proyectos/guia-pep2-calculo/arcade/media/audio/attempts/_aire_450ms.mp3'
 file '/home/shonores/Proyectos/guia-pep2-calculo/arcade/media/audio/attempts/repaso_micro_2_por_partes/p07.mp3'
-file '/home/shonores/Proyectos/guia-pep2-calculo/arcade/media/audio/attempts/_aire_450ms.mp3'
-file '/home/shonores/Proyectos/guia-pep2-calculo/arcade/media/audio/attempts/repaso_micro_2_por_partes/p08.mp3'

@@ -30,6 +30,7 @@ MATH2VOZ = [
     (r"\bu\s*[·x*]\s*v\b", "u por v"), (r"\buv\b", "u por v"), (r"\bdu\b", "diferencial de u"),
     (r"\bdv\b", "diferencial de v"),
     (r"f\(x\)", "f de x"), (r"A\(x\)", "a de x"), (r"[()\[\]{}]", " "),
+    (r"\s*[−–]\s*", " menos "),
     (r"\s+", " "),
 ]
 
@@ -43,12 +44,17 @@ def limpiar_md(texto):
     for ln in texto.splitlines():
         s = ln.strip()
         # basura de metadatos que Drama3 se comió vivo: '- Fuente', '- Archivo', '- Interpretación'…
-        if re.match(r"^[-#>*\s]*\*?\*?(Fuente|fuente|Archivo|Interpretaci[oó]n|Tema \d|Guion|Borrador)", s): continue
+        if re.match(r"^[-#>*\s]*\*?\*?(Fuente|fuente|Archivo|Interpretaci[oó]n|Tema \d|Guion|Borrador|Texto para s[ií]ntesis|T[ií]tulo|Nota)", s): continue
         if "`" in s or re.search(r"\.(md|mp3|py)\b", s): continue     # rutas y filenames jamás se hablan
         s = re.sub(r"[*#_>`]", "", s)                                  # markdown ruidoso
         s = re.sub(r"^[-•]\s*", "", s)                                 # bullets → habla corrida
         if s: lineas.append(s)
-    return a_voz(" ".join(lineas))
+    resp = a_voz(" ".join(lineas))
+    ors = re.split(r"(?<=[.!?])\s+", resp)
+    out, prev = [], None
+    for o in ors:
+        if o and o != prev: out.append(o); prev = o
+    return " ".join(out)
 
 def tts(texto, path):
     if os.path.exists(path) and os.path.getsize(path) > 2000: return True
@@ -87,9 +93,11 @@ aire = f"{BASE}/attempts/_aire_450ms.mp3"
 subprocess.run(["ffmpeg","-y","-f","lavfi","-i","anullsrc=r=44100:cl=mono","-t","0.45","-q:a","9",aire], capture_output=True)
 
 ok, malos = 0, []
+FILTRO = set(sys.argv[1:])
 for md in sorted(os.listdir(f"{BASE}/transcripciones")):
     stem = md[:-3]
     if stem in BUENOS: continue
+    if FILTRO and stem not in FILTRO: continue
     texto = limpiar_md(open(f"{BASE}/transcripciones/{md}", encoding="utf-8").read())
     ts = trozos(texto)
     tmp = f"{BASE}/attempts/{stem}"; shutil.rmtree(tmp, ignore_errors=True); os.makedirs(tmp)
