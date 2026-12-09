@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang='es'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1, viewport-fit=cover'>
+<meta name='theme-color' content='#020710'>
+<meta name='description' content='Misión Apolo — Manual de Vuelo: guía interactiva de Física para PEP, USACH. KaTeX offline.'>
+<title>Misión Apolo · Manual de Vuelo — PEP de Física</title>
+<link rel='stylesheet' href='katex/katex.min.css'>
+<style>
+/* ===== BASE — paleta ASTROESPACIAL ===== */
+:root{
+  color-scheme:dark;
+  --bg:#020710;          /* navy-negro del espacio */
+  --panel:#0a1424;
+  --panel-2:#101f36;
+  --line:#1e3050;
+  --text:#f2f7ff;        /* blanco estelar */
+  --muted:#8fa3bd;
+  --cohete:#ff6a3d;      /* naranja cohete */
+  --globo:#4fc3f7;       /* azul globo */
+  --estrella:#ffd166;
+  --ok:#34d399;
+  --err:#fb7185;
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;padding-bottom:96px;
+  background-image:radial-gradient(1px 1px at 12% 18%,#ffffff55 50%,transparent 51%),radial-gradient(1px 1px at 78% 8%,#ffffff44 50%,transparent 51%),radial-gradient(1.5px 1.5px at 55% 30%,#ffffff33 50%,transparent 51%),radial-gradient(1px 1px at 30% 65%,#ffffff2e 50%,transparent 51%),radial-gradient(1px 1px at 88% 55%,#ffffff40 50%,transparent 51%)}
+img{max-width:100%;height:auto}
+a{color:var(--globo)}
+button,input,textarea,select{font:inherit}
+h1,h2,h3,h4{line-height:1.25;margin:0 0 12px}
+h2{font-size:clamp(22px,5vw,30px)}
+:focus-visible{outline:3px solid var(--globo);outline-offset:2px}
+/* ===== KaTeX + fallback ===== */
+.katex{font-size:1.08em}
+.texbloq{overflow-x:auto;padding:6px 2px;margin:6px 0}
+.mathfb{font-family:'STIX Two Math','Cambria Math','Latin Modern Math',Cambria,Georgia,serif;font-size:1.05em}
+/* ===== CABECERA / HERO ===== */
+.cabecera{border-bottom:1px solid var(--line);background:linear-gradient(165deg,#071228 0%,#020710 60%,#0b1a30 100%)}
+.hero{max-width:960px;margin:0 auto;padding:34px 16px 26px}
+.eyebrow{margin:0 0 6px;color:var(--cohete);font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.hero h1{font-size:clamp(28px,7vw,48px);margin:0 0 10px}
+.hero h1 .apolo{background:linear-gradient(90deg,var(--estrella),var(--cohete));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lema{margin:0;color:var(--muted);font-size:17px;max-width:640px}
+/* ===== NAV ANCLAS ===== */
+.nav-anclas{position:sticky;top:0;z-index:30;display:flex;gap:8px;overflow-x:auto;padding:10px 14px;background:rgba(2,7,16,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(10px);-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.nav-anclas a{flex:0 0 auto;display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--muted);font-size:15px;font-weight:600;text-decoration:none;white-space:nowrap}
+.nav-anclas a:hover{color:var(--text);border-color:var(--globo)}
+/* ===== LAYOUT ===== */
+main{max-width:960px;margin:0 auto;padding:20px 16px 8px}
+.bloque{margin:30px 0;scroll-margin-top:80px}
+.mision{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px 16px}
+.slot:empty{display:none}
+.slot > :first-child{margin-top:0}
+.slot-briefing,.slot-formal,.slot-concepto,.slot-ejemplos,.slot-ejercicios,.slot-plantado,.slot-recuadro,.slot-trampas{margin:14px 0}
+/* ===== BOTONES ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:12px 18px;border:1px solid var(--line);border-radius:14px;background:#152845;color:var(--text);font-size:16px;font-weight:700;cursor:pointer;transition:background .12s,border-color .12s,transform .06s}
+.btn:hover{background:#1d3a63;border-color:var(--globo)}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ok{background:rgba(52,211,153,.12);border-color:#1f7a5c;color:var(--ok)}
+.btn.err{background:rgba(251,113,133,.12);border-color:#8a3a4e;color:var(--err)}
+.fila-botones{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.fila-botones .btn{flex:1 1 140px;min-width:120px}
+/* ===== VEREDICTO ===== */
+.veredicto{display:flex;align-items:center;gap:12px;padding:14px 16px;margin:14px 0;border:1px solid var(--line);border-left-width:5px;border-radius:14px;font-weight:600}
+.veredicto.nivel0{border-left-color:var(--err);background:rgba(251,113,133,.08);color:#fecdd3}
+.veredicto.nivel1{border-left-color:#fb923c;background:rgba(251,146,60,.08);color:#fed7aa}
+.veredicto.nivel2{border-left-color:var(--estrella);background:rgba(255,209,102,.08);color:#fde68a}
+.veredicto.nivel3{border-left-color:var(--ok);background:rgba(52,211,153,.08);color:#a7f3d0}
+/* ===== CAPTION / RECUADRO / TRAMPA ===== */
+.caption{color:var(--muted);font-size:14px;margin:8px 0 0}
+.recuadro{margin:14px 0;padding:16px;border:1px solid rgba(255,106,61,.35);border-left:5px solid var(--cohete);border-radius:12px;background:rgba(255,106,61,.06)}
+.recuadro h3{margin:0 0 8px;color:var(--cohete);font-size:17px}
+.trampa{margin:10px 0;padding:12px 14px;border:1px solid rgba(251,113,133,.3);border-left:5px solid var(--err);border-radius:12px;background:rgba(251,113,133,.06)}
+.pq{color:var(--muted);font-size:15px}
+/* ===== DETALLES ===== */
+.detalles{margin:10px 0;border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden}
+.detalles summary{cursor:pointer;list-style:none;padding:14px 16px;min-height:48px;display:flex;align-items:center;gap:8px;font-weight:700}
+.detalles summary::-webkit-details-marker{display:none}
+.detalles summary:before{content:'\25B8';color:var(--globo);font-size:14px}
+.detalles[open] summary:before{content:'\25BE'}
+.detalles[open] summary{border-bottom:1px solid var(--line)}
+.detalles > *:not(summary){padding:0 16px}
+.detalles > ol,.detalles > p,.detalles > div{margin-left:0}
+/* ===== FICHA / GRILLA / CARTA ===== */
+.ficha{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px 16px;margin:16px 0}
+.grilla{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+.grilla th,.grilla td{border:1px solid var(--line);padding:10px 8px;text-align:center}
+.grilla th{background:var(--panel-2);color:var(--text);font-size:13px}
+.grilla .calor-0{background:transparent;color:var(--muted)}
+.grilla .calor-1{background:rgba(79,195,247,.15);color:var(--text)}
+.grilla .calor-2{background:rgba(255,209,102,.3);color:#211604;font-weight:700}
+.grilla .calor-3{background:rgba(251,113,133,.42);color:#3d0d17;font-weight:700}
+.carta{background:var(--panel-2);border:1px solid var(--line);border-radius:var(--radius);padding:18px 16px;margin:12px 0}
+/* ===== LAB (readouts del simulador) ===== */
+.readouts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.readout{padding:10px;background:#0d1c33;border:1px solid var(--line);border-radius:10px;text-align:center}
+.readout small{display:block;color:var(--muted);font-size:12px}
+.readout strong{display:block;font-size:19px;color:var(--globo);font-variant-numeric:tabular-nums}
+canvas{max-width:100%}
+#lab-cv{display:block;width:100%;background:#050c1a;border:1px solid var(--line);border-radius:12px}
+/* ===== BARRA XP ===== */
+#barra-xp{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;align-items:center;justify-content:center;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(4,10,22,.96);border-top:1px solid var(--line);backdrop-filter:blur(10px)}
+#xp-barra{color:var(--cohete);font-weight:800;font-variant-numeric:tabular-nums}
+/* ===== FOOTER ===== */
+.site-footer{max-width:960px;margin:0 auto;padding:32px 16px 12px;color:var(--muted);font-size:14px;text-align:center}
+/* ===== RESPONSIVE ===== */
+@media(min-width:720px){
+  .hero{padding:46px 24px 30px}
+  .fila-botones .btn{flex:1 1 200px}
+  .readouts{grid-template-columns:repeat(4,1fr)}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none !important}
+}
+/* ===== PRINT (fichas) ===== */
+@media print{
+  body{background:#fff;color:#111;padding:0}
+  .cabecera,.nav-anclas,#barra-xp,.site-footer,.no-print{display:none !important}
+  main{max-width:none;padding:0}
+  main > :not(:has(.ficha)){display:none !important}
+  .ficha{break-inside:avoid;page-break-inside:avoid;margin:14px 0;border:1px solid #888;border-radius:8px;background:#fff;color:#111}
+  .ficha *{color:#111 !important;background:transparent !important;box-shadow:none !important}
+}
+</style>
+</head>
+<body>
+<header class='cabecera'>
+  <div class='hero'>
+    <p class='eyebrow'>Houston llama · PEP · Física I · USACH</p>
+    <h1>🚀 <span class='apolo'>Misión Apolo</span> — Manual de Vuelo</h1>
+    <p class='lema'>Del fenómeno a la maniobra al número: primero el vuelo, después la cuenta. Cinco fases — lanzamiento, parábola, acoplamiento, alunizaje y reentrada — con diagnóstico de errores reales.</p>
+  </div>
+</header>
+<nav class='nav-anclas' aria-label='Secciones de la guía'>
+  <a href='#slot-protocolo'>Campaña</a>
+  <a href='#mision-1'>M1 Lanzamiento/Trayectoria</a>
+  <a href='#mision-2'>M2 Vuelo Parabólico</a>
+  <a href='#mision-3'>M3 Acoplamientos</a>
+  <a href='#mision-4'>M4 Alunizaje/DCL</a>
+  <a href='#mision-5'>M5 Reentrada FuerzaG</a>
+  <a href='#mision-6'>M6 Energía y Trabajo</a>
+  <a href='#mision-7'>M7 Colisiones</a>
+  <a href='#slot-inspector'>Inspector</a>
+  <a href='#slot-lab'>Laboratorio</a>
+  <a href='#slot-jefe'>JEFE</a>
+  <a href='#slot-ficha'>Ficha</a>
+  <a href='#slot-prueba'>PruebaBlanca</a>
+  <a href='#slot-taller'>Taller</a>
+  <a href='#slot-flashcards'>Flashcards</a>
+</nav>
+<main>
+  <section class='bloque' id='slot-prologo-slot' aria-labelledby='titulo-prologo'></section>
+  <section class='bloque' aria-labelledby='titulo-campana'>
+    <h2 id='titulo-campana'>Campaña</h2>
+    <p class='caption'>🎯 <b>Objetivo de vuelo: mié 17-dic-2026, 19:30 — Control 2 Supervisado Remoto (un solo intento).</b> Temario: todo desde la clase 6 (MRUA), movimiento en 2 dimensiones, dinámica, trabajo, energía y colisiones. Preparación H-2:00 el mismo día: 17:30.</p>
+    <div id='slot-protocolo' class='slot'></div>
+  </section>
+  <section class='bloque mision' id='mision-1' data-tema='mrua'>
+    <h2>M1 — Lanzamiento/Trayectoria · MRUA y caída libre</h2>
+    <div class='slot slot-briefing'></div>
+    <div class='slot slot-formal'></div>
+    <div class='slot slot-concepto'></div>
+    <div class='slot slot-ejemplos'></div>
+    <div class='slot slot-ejercicios'></div>
+    <div class='slot slot-plantado'></div>
+    <div class='slot slot-recuadro'></div>
+    <div class='slot slot-trampas'></div>
+  </section>
+  <section class='bloque mision' id='mision-2' data-tema='parabolico'>
+    <h2>M2 — Vuelo Parabólico · Tiro parabólico</h2>
+    <div class='slot slot-briefing'></div>
+    <div class='slot slot-formal'></div>
+    <div class='slot slot-concepto'></div>
+    <div class='slot slot-ejemplos'></div>
+    <div class='slot slot-ejercicios'></div>
+    <div class='slot slot-plantado'></div>
+    <div class='slot slot-recuadro'></div>
+    <div class='slot slot-trampas'></div>
+  </section>
+  <section class='bloque mision' id='mision-3' data-tema='relativa'>
+    <h2>M3 — Acoplamientos · Velocidad relativa</h2>
+    <div class='slot slot-briefing'></div>
+    <div class='slot slot-formal'></div>
+    <div class='slot slot-concepto'></div>
+    <div class='slot slot-ejemplos'></div>
+    <div class='slot slot-ejercicios'></div>
+    <div class='slot slot-plantado'></div>
+    <div class='slot slot-recuadro'></div>
+    <div class='slot slot-trampas'></div>
+  </section>
+  <section class='bloque mision' id='mision-4' data-tema='equilibrio'>
+    <h2>M4 — Alunizaje · DCL y equilibrio</h2>
+    <div class='slot slot-briefing'></div>
+    <div class='slot slot-formal'></div>
+    <div class='slot slot-concepto'></div>
+    <div class='slot slot-ejemplos'></div>
+    <div class='slot slot-ejercicios'></div>
+    <div class='slot slot-plantado'></div>
+    <div class='slot slot-recuadro'></div>
+    <div class='slot slot-trampas'></div>
+  </section>
+  <section class='bloque mision' id='mision-5' data-tema='dcl_newton'>
+    <h2>M5 — Reentrada · Fuerza G y 2ª ley</h2>
+    <div class='slot slot-briefing'></div>
+    <div class='slot slot-formal'></div>
+    <div class='slot slot-concepto'></div>
+    <div class='slot slot-ejemplos'></div>
+    <div class='slot slot-ejercicios'></div>
+    <div class='slot slot-plantado'></div>
+    <div class='slot slot-recuadro'></div>
+    <div class='slot slot-trampas'></div>
+  </section>
+  <section class='bloque mision' id='mision-6' data-tema='energia'>
+    <h2>M6 — ⚡ Energía y Trabajo</h2>
+    <div class='slot slot-briefing'></div>
+    <div class='slot slot-formal'></div>
+    <div class='slot slot-concepto'></div>
+    <div class='slot slot-ejemplos'></div>
+    <div class='slot slot-ejercicios'></div>
+    <div class='slot slot-plantado'></div>
+    <div class='slot slot-recuadro'></div>
+    <div class='slot slot-trampas'></div>
+  </section>
+  <section class='bloque mision' id='mision-7' data-tema='colisiones'>
+    <h2>M7 — 💥 Colisiones</h2>
+    <div class='slot slot-briefing'></div>
+    <div class='slot slot-formal'></div>
+    <div class='slot slot-concepto'></div>
+    <div class='slot slot-ejemplos'></div>
+    <div class='slot slot-ejercicios'></div>
+    <div class='slot slot-plantado'></div>
+    <div class='slot slot-recuadro'></div>
+    <div class='slot slot-trampas'></div>
+  </section>
+  <section class='bloque' aria-labelledby='titulo-inspector'>
+    <h2 id='titulo-inspector'>Inspector</h2>
+    <div id='slot-inspector' class='slot'></div>
+  </section>
+  <section class='bloque' aria-labelledby='titulo-lab'>
+    <h2 id='titulo-lab'>Laboratorio</h2>
+    <div id='slot-lab' class='slot'></div>
+  </section>
+  <section class='bloque' aria-labelledby='titulo-jefe'>
+    <h2 id='titulo-jefe'>JEFE — Control de Misión</h2>
+    <div id='slot-jefe' class='slot'></div>
+  </section>
+  <section class='bloque' aria-labelledby='titulo-ficha'>
+    <h2 id='titulo-ficha'>Ficha de vuelo</h2>
+    <div id='slot-ficha' class='slot'></div>
+  </section>
+  <section class='bloque' aria-labelledby='titulo-prueba'>
+    <div id='slot-prueba' class='slot'></div>
+  </section>
+  <section class='bloque' aria-labelledby='titulo-taller'>
+    <h2 id='titulo-taller'>Taller</h2>
+    <div id='slot-taller' class='slot'></div>
+  </section>
+  <section class='bloque' aria-labelledby='titulo-flash'>
+    <h2 id='titulo-flash'>Flashcards</h2>
+    <div id='slot-flashcards' class='slot'></div>
+  </section>
+</main>
+<div id='barra-xp' role='status' aria-label='Progreso de XP'>
+  <span id='xp-barra'>🚀 0 XP · Cadete de Vuelo</span>
+</div>
+<footer class='site-footer'>
+  <p>Misión Apolo · Manual de Vuelo — PEP de Física · guía offline con KaTeX vendored</p>
+</footer>
+<!-- ORDEN DE SCRIPTS (ver README_esqueleto.md): datos → latexpatch → katex → auto-render → motores -->
+<script src='../src/pack_fisica_data.js'></script>
+<script src='../src/pack_fisica_latexpatch.js'></script>
+<script src='katex/katex.min.js'></script>
+<script defer src='katex/contrib/auto-render.min.js'></script>
+<script src='js/fisica_engine_core.js'></script>
+<script src='js/fisica_modulos.js'></script>
+<script src='js/fisica_extras.js'></script>
+<script>
+/* Render final de matemáticas diferidas (auto-render llega con defer):
+   tras cargar, recorre el main envolviendo ya-inyectado y typesetteando. */
+document.addEventListener('DOMContentLoaded', function () {
+  if (window.G && G.autoRender) G.autoRender(document.querySelector('main'));
+});
+</script>
+</body>
+</html>
