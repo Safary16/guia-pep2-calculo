@@ -19,7 +19,8 @@ fisica/
 ├── js/
 │   ├── fisica_engine_core.js   ← motor: diagnóstico 12 error-codes, XP Apollo, Inspector, KaTeX+fallback
 │   ├── fisica_modulos.js       ← Control de Misión (5 leyes) · Ficha · Flashcards SM-2 · JEFE · Campaña · 🌗 Simulador de alunizaje
-│   └── fisica_extras.js        ← Prólogo · Taller · Prueba Blanca (hoja física con g arriba)
+│   ├── fisica_extras.js        ← Prólogo · Taller · Prueba Blanca (hoja física con g arriba)
+│   └── fisica_fuerzas.js       ← 🧪 Laboratorio de Fuerzas: DCL QUEST (14 niveles) + DCL BUILDER (8 problemas), ids apole-*
 ├── qa/
 │   ├── smoke_fisica.py         ← smoke Playwright (KaTeX en vivo + 0 consoleErrors + capturas)
 │   ├── apolo_desktop.png  apolo_mobile.png
@@ -36,8 +37,28 @@ sympy por `../src/verify_fisica.py`) y `../src/pack_fisica_latexpatch.js`.
 5. `js/fisica_engine_core.js`          → `window.G` (motor; render de misiones al DOMContentLoaded)
 6. `js/fisica_modulos.js`              → `window.SA` (juegos + lab; monta slots si faltan)
 7. `js/fisica_extras.js`               → prólogo/taller/PruebaBlanca (timeout 300 ms tras carga)
+8. `js/fisica_fuerzas.js`              → `window.ApoloFuerzas` (Lab. de Fuerzas; autocontenido, monta en `#slot-fuerzas`)
 
 CSS: `<link rel=stylesheet href=katex/katex.min.css>` en `<head>` (rutas relativas a `fisica/`).
+
+## 🧪 Laboratorio de Fuerzas (fisica_fuerzas.js — portado de la Guía Física V4, 09-dic-2026)
+Dos juegos de DCL portados autocontenidos (ids prefijados `apole-*`: cero colisión), integrados en la
+sección `#bloque-fuerzas` / contenedor `#slot-fuerzas` (nav «Lab. Fuerzas»), ANTES de `</body>`.
+- **DCL QUEST — Cazador de Fuerzas** (14 niveles): marcar SOLO las fuerzas reales sobre el cuerpo
+  aislado (distractores por concepciones alternativas — Clement 1983) y armar la ecuación verificada
+  por multiconjunto. Niveles 13–14, originales Apolo:
+  · **Llano lunar**: módulo 2500 kg en reposo, W_L = m·g_L = 2500×1,62 = **4050 N** (trampa: NO usar g=9,8).
+  · **Cabina orbital (trampa de oro)**: herramienta en reposo relativo, banda restraint suelta →
+    **DCL VACÍO** en el marco de la cabina (caída libre orbital; gravedad ≈8,7 m/s² a 400 km NO es cero).
+- **DCL BUILDER** (8 problemas): mecánica de CONSTRUCCIÓN (paleta → clic en canvas), 6 problemas reales
+  del profe SIN alterar física (caja F=60N/30°, saco nudo 325N, plano inclinado, viga cable, escalera,
+  dos bloques) + 2 escenarios Apolo. Feedback por NOMBRE («Faltan: Roce (f)»), botón único de doble rol
+  (dataset.mode), historial con DCL real del profe. Física re-verificada con sympy: caja N=166/f=52,
+  plano N=84,9/T=49, escalera Np=f=43,3/Ns=150, bloques N₂=39,2/f₂=11,8, nudo T₁=295,7/T₂=163,1 —
+  **corrección de redacción verificada**: en el saco del nudo los 60°/25° son desde la HORIZONTAL (el
+  enunciado V4 decía «vertical»; los valores auditados del profe solo se reproducen con horizontal).
+- QA (09-dic-2026): standalone + dentro de la guía, 0 consoleErrors, auditoría visual qwen3.6-35b
+  11/11 escenas con checklist SI/NO cerrado. Informe: `qa/informe_labfuerzas.md`.
 
 ## Tipografía (pedido #1 del dueño)
 - Fuentes PREFERENTES: `PACK_FISICA_LATEX` (latexpatch) → `G.texOrLimpio(latex, unicode)` /
@@ -71,7 +92,7 @@ Respetta `prefers-reduced-motion` (modo paso a paso).
 
 ## Verificación (correr tras cualquier cambio)
 ```bash
-node --check js/fisica_engine_core.js js/fisica_modulos.js js/fisica_extras.js ../src/pack_fisica_latexpatch.js
+node --check js/fisica_engine_core.js js/fisica_modulos.js js/fisica_extras.js js/fisica_fuerzas.js ../src/pack_fisica_latexpatch.js
 python3 -c "s=open('../src/pack_fisica_latexpatch.js').read(); import json; i=s.index('window.PACK_FISICA_LATEX = '); print(len(json.loads(s[s.index('{',i):s.rindex('}')+1])))"   # → 30
 python3 qa/smoke_fisica.py   # KaTeX en vivo, 0 consoleErrors, capturas desktop+móvil
 ```

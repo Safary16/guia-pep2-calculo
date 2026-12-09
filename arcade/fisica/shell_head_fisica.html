@@ -148,6 +148,7 @@ canvas{max-width:100%}
   <a href='#mision-7'>M7 Colisiones</a>
   <a href='#slot-inspector'>Inspector</a>
   <a href='#slot-lab'>Laboratorio</a>
+  <a href='#slot-fuerzas'>Lab. Fuerzas</a>
   <a href='#slot-jefe'>JEFE</a>
   <a href='#slot-ficha'>Ficha</a>
   <a href='#slot-prueba'>PruebaBlanca</a>
@@ -246,6 +247,11 @@ canvas{max-width:100%}
     <h2 id='titulo-lab'>Laboratorio</h2>
     <div id='slot-lab' class='slot'></div>
   </section>
+  <section class='bloque' aria-labelledby='titulo-fuerzas' id='bloque-fuerzas'>
+    <h2 id='titulo-fuerzas'>🧪 Laboratorio de Fuerzas</h2>
+    <p class='caption'>DCL de verdad: identifica las fuerzas reales entre trampas de examen y construye el diagrama. QUEST = selección con feedback · BUILDER = construcción sobre problemas del profe + 2 escenarios Apolo (Luna y microgravedad).</p>
+    <div id='slot-fuerzas' class='slot'></div>
+  </section>
   <section class='bloque' aria-labelledby='titulo-jefe'>
     <h2 id='titulo-jefe'>JEFE — Control de Misión</h2>
     <div id='slot-jefe' class='slot'></div>
@@ -280,6 +286,7 @@ canvas{max-width:100%}
 <script src='js/fisica_engine_core.js'></script>
 <script src='js/fisica_modulos.js'></script>
 <script src='js/fisica_extras.js'></script>
+<script src='js/fisica_fuerzas.js'></script>
 <script>
 /* Render final de matemáticas diferidas (auto-render llega con defer):
    tras cargar, recorre el main envolviendo ya-inyectado y typesetteando. */
